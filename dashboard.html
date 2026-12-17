@@ -759,8 +759,8 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <section id="page-relatorios" class="hidden"><div class="panel"><h3>Relatórios</h3><div class="empty">Módulo de relatórios em desenvolvimento.</div></div></section>
 
 <section id="page-financeiro" class="hidden"><div class="panel"><h3>Financeiro</h3>
-<p class="hint" style="line-height:1.8">Contas a pagar e a receber, fluxo de caixa e centros de custo. Nesta etapa os lançamentos ficam <strong>somente neste aparelho</strong> (rascunho local da sua empresa/usuário) até a tabela financeira com RLS ser validada e aplicada no servidor — nenhum valor é inventado e nada é enviado ao banco ainda.</p>
-<div id="financeSummary" style="margin:16px 0"></div>
+<p class="hint" style="line-height:1.8">Contas a pagar e a receber, fluxo de caixa e centros de custo. Quando a tabela financeira com RLS estiver aplicada no servidor, os lançamentos são da empresa; até lá, ficam como <strong>rascunho local neste aparelho</strong> — o modo atual aparece abaixo, sem fingir sincronização e sem inventar valor.</p>
+<p id="financeMode" class="hint" style="margin:10px 0"></p><div id="financeSummary" style="margin:16px 0"></div>
 <form id="financeForm" style="display:grid;gap:10px;max-width:640px">
 <label>Tipo <select id="financeType"><option value="receber">A receber</option><option value="pagar">A pagar</option></select></label>
 <label>Descrição <input id="financeDescription" required maxlength="120" placeholder="Ex.: fornecedor, cliente, aluguel"></label>
@@ -3456,25 +3456,76 @@ function renderReports(){
 // NAVEGAÇÃO / SESSÃO
 
 // FINANCEIRO:INICIO
+// Servidor quando finance_entries existir com RLS validada; senão rascunho
+// local por empresa/usuário. O modo é sempre exibido — nunca fingir sync.
+let financeServerMode=false,financeServerEntries=null,financeProbeDone=false;
 function financeStorageKey(){return 'kfyra-financeiro:'+(currentCompany?.id||'sem-empresa')+':'+(currentUser?.id||'sem-usuario')}
 function loadFinanceEntries(){try{const v=JSON.parse(localStorage.getItem(financeStorageKey())||'[]');return Array.isArray(v)?v:[]}catch{return[]}}
 function saveFinanceEntries(entries){localStorage.setItem(financeStorageKey(),JSON.stringify(entries.slice(0,500)))}
 function financeTotals(entries){let receber=0,pagar=0;for(const e of entries){const v=Number(e.amount)||0;if(e.type==='receber')receber+=v;else if(e.type==='pagar')pagar+=v}return{receber,pagar,saldo:receber-pagar}}
-function renderFinance(){
+function financeNormalizeServer(row){return{id:row.id,type:row.entry_type,description:row.description,amount:Number(row.amount)||0,due:row.due_date,costCenter:row.cost_center||'',status:row.status||'aberto',server:true}}
+async function probeFinanceServer(){
+ if(financeProbeDone||!currentCompany||!currentPermissions.canViewFinance)return financeServerMode;
+ financeProbeDone=true;
+ try{
+  const {data,error}=await supabaseClient.from('finance_entries')
+   .select('id,entry_type,description,amount,due_date,cost_center,status')
+   .eq('company_id',currentCompany.id).order('due_date',{ascending:true}).limit(500);
+  if(error)throw error;
+  financeServerMode=true;financeServerEntries=(data||[]).map(financeNormalizeServer);
+ }catch(e){financeServerMode=false;financeServerEntries=null}
+ return financeServerMode;
+}
+function currentFinanceEntries(){
+ const list=financeServerMode?(financeServerEntries||[]):loadFinanceEntries();
+ return [...list].sort((a,b)=>String(a.due).localeCompare(String(b.due)));
+}
+async function renderFinance(){
  if(!currentPermissions.canViewFinance)return;
- const entries=loadFinanceEntries().sort((a,b)=>String(a.due).localeCompare(String(b.due)));
+ await probeFinanceServer();
+ const entries=currentFinanceEntries();
  const t=financeTotals(entries);const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ if($('financeMode'))$('financeMode').textContent=financeServerMode
+  ?'Modo servidor: lançamentos da empresa, isolados por permissão (administrador, financeiro e contabilidade).'
+  :'Modo rascunho local: lançamentos somente neste aparelho até a tabela financeira com RLS ser validada e aplicada no servidor.';
  if($('financeSummary'))$('financeSummary').innerHTML='<strong>A receber:</strong> '+money(t.receber)+' &nbsp; <strong>A pagar:</strong> '+money(t.pagar)+' &nbsp; <strong>Saldo previsto:</strong> '+money(t.saldo);
  if($('financeList'))$('financeList').innerHTML=entries.length?entries.map((e,i)=>'<div class="panel" style="margin:8px 0"><strong>'+(e.type==='receber'?'A receber':'A pagar')+' · '+money(Number(e.amount)||0)+'</strong><br>'+escapeHTML(e.description)+' · vence '+formatDate(e.due)+(e.costCenter?' · '+escapeHTML(e.costCenter):'')+'<br><button class="btn btn-secondary" type="button" onclick="removeFinanceEntry('+i+')">Remover</button></div>').join(''):'<div class="empty">Nenhum lançamento ainda. Adicione o primeiro acima.</div>';
 }
-function removeFinanceEntry(index){const entries=loadFinanceEntries().sort((a,b)=>String(a.due).localeCompare(String(b.due)));entries.splice(index,1);saveFinanceEntries(entries);renderFinance()}
+async function removeFinanceEntry(index){
+ const entries=currentFinanceEntries();const target=entries[index];if(!target)return;
+ if(financeServerMode&&target.id){
+  const {error}=await supabaseClient.from('finance_entries').delete()
+   .eq('id',target.id).eq('company_id',currentCompany.id);
+  if(error){alert('Não foi possível remover no servidor: '+(error.message||error));return}
+  financeServerEntries=(financeServerEntries||[]).filter(e=>e.id!==target.id);
+ }else{
+  entries.splice(index,1);saveFinanceEntries(entries);
+ }
+ renderFinance();
+}
+async function addFinanceEntry(entry){
+ await probeFinanceServer();
+ if(financeServerMode){
+  const {data,error}=await supabaseClient.from('finance_entries').insert({
+   company_id:currentCompany.id,created_by:currentUser.id,entry_type:entry.type,
+   description:entry.description,amount:entry.amount,due_date:entry.due,
+   cost_center:entry.costCenter||null,status:'aberto'
+  }).select('id,entry_type,description,amount,due_date,cost_center,status').single();
+  if(error)throw error;
+  financeServerEntries=[...(financeServerEntries||[]),financeNormalizeServer(data)];
+  return 'server';
+ }
+ const entries=loadFinanceEntries();entries.push(entry);saveFinanceEntries(entries);
+ return 'local';
+}
 // FINANCEIRO:FIM
-document.addEventListener('submit',event=>{
+document.addEventListener('submit',async event=>{
  if(event.target?.id!=='financeForm')return;event.preventDefault();
  if(!currentPermissions.canViewFinance)return;
  const entry={type:$('financeType').value,description:$('financeDescription').value.trim(),amount:Number($('financeAmount').value),due:$('financeDue').value,costCenter:$('financeCostCenter').value.trim(),createdAt:new Date().toISOString()};
  if(!entry.description||!(entry.amount>0)||!entry.due)return;
- const entries=loadFinanceEntries();entries.push(entry);saveFinanceEntries(entries);event.target.reset();renderFinance();
+ try{await addFinanceEntry(entry);event.target.reset();renderFinance();}
+ catch(e){alert('Não foi possível salvar o lançamento: '+(e.message||e)+' Seus dados continuam no formulário.');}
 });
 async function showPage(page,button){
  if(currentCompany&&!canAccessPage(page)){

@@ -1,7 +1,11 @@
 -- PROPOSTA — NÃO APLICAR EM PRODUÇÃO sem backup, ambiente de teste,
 -- inventário das policies atuais e validação empresas A×B / perfis.
--- Financeiro KFYRA: lançamentos isolados por empresa; acesso apenas
--- administrador, financeiro e contabilidade da própria empresa.
+-- Pré-requisito: aplicar antes a proposta de hierarquia que cria
+-- public.kfyra_current_profile(company_id). Financeiro KFYRA: lançamentos
+-- isolados por empresa; acesso apenas administrador, financeiro e
+-- contabilidade da própria empresa. RH/supervisor/gerente/colaborador: nada.
+
+begin;
 
 create table if not exists public.finance_entries (
   id uuid primary key default gen_random_uuid(),
@@ -17,15 +21,60 @@ create table if not exists public.finance_entries (
   updated_at timestamptz not null default now()
 );
 
-alter table public.finance_entries enable row level security;
+create index if not exists finance_entries_company_due_idx
+  on public.finance_entries (company_id, due_date, status);
 
--- TODO validar nomes reais de company_memberships/role e função de perfil
--- antes de aplicar. Exemplo de intenção (ajustar ao schema real):
--- create policy finance_select_own_company on public.finance_entries
---   for select to authenticated using (
---     exists (select 1 from public.company_memberships m
---       where m.company_id = finance_entries.company_id
---         and m.user_id = auth.uid()
---         and m.role in ('admin_empresa','financeiro','contabilidade')));
--- Repetir para insert/update/delete com with check equivalente.
--- Anônimo: nenhuma policy (sem leitura/escrita).
+create or replace function public.kfyra_touch_updated_at()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+drop trigger if exists finance_entries_touch_updated_at on public.finance_entries;
+create trigger finance_entries_touch_updated_at
+  before update on public.finance_entries
+  for each row execute function public.kfyra_touch_updated_at();
+
+alter table public.finance_entries enable row level security;
+revoke all on public.finance_entries from anon;
+grant select, insert, update, delete on public.finance_entries to authenticated;
+
+create policy "kfyra_finance_select"
+  on public.finance_entries for select to authenticated
+  using (public.kfyra_current_profile(finance_entries.company_id)
+         in ('admin','financeiro','contabilidade'));
+
+create policy "kfyra_finance_insert"
+  on public.finance_entries for insert to authenticated
+  with check (
+    created_by = auth.uid()
+    and public.kfyra_current_profile(finance_entries.company_id)
+        in ('admin','financeiro','contabilidade')
+  );
+
+create policy "kfyra_finance_update"
+  on public.finance_entries for update to authenticated
+  using (public.kfyra_current_profile(finance_entries.company_id)
+         in ('admin','financeiro','contabilidade'))
+  with check (public.kfyra_current_profile(finance_entries.company_id)
+              in ('admin','financeiro','contabilidade'));
+
+create policy "kfyra_finance_delete"
+  on public.finance_entries for delete to authenticated
+  using (public.kfyra_current_profile(finance_entries.company_id)
+         in ('admin','financeiro','contabilidade'));
+
+commit;
+
+-- Testes obrigatórios (ambiente de teste primeiro):
+-- 1) Admin/financeiro/contabilidade da empresa A: CRUD só em A.
+-- 2) Mesmos perfis tentando company_id da empresa B: select 0, escrita negada.
+-- 3) RH, supervisor, gerente e colaborador: select 0 e escrita negada.
+-- 4) Anônimo: 0 linhas e escrita negada.
+-- 5) amount <= 0, entry_type inválido e description vazia: rejeitados.
+-- 6) Rascunhos locais só migram com confirmação explícita do usuário.
