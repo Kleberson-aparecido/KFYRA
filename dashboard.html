@@ -421,6 +421,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <button data-page="suporte" onclick="showPage('suporte',this)">⚑ Suporte TI / Abrir chamado <span class="menu-badge" id="supportMenuBadge"></span></button>
 <div class="menu-title">GESTÃO</div>
 <button data-page="relatorios" onclick="showPage('relatorios',this)">▥ Relatórios</button>
+<button data-page="financeiro" onclick="showPage('financeiro',this)">◈ Financeiro</button>
 <button data-page="fechamento" onclick="showPage('fechamento',this)">▣ Fechamento mensal</button>
 <button data-page="disciplinar" onclick="showPage('disciplinar',this)">⚖ Disciplinar</button>
 <button data-page="configuracoes" onclick="showPage('configuracoes',this)">⚙ Configurações</button>
@@ -757,6 +758,17 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 
 <section id="page-relatorios" class="hidden"><div class="panel"><h3>Relatórios</h3><div class="empty">Módulo de relatórios em desenvolvimento.</div></div></section>
 
+<section id="page-financeiro" class="hidden"><div class="panel"><h3>Financeiro</h3>
+<p class="hint" style="line-height:1.8">Contas a pagar e a receber, fluxo de caixa e centros de custo. Nesta etapa os lançamentos ficam <strong>somente neste aparelho</strong> (rascunho local da sua empresa/usuário) até a tabela financeira com RLS ser validada e aplicada no servidor — nenhum valor é inventado e nada é enviado ao banco ainda.</p>
+<div id="financeSummary" style="margin:16px 0"></div>
+<form id="financeForm" style="display:grid;gap:10px;max-width:640px">
+<label>Tipo <select id="financeType"><option value="receber">A receber</option><option value="pagar">A pagar</option></select></label>
+<label>Descrição <input id="financeDescription" required maxlength="120" placeholder="Ex.: fornecedor, cliente, aluguel"></label>
+<label>Valor (R$) <input id="financeAmount" required type="number" min="0.01" step="0.01"></label>
+<label>Vencimento <input id="financeDue" required type="date"></label>
+<label>Centro de custo <input id="financeCostCenter" maxlength="60" placeholder="Ex.: Operação, Administrativo"></label>
+<button class="btn" type="submit">Adicionar lançamento</button></form>
+<div id="financeList" style="margin-top:18px"></div></div></section>
 <section id="page-fechamento" class="hidden">
  <div class="panel">
   <div class="panel-header"><div><h3>Pré-fechamento da competência</h3><p class="page-description">Confira documentos, aprovações e pendências antes de encerrar o mês.</p></div><button type="button" class="btn btn-secondary" onclick="loadMonthlyClosingReview()">Atualizar conferência</button></div>
@@ -941,17 +953,17 @@ const PROFILE_LABELS={admin:'Administrador da empresa',rh:'RH',financeiro:'Finan
 function permissionsForProfile(profile){
  const base={profile,scope:'self',home:'departamento',pages:['departamento','solicitacoes','suporte','pedro','thalita'],
   canManagePeople:false,canControlPoint:false,canViewTeamPoint:false,canViewRequests:true,canDecideRequests:false,
-  canViewAbsenceDetail:false,canViewAbsenceSituation:false,canViewSchedules:false,canViewLive:false,canViewTeam:false};
+  canViewAbsenceDetail:false,canViewAbsenceSituation:false,canViewSchedules:false,canViewLive:false,canViewTeam:false,canViewFinance:false};
  if(profile==='admin')return{...base,scope:'company',home:'inicio',
-  pages:['inicio','live','colaboradores','departamentos','ponto','escalas','solicitacoes','suporte','relatorios','fechamento','disciplinar','configuracoes','pedro','thalita','departamento'],
-  canManagePeople:true,canControlPoint:true,canViewTeamPoint:true,canDecideRequests:true,
+  pages:['inicio','live','colaboradores','departamentos','ponto','escalas','solicitacoes','suporte','relatorios','financeiro','fechamento','disciplinar','configuracoes','pedro','thalita','departamento'],
+  canManagePeople:true,canControlPoint:true,canViewTeamPoint:true,canDecideRequests:true,canViewFinance:true,
   canViewAbsenceDetail:true,canViewAbsenceSituation:true,canViewSchedules:true,canViewLive:true,canViewTeam:true};
  if(profile==='rh')return{...base,scope:'company',home:'departamento',
   pages:['inicio','live','colaboradores','departamentos','ponto','escalas','solicitacoes','suporte','relatorios','fechamento','disciplinar','pedro','thalita','departamento'],
   canManagePeople:true,canControlPoint:true,canViewTeamPoint:true,canDecideRequests:true,
   canViewAbsenceDetail:true,canViewAbsenceSituation:true,canViewSchedules:true,canViewLive:true,canViewTeam:true};
  if(profile==='financeiro'||profile==='contabilidade')return{...base,scope:'department',
-  pages:['departamento','colaboradores','solicitacoes','suporte','relatorios','pedro','thalita'],canViewTeam:true};
+  pages:['departamento','colaboradores','solicitacoes','suporte','relatorios','financeiro','pedro','thalita'],canViewTeam:true,canViewFinance:true};
  if(profile==='supervisor'||profile==='gerente')return{...base,scope:'department',
   pages:['departamento','live','colaboradores','escalas','solicitacoes','suporte','relatorios','pedro','thalita'],
   canViewAbsenceSituation:true,canViewSchedules:true,canViewLive:true,canViewTeam:true};
@@ -1571,7 +1583,7 @@ async function assistantChatReply(key,rawText){
  if(/\bcamilly\b/.test(text)&&!/ponto|escala|solicita/.test(text))
   return reply('camilly',{text:'A Camilly atende cada colaborador no Meu Ponto, com os dados pessoais dele: escala, marcações, solicitações, espelho e banco de horas. Aqui no painel da empresa, eu e '+(isPedro?'a Thalita':'o Pedro')+' temos a mesma autonomia, com a visão autorizada do seu perfil.',actions:[{label:isPedro?'Falar com a Thalita':'Falar com o Pedro',page:isPedro?'thalita':'pedro'}]});
  if(/financeiro|fluxo de caixa|contas a pagar|contas a receber/.test(text))
-  return reply('financeiro',{text:'O módulo Financeiro integrado ainda está em construção, então eu não vou inventar saldo, contas ou fluxo de caixa. Hoje consigo ajudar com equipe, ponto, escalas, pendências e fechamento mensal.',actions:[{label:'Fechamento mensal',page:'fechamento'},{label:'Relatórios',page:'relatorios'}]});
+  return reply('financeiro',{text:'O Financeiro inicial já está no painel para administrador, financeiro e contabilidade: contas a pagar/receber, saldo previsto e centros de custo em rascunho local deste aparelho, sem inventar valores. A tabela no servidor entra depois da validação de segurança.',actions:[{label:'Fechamento mensal',page:'fechamento'},{label:'Relatórios',page:'relatorios'}]});
 
  const wantsOpen=/\b(abre|abrir|abra|vai para|ir para|me leva|mostra a tela|abre ai)\b/.test(text);
  const modulePage=assistantModuleFromText(text);
@@ -3442,6 +3454,28 @@ function renderReports(){
 }
 
 // NAVEGAÇÃO / SESSÃO
+
+// FINANCEIRO:INICIO
+function financeStorageKey(){return 'kfyra-financeiro:'+(currentCompany?.id||'sem-empresa')+':'+(currentUser?.id||'sem-usuario')}
+function loadFinanceEntries(){try{const v=JSON.parse(localStorage.getItem(financeStorageKey())||'[]');return Array.isArray(v)?v:[]}catch{return[]}}
+function saveFinanceEntries(entries){localStorage.setItem(financeStorageKey(),JSON.stringify(entries.slice(0,500)))}
+function financeTotals(entries){let receber=0,pagar=0;for(const e of entries){const v=Number(e.amount)||0;if(e.type==='receber')receber+=v;else if(e.type==='pagar')pagar+=v}return{receber,pagar,saldo:receber-pagar}}
+function renderFinance(){
+ if(!currentPermissions.canViewFinance)return;
+ const entries=loadFinanceEntries().sort((a,b)=>String(a.due).localeCompare(String(b.due)));
+ const t=financeTotals(entries);const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ if($('financeSummary'))$('financeSummary').innerHTML='<strong>A receber:</strong> '+money(t.receber)+' &nbsp; <strong>A pagar:</strong> '+money(t.pagar)+' &nbsp; <strong>Saldo previsto:</strong> '+money(t.saldo);
+ if($('financeList'))$('financeList').innerHTML=entries.length?entries.map((e,i)=>'<div class="panel" style="margin:8px 0"><strong>'+(e.type==='receber'?'A receber':'A pagar')+' · '+money(Number(e.amount)||0)+'</strong><br>'+escapeHTML(e.description)+' · vence '+formatDate(e.due)+(e.costCenter?' · '+escapeHTML(e.costCenter):'')+'<br><button class="btn btn-secondary" type="button" onclick="removeFinanceEntry('+i+')">Remover</button></div>').join(''):'<div class="empty">Nenhum lançamento ainda. Adicione o primeiro acima.</div>';
+}
+function removeFinanceEntry(index){const entries=loadFinanceEntries().sort((a,b)=>String(a.due).localeCompare(String(b.due)));entries.splice(index,1);saveFinanceEntries(entries);renderFinance()}
+// FINANCEIRO:FIM
+document.addEventListener('submit',event=>{
+ if(event.target?.id!=='financeForm')return;event.preventDefault();
+ if(!currentPermissions.canViewFinance)return;
+ const entry={type:$('financeType').value,description:$('financeDescription').value.trim(),amount:Number($('financeAmount').value),due:$('financeDue').value,costCenter:$('financeCostCenter').value.trim(),createdAt:new Date().toISOString()};
+ if(!entry.description||!(entry.amount>0)||!entry.due)return;
+ const entries=loadFinanceEntries();entries.push(entry);saveFinanceEntries(entries);event.target.reset();renderFinance();
+});
 async function showPage(page,button){
  if(currentCompany&&!canAccessPage(page)){
   // Hierarquia: página fora do cargo não abre — volta para a área do perfil.
@@ -3449,7 +3483,7 @@ async function showPage(page,button){
   if(page!==home)return showPage(home,document.querySelector('.menu button[data-page="'+home+'"]'));
  }
  if(history.replaceState)history.replaceState(null,'','#'+page);
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('page-'+page)?.classList.remove('hidden');
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('page-'+page)?.classList.remove('hidden');if(page==='financeiro')renderFinance();
  document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');
  const titles={
   inicio:['Visão geral','Acompanhe os indicadores da sua empresa.'],
