@@ -1,0 +1,50 @@
+/* KFYRA — Império de Cristal: evolução visual aprovada em 2026-12-16.
+   Camada de apresentação sobre a landing atual. Não altera IDs, JS,
+   chamadas Supabase, login, ponto ou escalas. Roxo cristal, sem verde. */
+:root{
+  --void:#0b0618;--deep:#150a2e;--royal:#5b21b6;--violet:#8b5cf6;
+  --lilac:#c4b5fd;--crystal:#e9d5ff;--magenta:#d946ef;--gold:#e7c873;
+  --cristal-line:rgba(196,181,253,.28);
+  --cristal-glass:linear-gradient(155deg,rgba(255,255,255,.10),rgba(139,92,246,.08) 45%,rgba(255,255,255,.02));
+  --cristal-shadow:0 30px 80px rgba(11,6,24,.55),inset 0 1px 0 rgba(255,255,255,.16);
+}
+::selection{background:var(--violet);color:#fff}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:6px}
+.header{background:linear-gradient(120deg,rgba(11,6,24,.97),rgba(43,16,101,.94) 58%,rgba(91,33,182,.90))!important;border-bottom:1px solid var(--cristal-line)!important;box-shadow:0 18px 50px rgba(11,6,24,.35)}
+.logo{color:#fff!important}.logo::after{color:var(--gold)!important}
+.nav-links a{color:#ddd0ff!important}.nav-links a:hover{color:#fff!important}
+.hero{background:radial-gradient(1000px 560px at 88% -12%,rgba(139,92,246,.48),transparent 62%),radial-gradient(760px 500px at -12% 24%,rgba(217,70,239,.22),transparent 60%),radial-gradient(700px 520px at 55% 115%,rgba(91,33,182,.42),transparent 62%),linear-gradient(180deg,var(--void),var(--deep) 55%,var(--void))!important}
+.hero h1 span,.hero h1 em{background:linear-gradient(92deg,var(--crystal),var(--lilac) 45%,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.eyebrow{color:var(--gold)!important}.eyebrow:before{background:var(--gold)!important}
+.hero-copy{color:#d8c9f5!important}.hero-note{color:#b8a8d9!important}
+.btn-gold{background:linear-gradient(135deg,var(--crystal),var(--lilac) 45%,var(--gold))!important;color:#210b45!important;box-shadow:0 16px 38px rgba(139,92,246,.45)!important;border:1px solid rgba(255,255,255,.35)}
+.btn-outline{border-color:var(--cristal-line)!important;color:#fff!important;background:rgba(255,255,255,.04)}
+.preview-window,.live-board{background:var(--cristal-glass)!important;border:1px solid var(--cristal-line)!important;border-radius:26px!important;box-shadow:var(--cristal-shadow)!important;backdrop-filter:blur(14px)}
+.feature,.plan,.crew-card{border:1px solid rgba(139,92,246,.22)!important;border-radius:22px!important;box-shadow:0 18px 45px rgba(43,16,101,.10)}
+.feature:hover,.plan:hover,.crew-card:hover{border-color:rgba(139,92,246,.45)!important;box-shadow:0 24px 60px rgba(91,33,182,.20)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* IAs preservadas: fotos sempre visíveis, moldura cristal */
+.ai-persona-visual{position:relative;overflow:hidden;background:linear-gradient(160deg,#2a1454,#120826)}
+.ai-persona-visual img{display:block!important;opacity:1!important;visibility:visible!important;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.ai-persona{border:1px solid rgba(196,181,253,.35)!important;box-shadow:0 24px 60px rgba(43,16,101,.28)}
+.ai-persona-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(11,6,24,.45)),linear-gradient(115deg,rgba(255,255,255,.14),transparent 42%)}
+/* Gráficos inovadores — Prisma Operacional */
+.prisma-section{position:relative;overflow:hidden;padding:86px 0;background:radial-gradient(900px 520px at 85% 0%,rgba(217,70,239,.25),transparent 60%),radial-gradient(800px 520px at 0% 90%,rgba(139,92,246,.35),transparent 62%),linear-gradient(180deg,#0b0618,#170b33 55%,#0b0618);color:#f5f0ff}
+.prisma-head{max-width:760px;margin-bottom:34px}.prisma-head span{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:2px}.prisma-head h2{font:800 clamp(34px,5vw,56px)/1.05 Manrope,sans-serif;letter-spacing:-2px;margin:12px 0}.prisma-head h2 em{font-style:normal;background:linear-gradient(92deg,var(--crystal),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}.prisma-head p{color:#cdbcf2;line-height:1.8}
+.prisma-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px}
+.prisma-card{position:relative;overflow:hidden;border:1px solid var(--cristal-line);border-radius:24px;background:var(--cristal-glass);box-shadow:var(--cristal-shadow);padding:22px;min-height:300px}
+.prisma-card h3{margin:0 0 4px;font:800 18px Manrope,sans-serif}.prisma-card small{color:#b8a8d9}
+.prisma-bars{display:flex;align-items:end;gap:10px;height:180px;margin-top:26px;border-bottom:1px solid rgba(196,181,253,.3);padding:0 4px}
+.prisma-bars i{flex:1;border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,var(--crystal),var(--violet) 55%,var(--royal));box-shadow:0 0 24px rgba(139,92,246,.45);clip-path:polygon(50% 0,100% 12%,100% 100%,0 100%,0 12%);animation:prisma-rise 1.2s ease both}
+.prisma-bars i:nth-child(2n){background:linear-gradient(180deg,#f0abfc,var(--magenta) 55%,#86198f)}
+.prisma-bars i:nth-child(3n){background:linear-gradient(180deg,#fde68a,var(--gold) 55%,#b45309)}
+@keyframes prisma-rise{from{transform:scaleY(.2);transform-origin:bottom}to{transform:scaleY(1)}}
+.prisma-labels{display:flex;justify-content:space-between;color:#a78bca;font-size:10px;margin-top:10px}
+.prisma-rings{display:grid;place-items:center;margin-top:18px}
+.prisma-rings svg{width:min(230px,80%);filter:drop-shadow(0 0 18px rgba(139,92,246,.5))}
+.prisma-heat{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:24px}
+.prisma-heat i{aspect-ratio:1;border-radius:7px;background:rgba(139,92,246,.18);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.prisma-heat i:nth-child(3n){background:rgba(217,70,239,.55)}.prisma-heat i:nth-child(4n){background:rgba(196,181,253,.85)}.prisma-heat i:nth-child(7n){background:var(--gold)}
+.prisma-note{margin-top:18px;color:#a78bca;font-size:11px}
+@media(max-width:900px){.prisma-grid{grid-template-columns:1fr}.prisma-card{min-height:0}}

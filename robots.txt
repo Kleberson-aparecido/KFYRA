@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /index.html
+Allow: /cadastro.html
+Allow: /login.html
+Disallow: /admin.html
+Disallow: /dashboard.html
+Disallow: /checkout.html
+Disallow: /ponto.html

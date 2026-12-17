@@ -1,0 +1,47 @@
+/* KFYRA — Império de Cristal, leitura corporativa premium.
+   Camada final: sobriedade executiva, roxo profundo, sem enfeite infantil.
+   Não altera IDs, JS, Supabase, login ou ponto. */
+:root{
+  --corp-ink:#120d24; --corp-deep:#1b1236; --corp-violet:#5b21b6;
+  --corp-ametista:#7c3aed; --corp-lilas:#c4b5fd; --corp-nevoa:#a79fc4;
+  --corp-ouro:#c9a96d; --corp-linha:rgba(196,181,253,.16);
+  --corp-superficie:rgba(27,18,54,.72);
+}
+body{font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:"Manrope",system-ui,sans-serif;letter-spacing:-.03em}
+p{line-height:1.75}
+
+/* Menos brilho, mais hierarquia */
+*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.18s!important}
+@media(prefers-reduced-motion:no-preference){
+  a,button{transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .18s ease}
+}
+
+/* Gráficos executivos: grade fina, barras retas, leitura de relatório */
+.prisma-section{background:linear-gradient(180deg,var(--corp-ink),var(--corp-deep));border-block:1px solid var(--corp-linha)}
+.prisma-head span{letter-spacing:.22em;font-size:11px;color:var(--corp-ouro);font-weight:700}
+.prisma-head h2{font-weight:800}
+.prisma-head p{color:var(--corp-nevoa);max-width:640px}
+.prisma-card{background:var(--corp-superficie);border:1px solid var(--corp-linha);border-radius:14px;box-shadow:none;backdrop-filter:none}
+.prisma-card h3{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.prisma-card small,.prisma-note{color:var(--corp-nevoa)}
+.prisma-bars{align-items:flex-end;border-bottom:1px solid var(--corp-linha);
+  background:repeating-linear-gradient(180deg,transparent 0 39px,rgba(196,181,253,.07) 39px 40px)}
+.prisma-bars i{border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--corp-ametista),var(--corp-violet));box-shadow:none;clip-path:none}
+.prisma-bars i:nth-child(6){background:linear-gradient(180deg,#a78bfa,var(--corp-ametista))}
+.prisma-labels{color:var(--corp-nevoa);font-size:11px;letter-spacing:.06em}
+.prisma-rings svg{filter:none}
+.prisma-heat i{border-radius:3px;clip-path:none;box-shadow:none}
+
+/* IAs: retrato corporativo, moldura discreta, fotos preservadas */
+.ai-persona{border:1px solid var(--corp-linha);border-radius:16px;box-shadow:0 18px 45px rgba(10,6,28,.35)}
+.ai-persona-visual img{display:block;width:100%;height:100%;object-fit:cover}
+.ai-persona-seal{display:none}
+.ai-persona-index{letter-spacing:.18em;font-size:10px;font-weight:700}
+.ai-persona-info h3{font-weight:800;letter-spacing:-.02em}
+.ai-persona-tags span{border:1px solid var(--corp-linha);background:transparent;border-radius:999px}
+
+/* Botões e cartões: raio contido, sem efeito brinquedo */
+.btn,button{border-radius:10px}
+section{scroll-margin-top:84px}
+:focus-visible{outline:2px solid var(--corp-lilas);outline-offset:3px}
