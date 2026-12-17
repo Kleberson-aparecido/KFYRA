@@ -210,6 +210,11 @@ loginForm.addEventListener("submit", async function(event) {
             "success"
         );
 
+        if (String(data.user.email || "").toLowerCase() === "souzakleber876@gmail.com") {
+            window.location.replace("dashboard.html");
+            return;
+        }
+
         // Direciona administradores com assinatura pendente para o checkout.
         // Colaboradores e empresas já ativas seguem para o painel normalmente.
         try {
@@ -231,8 +236,7 @@ loginForm.addEventListener("submit", async function(event) {
 
                 if (companyError) throw companyError;
 
-                const isTestAccount = String(data.user.email || "").toLowerCase() === "souzakleber876@gmail.com";
-                if (!isTestAccount && company.subscription_status !== "active") {
+                if (company.subscription_status !== "active") {
                     window.location.href = "checkout.html";
                     return;
                 }
