@@ -122,8 +122,8 @@ async function init(){
   const {data:co,error:coError}=await supabaseClient.from("companies").select("id,name,plan_code,billing_cycle,subscription_status,asaas_subscription_id").eq("id",members[0].company_id).single();
   if(coError)throw coError;
   company=co;
-  if(String(currentUser.email||"").toLowerCase()==="souzakleber876@gmail.com"){message("Acesso de teste liberado. Nenhuma cobrança será gerada.","success");$("loading").innerHTML='<a href="dashboard.html">Acessar painel da empresa</a>';return;}
-  if(company.subscription_status==="active"){message("A assinatura desta empresa já está ativa. Você pode acessar o painel empresarial.","success");$("loading").innerHTML='<a href="dashboard.html">Acessar painel da empresa</a>';return;}
+  if(String(currentUser.email||"").toLowerCase()==="souzakleber876@gmail.com"){window.location.replace("dashboard.html");return;}
+  if(company.subscription_status==="active"){window.location.replace("dashboard.html");return;}
   existingSubscription=Boolean(company.asaas_subscription_id && ["pending","overdue"].includes(company.subscription_status));
   if(existingSubscription)message("Já existe uma assinatura pendente. Ao continuar, vamos recuperar a cobrança existente, sem criar uma nova assinatura.","info");
   const {data:catalog,error:planError}=await supabaseClient.from("subscription_plans").select("plan_code,name,max_employees,monthly_price,annual_price,is_active").eq("is_active",true).not("monthly_price","is",null).order("monthly_price",{ascending:true});
