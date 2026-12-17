@@ -93,6 +93,28 @@ const $=id=>document.getElementById(id);
 const money=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 function message(text,type="info"){const el=$("message");el.textContent=text;el.className="message "+type;}
 function selectedPlan(){return document.querySelector('input[name="plan"]:checked')?.value;}
+// CHECKOUT-SEGURO:INICIO
+function isSafeInvoiceUrl(value){
+ try{
+  const url=new URL(value);
+  return url.protocol==="https:"&&(url.hostname==="asaas.com"||url.hostname.endsWith(".asaas.com"));
+ }catch(e){return false}
+}
+function checkoutIdempotencyKey(planCode,paymentMethod){
+ const storageKey="kfyra-checkout-idempotency:"+company.id+":"+planCode+":"+cycle+":"+paymentMethod;
+ try{
+  let key=sessionStorage.getItem(storageKey);
+  if(!key){
+   key=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"kfyra-"+Date.now()+"-"+Math.random().toString(16).slice(2);
+   sessionStorage.setItem(storageKey,key);
+  }
+  return key;
+ }catch(e){return null}
+}
+function isCustomerPlan(plan){
+ return !/test|teste|sandbox/i.test(String(plan.plan_code||"")+" "+String(plan.name||""));
+}
+// CHECKOUT-SEGURO:FIM
 function render(){
  const chosen=selectedPlan()||String(company.plan_code||"");
  $("plans").innerHTML=plans.map(p=>{
@@ -123,14 +145,19 @@ async function init(){
   const {data:co,error:coError}=await supabaseClient.from("companies").select("id,name,plan_code,billing_cycle,subscription_status,asaas_subscription_id").eq("id",members[0].company_id).single();
   if(coError)throw coError;
   company=co;
-  if(String(currentUser.email||"").toLowerCase()==="souzakleber876@gmail.com"){window.location.replace("dashboard.html");return;}
+  let internalAccess=String(currentUser.email||"").toLowerCase()==="souzakleber876@gmail.com";
+  try{
+   const {data:grant}=await supabaseClient.rpc("kfyra_has_internal_access",{p_company_id:company.id});
+   if(grant===true)internalAccess=true;
+  }catch(e){/* RPC proposta ainda não aplicada: mantém transição atual */}
+  if(internalAccess){window.location.replace("dashboard.html");return;}
   if(company.subscription_status==="active"){window.location.replace("dashboard.html");return;}
   existingSubscription=Boolean(company.asaas_subscription_id && ["pending","overdue"].includes(company.subscription_status));
   if(existingSubscription)message("Já existe uma assinatura pendente. Ao continuar, vamos recuperar a cobrança existente, sem criar uma nova assinatura.","info");
   const {data:catalog,error:planError}=await supabaseClient.from("subscription_plans").select("plan_code,name,max_employees,monthly_price,annual_price,is_active").eq("is_active",true).not("monthly_price","is",null).order("monthly_price",{ascending:true});
   if(planError)throw planError;
-  plans=catalog||[];
-  if(!plans.length)throw new Error("Não foi possível carregar os planos ativos.");
+  plans=(catalog||[]).filter(isCustomerPlan);
+  if(!plans.length)throw new Error("Nenhum plano comercial ativo disponível no momento. Fale com o suporte KFYRA.");
   $("companyName").textContent=company.name;
   $("companyStatus").textContent="Situação da assinatura: "+(company.subscription_status||"pendente");
   cycle=company.billing_cycle==="annual"?"annual":"monthly";
@@ -157,9 +184,10 @@ $("startPayment").addEventListener("click",async()=>{
  try{
   const {data:{session}}=await supabaseClient.auth.getSession();
   if(!session)throw new Error("Sua sessão expirou. Entre novamente.");
-  const {data,error}=await supabaseClient.functions.invoke("create-asaas-subscription",{body:{company_id:company.id,plan_code:planCode,billing_cycle:cycle,payment_method:paymentMethod}});
+  const {data,error}=await supabaseClient.functions.invoke("create-asaas-subscription",{body:{company_id:company.id,plan_code:planCode,billing_cycle:cycle,payment_method:paymentMethod,idempotency_key:checkoutIdempotencyKey(planCode,paymentMethod)}});
   if(error)throw error;
   if(!data?.success)throw new Error(data?.error||"Não foi possível iniciar a assinatura.");
+  if(data.invoice_url&&!isSafeInvoiceUrl(data.invoice_url)){throw new Error("A cobrança retornou um endereço de pagamento inesperado e foi bloqueada por segurança. Fale com o suporte KFYRA.");}
   if(data.invoice_url){message("Cobrança disponível. Redirecionando para a página segura do Asaas. A empresa será ativada somente após a confirmação do pagamento.","success");button.textContent="Abrindo fatura do Asaas...";window.location.assign(data.invoice_url);}
   else{message(data.message||"Assinatura registrada. Aguardando a primeira fatura do Asaas. A empresa será ativada somente após a confirmação do pagamento.","success");button.textContent="Assinatura criada";}
  }catch(e){console.error(e);let detail=e.message||"Falha ao iniciar pagamento.";try{if(e.context?.json){const payload=await e.context.json();if(payload?.error)detail=payload.error;}}catch(_){}message(detail,"error");button.disabled=false;button.textContent="Tentar novamente";}
