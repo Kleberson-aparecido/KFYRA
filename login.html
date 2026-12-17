@@ -211,7 +211,7 @@ loginForm.addEventListener("submit", async function(event) {
         );
 
         if (String(data.user.email || "").toLowerCase() === "souzakleber876@gmail.com") {
-            window.location.replace("dashboard.html");
+            window.location.replace("dashboard.html#inicio");
             return;
         }
 
@@ -226,6 +226,31 @@ loginForm.addEventListener("submit", async function(event) {
             if (membershipError) throw membershipError;
 
             const adminMemberships = (memberships || []).filter(item => item.role === "admin_empresa");
+            window.__kfyraMemberships = memberships || [];
+            // Cargo/departamento do colaborador também direcionam: quem é do
+            // financeiro/contabilidade/RH/supervisão entra no painel, direto
+            // na área do departamento, mesmo com papel genérico de colaborador.
+            try {
+                const { data: employee } = await supabaseClient
+                    .from("employees")
+                    .select("job_title, department_id")
+                    .eq("user_id", data.user.id)
+                    .limit(1)
+                    .maybeSingle();
+                let deptName = "";
+                if (employee && employee.department_id) {
+                    const { data: dept } = await supabaseClient
+                        .from("departamentos")
+                        .select("nome")
+                        .eq("id", employee.department_id)
+                        .maybeSingle();
+                    deptName = (dept && dept.nome) || "";
+                }
+                const areaText = ((employee && employee.job_title) || "") + " " + deptName;
+                window.__kfyraPanelArea = /financeir|contabil|contador|fiscal|tesouraria|recursos humanos|gest[aã]o de pessoas|supervisor|gerente|coordenador|(^|[^a-z])rh([^a-z]|$)/i.test(areaText);
+            } catch (areaError) {
+                window.__kfyraPanelArea = false;
+            }
 
             if (adminMemberships.length === 1) {
                 const { data: company, error: companyError } = await supabaseClient
@@ -252,7 +277,17 @@ loginForm.addEventListener("submit", async function(event) {
             return;
         }
 
-        window.location.href = "dashboard.html";
+        // Direcionamento direto por cargo: administrador na visão geral;
+        // RH, financeiro, contabilidade, supervisor e gerente caem direto
+        // na área do departamento; colaborador vai para o Meu Ponto.
+        const roles = (window.__kfyraMemberships || []).map(item => String(item.role || "").toLowerCase());
+        if (roles.includes("admin_empresa") || roles.includes("admin")) {
+            window.location.href = "dashboard.html#inicio";
+        } else if (!window.__kfyraPanelArea && roles.length && roles.every(role => ["colaborador", "employee", "funcionario"].includes(role))) {
+            window.location.href = "ponto.html";
+        } else {
+            window.location.href = "dashboard.html#departamento";
+        }
 
     } catch (error) {
 
