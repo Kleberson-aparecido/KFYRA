@@ -161,6 +161,15 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_ANON_KEY
 );
 
+// Sessão já autenticada: o painel decide o destino final conforme vínculo,
+// permissões e situação da assinatura. Não há tela intermediária nem clique extra.
+const isRecoveryFlow = /type=recovery/i.test(location.hash + location.search);
+if (!isRecoveryFlow) {
+    supabaseClient.auth.getSession().then(({ data, error }) => {
+        if (!error && data?.session) location.replace("dashboard.html");
+    });
+}
+
 const loginForm = document.getElementById("loginForm");
 const emailInput = document.getElementById("email");
 const senhaInput = document.getElementById("senha");
@@ -205,10 +214,7 @@ loginForm.addEventListener("submit", async function(event) {
             throw new Error("Não foi possível iniciar sua sessão. Tente novamente.");
         }
 
-        mostrarMensagem(
-            "Login confirmado! Acessando a plataforma...",
-            "success"
-        );
+        // Redirecionamento direto; a autorização final é revalidada no painel.
 
         // Direciona administradores com assinatura pendente para o checkout.
         // Colaboradores e empresas já ativas seguem para o painel normalmente.
@@ -248,7 +254,7 @@ loginForm.addEventListener("submit", async function(event) {
             return;
         }
 
-        window.location.href = "dashboard.html";
+        window.location.replace("dashboard.html");
 
     } catch (error) {
 
