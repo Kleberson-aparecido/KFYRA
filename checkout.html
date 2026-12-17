@@ -107,7 +107,8 @@ function updateSummary(){
  if(!p)return;
  const price=Number(cycle==="annual"?p.annual_price:p.monthly_price);
  $("total").textContent=money(price);
- $("billingDescription").textContent=(cycle==="annual"?"Cobrança anual. Equivalente a "+money(price/12)+" por mês, com 15% de desconto.":"Cobrança mensal recorrente.")+" Plano para até "+p.plan_code+" colaboradores.";
+ const limit=Number(p.max_employees);const limitText=Number.isFinite(limit)&&limit>0?(limit===1?"1 colaborador":limit.toLocaleString("pt-BR")+" colaboradores"):"limite personalizado";
+ $("billingDescription").textContent=(cycle==="annual"?"Cobrança anual. Equivalente a "+money(price/12)+" por mês, com 15% de desconto.":"Cobrança mensal recorrente.")+" Plano para até "+limitText+".";
 }
 async function init(){
  try{
