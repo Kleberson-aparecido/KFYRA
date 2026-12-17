@@ -401,7 +401,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <link rel="stylesheet" href="css/prisma-vivo.css?v=2">
 <link rel="stylesheet" href="css/imperio-cristal.css?v=1">
 <link rel="stylesheet" href="css/kfyra-padrao.css?v=2">
-<link rel="stylesheet" href="css/kfyra-dashboard.css?v=3">
+<link rel="stylesheet" href="css/kfyra-dashboard.css?v=4">
 </head>
 <body>
 <div class="layout">
@@ -764,6 +764,22 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
     <button class="btn btn-secondary" onclick="loadAssistantAlerts()">↻ Atualizar avisos</button>
    </div><p class="hint" style="margin-top:14px">O Pedro mostra somente pendências do departamento autorizado para o seu perfil. Administrador da empresa vê a visão geral.</p></div>
   </div>
+  <div class="panel assistant-chat-panel" aria-label="Chat de atendimento com o Pedro">
+   <div class="panel-header assistant-chat-head"><div><h3>Conversar com o Pedro</h3><p class="assistant-chat-sub">Atendimento operacional · respostas com os dados autorizados do seu escopo</p></div><button type="button" class="btn btn-secondary assistant-chat-clear" onclick="clearAssistantChat('pedro')">Nova conversa</button></div>
+   <div class="assistant-chat-suggestions" aria-label="Perguntas sugeridas para o Pedro">
+    <button type="button" onclick="askAssistant('pedro','Quais são as pendências do meu departamento?')">Pendências do departamento</button>
+    <button type="button" onclick="askAssistant('pedro','Quais solicitações aguardam análise?')">Solicitações aguardando</button>
+    <button type="button" onclick="askAssistant('pedro','Como está minha equipe?')">Como está minha equipe?</button>
+    <button type="button" onclick="askAssistant('pedro','Onde vejo ponto e escalas?')">Ponto e escalas</button>
+   </div>
+   <div id="pedroChatMessages" class="assistant-chat-messages" role="log" aria-live="polite" aria-label="Histórico da conversa com o Pedro"></div>
+   <form class="assistant-chat-form" onsubmit="return sendAssistantChat(event,'pedro')">
+    <label class="sr-only" for="pedroChatInput">Digite sua mensagem para o Pedro</label>
+    <textarea id="pedroChatInput" rows="1" maxlength="600" placeholder="Digite sua mensagem para o Pedro..." autocomplete="off" onkeydown="assistantChatKeydown(event,'pedro')"></textarea>
+    <button type="submit" class="btn assistant-chat-send" id="pedroChatSend">Enviar</button>
+   </form>
+   <p class="hint assistant-chat-note">Enter envia · Shift+Enter quebra a linha · histórico salvo neste aparelho. O Pedro não inventa números: quando não há dado autorizado, ele avisa.</p>
+  </div>
  </div>
 </section>
 
@@ -780,6 +796,22 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
     <button class="btn" onclick="showPage('pedro',document.querySelector('.menu button[onclick*=pedro]'))">Ir para o Pedro</button>
     <button class="btn btn-secondary" onclick="showPage('departamento',document.querySelector('.menu button[onclick*=departamento]'))">Meu departamento</button>
    </div></div>
+  </div>
+  <div class="panel assistant-chat-panel" aria-label="Chat de atendimento com a Thalita">
+   <div class="panel-header assistant-chat-head"><div><h3>Conversar com a Thalita</h3><p class="assistant-chat-sub">Atendimento estratégico · leitura da gestão dentro das suas permissões</p></div><button type="button" class="btn btn-secondary assistant-chat-clear" onclick="clearAssistantChat('thalita')">Nova conversa</button></div>
+   <div class="assistant-chat-suggestions" aria-label="Perguntas sugeridas para a Thalita">
+    <button type="button" onclick="askAssistant('thalita','Faça um resumo da gestão para mim')">Resumo da gestão</button>
+    <button type="button" onclick="askAssistant('thalita','O que precisa de atenção agora?')">O que precisa de atenção?</button>
+    <button type="button" onclick="askAssistant('thalita','Como está meu departamento?')">Meu departamento</button>
+    <button type="button" onclick="askAssistant('thalita','O financeiro já está disponível?')">Financeiro</button>
+   </div>
+   <div id="thalitaChatMessages" class="assistant-chat-messages" role="log" aria-live="polite" aria-label="Histórico da conversa com a Thalita"></div>
+   <form class="assistant-chat-form" onsubmit="return sendAssistantChat(event,'thalita')">
+    <label class="sr-only" for="thalitaChatInput">Digite sua mensagem para a Thalita</label>
+    <textarea id="thalitaChatInput" rows="1" maxlength="600" placeholder="Digite sua mensagem para a Thalita..." autocomplete="off" onkeydown="assistantChatKeydown(event,'thalita')"></textarea>
+    <button type="submit" class="btn assistant-chat-send" id="thalitaChatSend">Enviar</button>
+   </form>
+   <p class="hint assistant-chat-note">Enter envia · Shift+Enter quebra a linha · histórico salvo neste aparelho. A Thalita só usa informações que seu perfil pode consultar.</p>
   </div>
  </div>
 </section>
@@ -904,6 +936,7 @@ async function loadAssistantAlerts(){
  const hosts=[$('pedroAlerts'),$('thalitaAlerts')].filter(Boolean);
  if(!currentCompany)return;
  if(!canViewRequests()){
+  assistantPendingData=[];assistantPendingLoaded=true;
   hosts.forEach(h=>h.innerHTML='<div class="empty">Seu perfil não recebe solicitações de outros colaboradores. Suas próprias pendências ficam no Meu Ponto.</div>');
   ['pedroPendingCount','thalitaPendingCount','deptPendingCount'].forEach(id=>{if($(id))$(id).textContent='0'});
   ['pedroMenuBadge','thalitaMenuBadge'].forEach(id=>{if($(id))$(id).textContent=''});renderExecutivePulse(0);
@@ -913,8 +946,9 @@ async function loadAssistantAlerts(){
   .select('id,employee_id,request_type,requested_date,status,created_at')
   .eq('company_id',currentCompany.id).eq('status','pending')
   .order('created_at',{ascending:false}).limit(50);
- if(error){hosts.forEach(h=>h.innerHTML='<div class="empty">Não foi possível carregar os avisos agora.</div>');return}
+ if(error){assistantPendingData=[];assistantPendingLoaded=false;hosts.forEach(h=>h.innerHTML='<div class="empty">Não foi possível carregar os avisos agora.</div>');return}
  const pending=scopeRequests(data||[]);
+ assistantPendingData=pending;assistantPendingLoaded=true;
  const scopeLabel=departmentScopeId?(currentDepartment?.nome||'seu departamento'):'empresa toda';
  const html=pending.length?pending.map(r=>{
    const emp=employeesData.find(e=>e.id===r.employee_id);
@@ -943,6 +977,186 @@ async function routeAfterLogin(){
  const btn=document.querySelector('.menu button[onclick*=departamento]');
  await showPage('departamento',btn);
 }
+
+// CHAT DE ATENDIMENTO — PEDRO E THALITA
+// Respostas locais e orientadas pelos dados já autorizados/carregados no painel.
+// Nenhuma chave de IA no navegador e nenhum número inventado.
+let assistantPendingData=null,assistantPendingLoaded=false;
+const assistantChatState={pedro:{busy:false,ready:false},thalita:{busy:false,ready:false}};
+const assistantChatInfo={
+ pedro:{name:'Pedro',photo:'assets/pedro.webp',welcome:'Olá! Eu sou o Pedro, assistente principal da empresa. Posso mostrar as pendências e solicitações do seu departamento autorizado, resumir sua equipe e orientar você pelos módulos. O que você precisa agora?'},
+ thalita:{name:'Thalita',photo:'assets/thalita.jpeg?v=3',welcome:'Olá! Eu sou a Thalita, inteligência central da KFYRA. Posso fazer uma leitura da gestão, apontar o que precisa de atenção e orientar você — sempre dentro das permissões do seu perfil. Como posso ajudar?'}
+};
+function assistantChatKey(key){
+ return 'kfyra-chat-'+key+'-'+(currentCompany?.id||'empresa')+'-'+(currentUser?.id||'usuario');
+}
+function assistantChatScopeLabel(){
+ return departmentScopeId?(currentDepartment?.nome||'seu departamento'):'empresa toda';
+}
+function assistantChatHistory(key){
+ try{
+  const raw=localStorage.getItem(assistantChatKey(key));
+  const list=raw?JSON.parse(raw):[];
+  return Array.isArray(list)?list.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.text==='string').slice(-60):[];
+ }catch(e){return[]}
+}
+function saveAssistantChatHistory(key,list){
+ try{localStorage.setItem(assistantChatKey(key),JSON.stringify(list.slice(-60)))}catch(e){}
+}
+function assistantChatTime(value){
+ const d=value?new Date(value):new Date();
+ return Number.isNaN(d.getTime())?'':d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+function renderAssistantChat(key){
+ const host=$(key+'ChatMessages');if(!host)return;
+ const info=assistantChatInfo[key];
+ let list=assistantChatHistory(key);
+ if(!list.length){
+  list=[{role:'assistant',text:info.welcome,at:new Date().toISOString()}];
+  saveAssistantChatHistory(key,list);
+ }
+ host.innerHTML=list.map(m=>{
+  const mine=m.role==='user';
+  return '<div class="assistant-chat-row '+(mine?'user':'assistant')+'">'
+   +(mine?'':'<img class="assistant-chat-avatar" src="'+info.photo+'" alt="Foto de '+info.name+'">')
+   +'<div class="assistant-chat-bubble">'+escapeHTML(m.text)
+   +'<span class="assistant-chat-meta">'+(mine?'Você':info.name)+' · '+assistantChatTime(m.at)+'</span></div></div>';
+ }).join('');
+ host.scrollTop=host.scrollHeight;
+ assistantChatState[key].ready=true;
+}
+function initAssistantChats(){renderAssistantChat('pedro');renderAssistantChat('thalita')}
+function clearAssistantChat(key){
+ try{localStorage.removeItem(assistantChatKey(key))}catch(e){}
+ renderAssistantChat(key);
+ const input=$(key+'ChatInput');if(input)input.focus();
+}
+function assistantChatKeydown(event,key){
+ if(event.key==='Enter'&&!event.shiftKey){
+  event.preventDefault();
+  const form=event.target.closest('form');
+  if(form)form.requestSubmit();
+ }
+}
+function askAssistant(key,text){
+ const input=$(key+'ChatInput');if(!input||assistantChatState[key].busy)return;
+ input.value=text;
+ input.closest('form')?.requestSubmit();
+}
+function scopedEmployees(){
+ return departmentScopeId?employeesData.filter(e=>e.department_id===departmentScopeId):employeesData;
+}
+function assistantRequestLabel(type){
+ const labels={time_correction:'Correção de ponto',day_off_change:'Troca de folga',schedule_change:'Alteração de escala',medical_certificate:'Atestado médico',attendance_declaration:'Declaração de horas/comparecimento',union_declaration:'Declaração sindical',other_declaration:'Outra declaração'};
+ return labels[type]||type||'Solicitação';
+}
+async function ensureAssistantPendingData(){
+ if(assistantPendingLoaded)return assistantPendingData||[];
+ await loadAssistantAlerts();
+ return assistantPendingData||[];
+}
+function pendingSummaryText(pending){
+ const scope=assistantChatScopeLabel();
+ if(!canViewRequests())return 'Seu perfil não recebe solicitações de outros colaboradores, então eu não consulto pendências de terceiros para você. Suas próprias pendências ficam no Meu Ponto.';
+ if(!pending.length)return 'Consultei agora: nenhuma solicitação pendente em '+scope+'. Tudo em dia nesse escopo.';
+ const lines=pending.slice(0,5).map((r,i)=>{
+  const emp=employeesData.find(e=>e.id===r.employee_id);
+  return (i+1)+'. '+assistantRequestLabel(r.request_type)+' — '+(emp?.full_name||'Colaborador')+', enviada em '+formatDateTime(r.created_at)+'.';
+ });
+ return 'Consultei agora e encontrei '+pending.length+' solicitação(ões) pendente(s) em '+scope+':\n'+lines.join('\n')
+  +(pending.length>5?'\nE mais '+(pending.length-5)+' na aba Solicitações.':'\nVocê pode analisar cada uma na aba Solicitações ou tocando nos avisos acima.');
+}
+function teamSummaryText(){
+ const team=scopedEmployees();
+ const active=team.filter(e=>e.status==='active').length;
+ const scope=assistantChatScopeLabel();
+ if(!team.length)return 'Ainda não há colaboradores cadastrados em '+scope+' nos dados carregados do painel. Se isso não estiver certo, confira a aba Colaboradores.';
+ return 'Em '+scope+', os dados carregados mostram '+team.length+' colaborador(es) cadastrado(s), sendo '+active+' ativo(s). '
+  +(departmentScopeId?'Esse número é só do seu departamento autorizado.':'Como seu perfil tem visão da empresa, esse número é da empresa toda.');
+}
+function departmentSummaryText(){
+ if(isCompanyAdmin()&&!currentDepartment)return 'Você está como administrador, com visão da empresa toda. São '+departmentsData.length+' departamento(s) cadastrado(s) e '+employeesData.length+' colaborador(es) nos dados carregados.';
+ if(!currentDepartment)return 'Seu usuário ainda não está vinculado a um departamento. Por segurança, eu não mostro dados de outro setor. Peça ao RH ou administrador para regularizar seu vínculo.';
+ return 'Seu departamento autorizado é '+currentDepartment.nome+'. '+teamSummaryText();
+}
+async function assistantChatReply(key,rawText){
+ const text=normalizeDeptName(rawText);
+ const pending=await ensureAssistantPendingData();
+ const isPedro=key==='pedro';
+ if(/^(oi|ola|bom dia|boa tarde|boa noite|e ai)\b/.test(text)){
+  return isPedro
+   ?'Olá! Estou trabalhando no seu escopo autorizado ('+assistantChatScopeLabel()+'). Quer que eu mostre as pendências, as solicitações aguardando análise ou um resumo da equipe?'
+   :'Olá! Estou aqui para ajudar na leitura da gestão dentro das suas permissões. Posso resumir o que precisa de atenção, falar do seu departamento ou orientar sobre os módulos.';
+ }
+ if(/pendenc|solicita|aguardando|analise|aprova/.test(text))return pendingSummaryText(pending);
+ if(/equipe|colaborador|funcionario|pessoas|quantos/.test(text))return teamSummaryText();
+ if(/departamento|setor|rh|financeiro|comercial|operac/.test(text)){
+  if(/financeiro/.test(text)&&!/meu departamento|setor/.test(text))return 'O módulo Financeiro integrado ainda está em construção, então eu não vou inventar saldo, contas ou fluxo de caixa. Hoje você pode usar Relatórios e Fechamento mensal. '+(currentDepartment?'Seu departamento autorizado é '+currentDepartment.nome+'.':'');
+  return departmentSummaryText();
+ }
+ if(/ponto|jornada|marcac|atraso|ausencia|hora extra|excedente|banco de horas/.test(text)){
+  return canManage()
+   ?'Para jornada, use Controle de ponto: lá ficam marcações, horas excedentes e a fila de análise. As solicitações pendentes do seu escopo você também pode me pedir aqui — agora são '+(canViewRequests()?pending.length:0)+' em '+assistantChatScopeLabel()+'.'
+   :'Seu perfil não analisa horas excedentes de outros colaboradores. Suas marcações e solicitações pessoais ficam no Meu Ponto; aqui eu mostro só o que seu perfil pode consultar.';
+ }
+ if(/escala|folga|turno|horario/.test(text))return 'As escalas ficam na aba Escalas, com modelos fixos, cíclicos e atribuição aos colaboradores. Eu não altero escala pelo chat para não quebrar cálculo de jornada — a alteração é feita na tela do módulo, com registro.';
+ if(/fechamento|relatorio|indicador|resumo|gestao|atencao|prioridade/.test(text)){
+  const base=teamSummaryText();
+  const pend=canViewRequests()?(pending.length?pending.length+' solicitação(ões) pendente(s) em '+assistantChatScopeLabel()+'.':'Nenhuma solicitação pendente em '+assistantChatScopeLabel()+'.'):'Solicitações de terceiros fora do seu perfil.';
+  return (isPedro?'Resumo operacional: ':'Leitura da gestão: ')+base+' '+pend+' Para aprofundar, veja KFYRA LIVE, Relatórios e Fechamento mensal.';
+ }
+ if(/financeiro|conta|caixa|pagamento|receber|pagar|saldo/.test(text))return 'O Financeiro integrado ainda está em construção. Não vou apresentar saldo ou contas inventadas. Por enquanto, Relatórios e Fechamento mensal são as áreas disponíveis; quando o módulo estiver ativo, eu passo a responder com os dados autorizados.';
+ if(/quem e voce|seu nome|o que voce faz|ajuda|modulo|onde|como faco|como uso/.test(text)){
+  return isPedro
+   ?'Eu sou o Pedro, assistente principal da empresa. Ajudo com pendências e solicitações do seu departamento autorizado, resumo da equipe e orientação pelos módulos: Colaboradores, Controle de ponto, Escalas, Solicitações, KFYRA LIVE e Meu departamento.'
+   :'Eu sou a Thalita, inteligência central da KFYRA. Conecto os assistentes, faço leitura da gestão e oriento sobre módulos e processos. O Pedro cuida da operação e das pendências; a Camilly, da experiência do colaborador no Meu Ponto.';
+ }
+ if(/camilly/.test(text))return 'A Camilly é a assistente dos colaboradores no Meu Ponto: jornada, calendário, escalas e solicitações pessoais. Aqui no painel da empresa, quem atende você somos eu e '+(isPedro?'a Thalita.':'o Pedro.');
+ if(/obrigad|valeu|perfeito|otimo/.test(text))return 'Por nada! Continuo trabalhando por aqui. Se quiser, peça “pendências”, “resumo da gestão” ou “como está minha equipe”.';
+ if(/senha|cpf|salario|banco|pix/.test(text))return 'Por segurança, eu não mostro senha, CPF, salário ou dados bancários pelo chat. Essas informações só aparecem nas telas autorizadas do painel, para perfis com permissão.';
+ return 'Entendi. Para responder sem inventar, eu trabalho com o que já está autorizado e carregado no painel. Posso ajudar agora com: pendências e solicitações de '+assistantChatScopeLabel()+', resumo da equipe/departamento, orientação de ponto e escalas, ou um resumo da gestão. Qual desses você quer?';
+}
+async function sendAssistantChat(event,key){
+ event.preventDefault();
+ if(assistantChatState[key].busy)return false;
+ const input=$(key+'ChatInput'),send=$(key+'ChatSend'),host=$(key+'ChatMessages');
+ const text=String(input?.value||'').trim();
+ if(!text)return false;
+ const list=assistantChatHistory(key);
+ list.push({role:'user',text:text.slice(0,600),at:new Date().toISOString()});
+ saveAssistantChatHistory(key,list);
+ input.value='';input.style.height='';
+ renderAssistantChat(key);
+ assistantChatState[key].busy=true;
+ if(send){send.disabled=true;send.textContent='Respondendo...'}
+ const info=assistantChatInfo[key];
+ const typing=document.createElement('div');
+ typing.className='assistant-chat-row assistant';
+ typing.innerHTML='<img class="assistant-chat-avatar" src="'+info.photo+'" alt="Foto de '+info.name+'"><div class="assistant-chat-bubble"><span class="assistant-chat-typing" aria-label="'+info.name+' está respondendo"><i></i><i></i><i></i></span></div>';
+ host.appendChild(typing);host.scrollTop=host.scrollHeight;
+ try{
+  const reply=await assistantChatReply(key,text);
+  const updated=assistantChatHistory(key);
+  updated.push({role:'assistant',text:reply,at:new Date().toISOString()});
+  saveAssistantChatHistory(key,updated);
+ }catch(e){
+  const updated=assistantChatHistory(key);
+  updated.push({role:'assistant',text:'Não consegui consultar os dados agora. Sua mensagem ficou salva aqui; toque em “Atualizar avisos” ou tente de novo em instantes.',at:new Date().toISOString()});
+  saveAssistantChatHistory(key,updated);
+ }finally{
+  assistantChatState[key].busy=false;
+  if(send){send.disabled=false;send.textContent='Enviar'}
+  renderAssistantChat(key);
+  input.focus();
+ }
+ return false;
+}
+document.addEventListener('input',event=>{
+ if(event.target?.id==='pedroChatInput'||event.target?.id==='thalitaChatInput'){
+  event.target.style.height='auto';
+  event.target.style.height=Math.min(event.target.scrollHeight,132)+'px';
+ }
+});
 
 // INICIALIZAÇÃO
 async function initializeDashboard(){
@@ -979,6 +1193,7 @@ async function initializeDashboard(){
  await loadSchedules();
  await loadEmployees();
  await routeAfterLogin();
+ initAssistantChats();
 }
 
 // DADOS PRIVADOS DOS COLABORADORES
@@ -2563,7 +2778,7 @@ async function showPage(page,button){
    await loadMonthlyClosingReview();
   }
   if(page==='departamentos')await loadDepartments();
- if(page==='pedro'||page==='thalita')await loadAssistantAlerts();
+ if(page==='pedro'||page==='thalita'){await loadAssistantAlerts();renderAssistantChat(page);setTimeout(()=>$(page+'ChatInput')?.focus(),60)}
  if(page==='departamento'){renderDepartmentHome();await loadAssistantAlerts()}
  if(page==='colaboradores'){updateDepartmentOptions();updateScheduleOptions()}
  if(page==='escalas'){await loadSchedules();await loadEmployees()}
