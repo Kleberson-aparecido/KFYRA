@@ -140,7 +140,7 @@ body{color:#e8eaff;background:radial-gradient(ellipse at 78% 0%,rgba(93,78,190,.
   <section id="page-people" class="section"><div class="page-head"><div><div class="eyebrow">VISÃO MULTIEMPRESA</div><h1>Colaboradores</h1><p>Consulta administrativa de volume, vínculo e distribuição por empresa.</p></div></div><div class="panel"><div class="panel-head"><h3>Base de colaboradores</h3><span>ACESSO RESTRITO</span></div><div id="peopleSummary" class="empty-state"><b>Resumo administrativo</b>Os totais serão carregados da base após a autenticação do fundador. Dados pessoais detalhados permanecem fora desta visão geral.</div></div></section>
   <section id="page-services" class="section"><div class="page-head"><div><div class="eyebrow">INFRAESTRUTURA</div><h1>Serviços e sistemas</h1><p>Acompanhamento dos componentes que mantêm a KFYRA funcionando.</p></div></div><div class="cards-3"><article class="module"><div class="module-icon">◈</div><h3>Supabase / Banco de dados</h3><p>Disponibilidade, consultas, políticas de acesso, erros e desempenho.</p><span class="status-label">Monitoramento pendente</span></article><article class="module"><div class="module-icon">⌘</div><h3>Autenticação</h3><p>Login, sessões, recuperação de acesso e falhas de autenticação.</p><span class="status-label">Monitoramento pendente</span></article><article class="module"><div class="module-icon">◫</div><h3>Meu Ponto</h3><p>Falhas de marcação, sincronização, calendário e solicitações.</p><span class="status-label">Monitoramento pendente</span></article><article class="module"><div class="module-icon">▣</div><h3>Painel Empresarial</h3><p>Erros de acesso, telas, permissões e operações do RH.</p><span class="status-label">Monitoramento pendente</span></article><article class="module"><div class="module-icon">◇</div><h3>Site Oficial</h3><p>Cadastro, contratação, planos e jornada de novos clientes.</p><span class="status-label">Monitoramento pendente</span></article><article class="module"><div class="module-icon">✧</div><h3>Agentes inteligentes</h3><p>Disponibilidade, execução, limites, falhas e trilha de ações.</p><span class="status-label">Monitoramento pendente</span></article></div></section>
   <section id="page-incidents" class="section">
-   <div class="page-head"><div><div class="eyebrow">CENTRAL DE ATENDIMENTO</div><h1>Incidentes e suporte</h1><p>Abra chamados técnicos e acompanhe a investigação, sem tocar nos registros de jornada dos clientes.</p></div></div>
+   <div class="page-head"><div><div class="eyebrow">CENTRAL DE ATENDIMENTO</div><h1>Incidentes e suporte</h1><p>Chamados de Suporte TI abertos pelas empresas no painel chegam nesta fila, com print do erro quando anexado. Responda aqui: status e resposta voltam para a empresa na aba Suporte TI. Sem tocar nos registros de jornada dos clientes.</p></div></div>
    <div class="panel" style="margin-bottom:18px"><div class="panel-head"><h3>Novo incidente</h3><span>REGISTRO ADMINISTRATIVO</span></div>
     <form id="incidentForm" style="padding:18px;display:grid;gap:12px">
      <label style="display:grid;gap:6px">Título<input id="incidentTitle" required minlength="3" maxlength="180" placeholder="Ex.: Colaboradores não conseguem registrar o ponto" style="padding:12px;border-radius:10px;border:1px solid #7775;background:#111827;color:#fff"></label>
@@ -153,7 +153,7 @@ body{color:#e8eaff;background:radial-gradient(ellipse at 78% 0%,rgba(93,78,190,.
      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button class="primary" type="submit" id="incidentSubmit">Registrar incidente</button><span id="incidentFeedback" role="status" style="font-size:13px;color:#b8b5d5"></span></div>
     </form>
    </div>
-   <div class="panel"><div class="panel-head"><h3>Fila de incidentes</h3><span>ATÉ 100 REGISTROS RECENTES</span></div><div id="incidentsLoading" class="empty-state"><b>Carregando incidentes</b>Consultando a central administrativa.</div><div id="incidentsTableWrap" class="table-wrap hidden"><table><thead><tr><th>INCIDENTE</th><th>EMPRESA</th><th>GRAVIDADE</th><th>STATUS</th><th>ABERTO EM</th><th>AÇÃO</th></tr></thead><tbody id="incidentsRows"></tbody></table></div></div>
+   <div class="panel"><div class="panel-head"><h3>Fila de chamados / incidentes</h3><span>EMPRESAS + PLATAFORMA · ATÉ 100 RECENTES</span></div><div id="incidentsLoading" class="empty-state"><b>Carregando incidentes</b>Consultando a central administrativa.</div><div id="incidentsTableWrap" class="table-wrap hidden"><table><thead><tr><th>INCIDENTE</th><th>EMPRESA</th><th>GRAVIDADE</th><th>STATUS</th><th>ABERTO EM</th><th>AÇÃO</th></tr></thead><tbody id="incidentsRows"></tbody></table></div></div>
   </section>
   <section id="page-audit" class="section">
    <div class="page-head"><div><div class="eyebrow">SEGURANÇA E RASTREABILIDADE</div><h1>Auditoria e atividade</h1><p>Registro append-only das operações feitas pela Central de Comando.</p></div></div>
@@ -227,8 +227,9 @@ function localFounderReply(raw){
  if(has('incidente','suporte','chamado')){
    const open=aiOpenIncidents();
    if(!adminIncidents.length)return {text:'Nenhum incidente registrado na fila carregada. Ou a operação está impecável, ou ninguém reportou — eu aposto com cautela na primeira. Quer que eu abra a área de incidentes?'};
-   const lines=open.slice(0,6).map(x=>'• ['+({low:'baixa',medium:'média',high:'alta',critical:'crítica'})[x.severity]+'] '+x.title+' — '+aiCompanyName(x.company_id)+' ('+({open:'aberto',investigating:'em análise',waiting_customer:'aguardando cliente'})[x.status]+')');
-   return {text:open.length?('Fila sob meu olhar: '+open.length+' em aberto de '+adminIncidents.length+' registrado(s).\n'+lines.join('\n')+(open.length>6?'\n…e mais '+(open.length-6)+'.':'')+'\nDiga “abre incidentes” e eu coloco a fila diante de você.'):'Todos os '+adminIncidents.length+' incidente(s) registrados estão resolvidos/encerrados. Ordem restaurada.'};
+   const fromCompanies=open.filter(x=>x.source==='company_dashboard').length;
+   const lines=open.slice(0,6).map(x=>'• ['+({low:'baixa',medium:'média',high:'alta',critical:'urgente'})[x.severity]+'] '+x.title+' — '+aiCompanyName(x.company_id)+' ('+({open:'aberto',investigating:'em análise',waiting_customer:'aguardando cliente'})[x.status]+(x.source==='company_dashboard'?', chamado da empresa':'')+')');
+   return {text:open.length?('Fila sob meu olhar: '+open.length+' em aberto de '+adminIncidents.length+' registrado(s)'+(fromCompanies?', '+fromCompanies+' vindo(s) das empresas pelo Suporte TI':'')+'.\n'+lines.join('\n')+(open.length>6?'\n…e mais '+(open.length-6)+'.':'')+'\nDiga “abre incidentes” e eu coloco a fila diante de você.'):'Todos os '+adminIncidents.length+' incidente(s) registrados estão resolvidos/encerrados. Ordem restaurada.'};
  }
  if(has('auditoria','atividade','quem fez','historico de acoes')){
    if(!adminAudit.length)return {text:'A trilha de auditoria carregada está vazia: nenhuma ação administrativa registrada ainda. Quando algo for feito por esta Central, fica registrado — sem edição, sem exclusão. Como deve ser.'};
@@ -337,6 +338,34 @@ async function loadAdminOverview(){
  }
 }
 
+
+const INCIDENT_CATEGORY_LABELS={technical:'Erro no sistema',access:'Acesso / login',timekeeping:'Registro de ponto',billing:'Pagamento / licença',security:'Segurança / permissão',other:'Outro'};
+function incidentSourceLabel(x){return x.source==='company_dashboard'?'⚑ Chamado da empresa (Suporte TI)':(x.source?'Origem: '+x.source:'Registro da Central');}
+function incidentGuidance(x){
+ const company=adminCompanies.find(c=>c.id===x.company_id)?.name||'a empresa';
+ const map={
+  access:'Olá, equipe de '+company+'. Recebemos o chamado de acesso. Para avançar sem expor ninguém: confirmem o e-mail exato usado no login e se a recuperação de senha chega à caixa de entrada (inclusive spam). Nunca enviem a senha por aqui. Se o e-mail estiver correto e o acesso seguir bloqueado, respondam neste chamado que a Central verifica o vínculo da conta.',
+  timekeeping:'Olá, equipe de '+company+'. Recebemos o chamado de registro de ponto. Para investigar com precisão, informem colaborador, data e horário exato da tentativa e a mensagem exibida. Não apaguem nem reeditem marcações enquanto analisamos: o registro original é a evidência. Assim que confirmarmos a causa, respondemos aqui com a correção.',
+  billing:'Olá, equipe de '+company+'. Recebemos o chamado sobre pagamento/licença. A Central vai conferir a assinatura pelo cadastro da empresa; não é preciso enviar comprovante com dados bancários completos. Se houver bloqueio de acesso, informem desde quando. Retornamos aqui com a situação confirmada.',
+  security:'Olá, equipe de '+company+'. Chamado de segurança recebido e tratado com prioridade. Troquem a senha da conta afetada agora e informem quem acessou, quando e o que foi visto. A Central revisa permissões e acessos e responde aqui com o resultado.',
+  technical:'Olá, equipe de '+company+'. Recebemos o chamado e já estamos analisando. Para acelerar: em qual tela o erro aparece, com qual usuário, desde quando e se continua após fechar e reabrir a página? O print anexado, quando enviado, já está com a Central. Respondemos aqui com a causa e a correção.',
+  other:'Olá, equipe de '+company+'. Recebemos o chamado na Central de Comandos e já estamos analisando. Se tiverem mais detalhes (tela, horário, usuário afetado e print do erro), acrescentem respondendo pela aba Suporte TI. A resposta e o status ficam registrados aqui.'
+ };
+ return map[x.category]||map.other;
+}
+function draftIncidentReply(id){
+ const x=adminIncidents.find(i=>String(i.id)===String(id));if(!x)return;
+ const box=$('incident-resolution-'+id);if(!box)return;
+ box.value=incidentGuidance(x);box.focus();
+ const status=$('incident-status-'+id);if(status&&status.value==='open')status.value='investigating';
+}
+async function openIncidentAttachment(bucket,path){
+ try{
+  const {data,error}=await supabaseClient.storage.from(bucket).createSignedUrl(path,300);
+  if(error||!data?.signedUrl)throw new Error(error?.message||'link temporário indisponível');
+  window.open(data.signedUrl,'_blank','noopener');
+ }catch(err){alert('Não foi possível abrir o print: '+(err.message||err));}
+}
 function escapeAdminHtml(value){return String(value??'—').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function formatAdminDate(value){return value?new Date(value).toLocaleString('pt-BR'):'—';}
 async function loadAdminOperations(){
@@ -348,7 +377,7 @@ async function loadAdminOperations(){
   const incidents=data.incidents||[], audit=data.audit||[];adminIncidents=incidents;adminAudit=audit;
   const open=incidents.filter(x=>['open','investigating','waiting_customer'].includes(x.status)).length;
   $('openIncidents').textContent=open;
-  $('incidentsRows').innerHTML=incidents.length?incidents.map(x=>'<tr><td><strong>'+escapeAdminHtml(x.title)+'</strong><br><small>'+escapeAdminHtml(x.description).slice(0,180)+'</small></td><td>'+escapeAdminHtml(adminCompanies.find(c=>c.id===x.company_id)?.name||'Plataforma')+'</td><td>'+escapeAdminHtml(({low:'Baixa',medium:'Média',high:'Alta',critical:'Crítica'})[x.severity]||x.severity)+'</td><td><select id="incident-status-'+escapeAdminHtml(x.id)+'" style="padding:7px;background:#111827;color:#fff;border:1px solid #7775;border-radius:8px"><option value="open" '+(x.status==='open'?'selected':'')+'>Aberto</option><option value="investigating" '+(x.status==='investigating'?'selected':'')+'>Em análise</option><option value="waiting_customer" '+(x.status==='waiting_customer'?'selected':'')+'>Aguardando cliente</option><option value="resolved" '+(x.status==='resolved'?'selected':'')+'>Resolvido</option><option value="closed" '+(x.status==='closed'?'selected':'')+'>Encerrado</option></select></td><td>'+formatAdminDate(x.created_at)+'</td><td><button class="primary" type="button" onclick="changeIncidentStatus(\''+escapeAdminHtml(x.id)+'\')">Salvar</button></td></tr>').join(''):'<tr><td colspan="6">Nenhum incidente registrado.</td></tr>';
+  $('incidentsRows').innerHTML=incidents.length?incidents.map(x=>{const att=x.metadata&&x.metadata.attachment;return '<tr><td style="min-width:260px"><strong>'+escapeAdminHtml(x.title)+'</strong><br><small>'+escapeAdminHtml(incidentSourceLabel(x))+' · '+escapeAdminHtml(INCIDENT_CATEGORY_LABELS[x.category]||x.category||'Suporte')+'</small><br><small>'+escapeAdminHtml(x.description)+'</small>'+(att&&att.path?'<br><button class="primary" type="button" style="margin-top:8px" onclick="openIncidentAttachment(\''+escapeAdminHtml(att.bucket||'')+'\',\''+escapeAdminHtml(att.path)+'\')">📎 Ver print do erro</button>':'')+'<label style="display:grid;gap:6px;margin-top:10px">Resposta da Central para a empresa<textarea id="incident-resolution-'+escapeAdminHtml(x.id)+'" rows="4" maxlength="10000" placeholder="Escreva a resposta ou toque em Conselheira responder..." style="padding:10px;border-radius:10px;border:1px solid #7775;background:#111827;color:#fff;resize:vertical">'+escapeAdminHtml(x.resolution||'')+'</textarea></label></td><td>'+escapeAdminHtml(adminCompanies.find(c=>c.id===x.company_id)?.name||'Plataforma')+'</td><td>'+escapeAdminHtml(({low:'Baixa',medium:'Média',high:'Alta',critical:'Urgente'})[x.severity]||x.severity)+'</td><td><select id="incident-status-'+escapeAdminHtml(x.id)+'" style="padding:7px;background:#111827;color:#fff;border:1px solid #7775;border-radius:8px"><option value="open" '+(x.status==='open'?'selected':'')+'>Aberto</option><option value="investigating" '+(x.status==='investigating'?'selected':'')+'>Em análise</option><option value="waiting_customer" '+(x.status==='waiting_customer'?'selected':'')+'>Aguardando cliente</option><option value="resolved" '+(x.status==='resolved'?'selected':'')+'>Resolvido</option><option value="closed" '+(x.status==='closed'?'selected':'')+'>Encerrado</option></select></td><td>'+formatAdminDate(x.created_at)+'</td><td><div style="display:grid;gap:8px"><button class="primary" type="button" onclick="draftIncidentReply(\''+escapeAdminHtml(x.id)+'\')">✧ Conselheira responder</button><button class="primary" type="button" onclick="changeIncidentStatus(\''+escapeAdminHtml(x.id)+'\')">Salvar resposta e status</button></div></td></tr>'}).join(''):'<tr><td colspan="6">Nenhum chamado ou incidente registrado.</td></tr>';
   $('incidentsLoading').classList.add('hidden');$('incidentsTableWrap').classList.remove('hidden');
   $('auditRows').innerHTML=audit.length?audit.map(x=>'<tr><td>'+formatAdminDate(x.created_at)+'</td><td>'+escapeAdminHtml(x.actor_role)+'</td><td>'+escapeAdminHtml(x.action)+'</td><td>'+escapeAdminHtml(x.target_type)+' '+escapeAdminHtml(x.target_id||'')+'</td><td>'+escapeAdminHtml(x.result)+'</td><td>'+escapeAdminHtml(x.reason||'—')+'</td></tr>').join(''):'<tr><td colspan="6">Nenhuma ação administrativa registrada ainda.</td></tr>';
   $('auditLoading').classList.add('hidden');$('auditTableWrap').classList.remove('hidden');
@@ -369,11 +398,20 @@ $('incidentForm').addEventListener('submit',async e=>{
 });
 async function changeIncidentStatus(id){
  const status=$('incident-status-'+id)?.value;if(!status)return;
+ const resolution=($('incident-resolution-'+id)?.value||'').trim()||null;
+ const patch={status,resolution,updated_at:new Date().toISOString()};
+ if(status==='resolved'||status==='closed')patch.resolved_at=new Date().toISOString();
  try{
-  const {error}=await supabaseClient.functions.invoke('admin-operations',{body:{action:'update_incident',id,status}});
-  if(error)throw error;
+  // Caminho direto na tabela (dono da plataforma): grava status + resposta que volta para a empresa.
+  const direct=await supabaseClient.from('platform_incidents').update(patch).eq('id',id).select('id');
+  if(direct.error||!direct.data?.length){
+   // Fallback: função administrativa existente, já levando a resposta no corpo.
+   const {error}=await supabaseClient.functions.invoke('admin-operations',{body:{action:'update_incident',id,status,resolution}});
+   if(error)throw error;
+  }
   await loadAdminOperations();
- }catch(err){alert(err.message||'Não foi possível atualizar o incidente.');}
+  alert('Resposta e status salvos. A empresa acompanha na aba Suporte TI.');
+ }catch(err){alert(err.message||'Não foi possível atualizar o chamado.');}
 }
 function openPage(page){
  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
