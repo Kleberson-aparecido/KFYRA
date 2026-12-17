@@ -401,7 +401,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <link rel="stylesheet" href="css/prisma-vivo.css?v=2">
 <link rel="stylesheet" href="css/imperio-cristal.css?v=1">
 <link rel="stylesheet" href="css/kfyra-padrao.css?v=2">
-<link rel="stylesheet" href="css/kfyra-dashboard.css?v=2">
+<link rel="stylesheet" href="css/kfyra-dashboard.css?v=3">
 </head>
 <body>
 <div class="layout">
@@ -478,6 +478,15 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <div class="card"><div class="card-label">Ativos</div><div class="card-number" id="activeEmployees">—</div><div class="card-note">Colaboradores ativos</div></div>
 <div class="card"><div class="card-label">Departamentos</div><div class="card-number" id="totalDepartments">—</div><div class="card-note">Estrutura organizacional</div></div>
 <div class="card"><div class="card-label">Plano</div><div class="card-number" style="font-size:19px" id="planIndicator">—</div><div class="card-note">Plano da empresa</div></div>
+</div>
+<div class="exec-pulse">
+ <div class="exec-pulse-head"><div><span class="dept-kicker">PULSO EXECUTIVO</span><h3>A empresa em uma leitura</h3></div><button class="btn btn-secondary" onclick="showPage('live',document.querySelector('.menu button[onclick*=live]'))">Abrir KFYRA LIVE ↗</button></div>
+ <div class="exec-bars">
+  <div class="exec-bar-row"><span>Colaboradores ativos</span><div class="exec-track"><i id="execBarActive"></i></div><strong id="execValActive">—</strong></div>
+  <div class="exec-bar-row"><span>Departamentos</span><div class="exec-track gold"><i id="execBarDept"></i></div><strong id="execValDept">—</strong></div>
+  <div class="exec-bar-row"><span>Pendências no seu escopo</span><div class="exec-track warn"><i id="execBarPending"></i></div><strong id="execValPending">—</strong></div>
+ </div>
+ <p class="hint">Leitura com dados reais cadastrados e pendências do departamento autorizado. Sem números inventados.</p>
 </div>
 <div class="panel"><div class="panel-header"><h3>Bem-vindo à KFYRA</h3></div><p style="font-size:13px;color:#82918a;line-height:1.8">Sua empresa está conectada ao ambiente KFYRA. Utilize o menu lateral para acessar os módulos de gestão, acompanhar colaboradores e organizar as operações da sua empresa.</p></div>
 </section>
@@ -897,7 +906,7 @@ async function loadAssistantAlerts(){
  if(!canViewRequests()){
   hosts.forEach(h=>h.innerHTML='<div class="empty">Seu perfil não recebe solicitações de outros colaboradores. Suas próprias pendências ficam no Meu Ponto.</div>');
   ['pedroPendingCount','thalitaPendingCount','deptPendingCount'].forEach(id=>{if($(id))$(id).textContent='0'});
-  ['pedroMenuBadge','thalitaMenuBadge'].forEach(id=>{if($(id))$(id).textContent=''});
+  ['pedroMenuBadge','thalitaMenuBadge'].forEach(id=>{if($(id))$(id).textContent=''});renderExecutivePulse(0);
   return;
  }
  const {data,error}=await supabaseClient.from('employee_requests')
@@ -913,15 +922,22 @@ async function loadAssistantAlerts(){
   }).join(''):'<div class="empty">Nenhuma pendência em '+escapeHTML(scopeLabel)+' agora. Tudo em dia por aqui.</div>';
  hosts.forEach(h=>h.innerHTML=html);
  ['pedroPendingCount','thalitaPendingCount','deptPendingCount'].forEach(id=>{if($(id))$(id).textContent=pending.length});
- ['pedroMenuBadge','thalitaMenuBadge'].forEach(id=>{if($(id))$(id).textContent=pending.length?String(pending.length):''});
+ ['pedroMenuBadge','thalitaMenuBadge'].forEach(id=>{if($(id))$(id).textContent=pending.length?String(pending.length):''});renderExecutivePulse(pending.length);
 }
 async function openAssistantRequest(id){
  await showPage('solicitacoes',document.querySelector('.menu button[onclick*=solicitacoes]'));
  await showRequestDetails(id);
 }
+function renderExecutivePulse(pending){
+ const total=employeesData.length,active=employeesData.filter(e=>e.status==='active').length,dept=departmentsData.length;
+ const set=(bar,val,pct,text)=>{if($(bar))$(bar).style.width=Math.max(4,Math.min(100,pct))+'%';if($(val))$(val).textContent=text};
+ set('execBarActive','execValActive',total?active/total*100:0,active+' / '+total);
+ set('execBarDept','execValDept',dept*12,dept);
+ if(typeof pending==='number')set('execBarPending','execValPending',pending*14,pending);
+}
 async function routeAfterLogin(){
  resolveCurrentEmployee();
- renderDepartmentHome();
+ renderDepartmentHome();renderExecutivePulse();
  loadAssistantAlerts();
  if(isCompanyAdmin())return; // visão geral
  const btn=document.querySelector('.menu button[onclick*=departamento]');
