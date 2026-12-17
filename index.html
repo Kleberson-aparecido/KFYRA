@@ -510,7 +510,7 @@ footer a,.footer a{color:#9ce9f0!important}
 <section class="section kfyra-solutions" id="inicio">
  <div class="command-home-bg" aria-hidden="true"><div class="command-grid"></div><div class="command-light command-light-a"></div><div class="command-light command-light-b"></div><div class="command-ring"></div></div>
  <div class="container command-home">
-  <div class="command-eyebrow"><span class="command-live-dot"></span> PLATAFORMA INTEGRADA DE GESTÃO <i></i> IMPÉRIO DE CRISTAL</div>
+  <div class="command-eyebrow"><span class="command-live-dot"></span> PLATAFORMA INTEGRADA DE GESTÃO <i></i> VISÃO EXECUTIVA</div>
   <div class="command-hero">
    <div class="command-copy">
     <div class="command-index">01 <span>— VISÃO GERAL</span></div>
@@ -601,15 +601,15 @@ footer a,.footer a{color:#9ce9f0!important}
   </div>
   <div class="ai-ensemble-grid">
    <article class="ai-persona ai-persona-thalita">
-    <div class="ai-persona-visual"><img src="assets/thalita.jpeg?v=6" alt="Thalita, inteligência central da KFYRA" loading="lazy"><span class="ai-persona-index">01 / NÚCLEO CENTRAL</span><span class="ai-persona-seal">✧</span></div>
+    <div class="ai-persona-visual"><img src="assets/thalita.jpeg?v=6" alt="Thalita, inteligência central da KFYRA" loading="eager" fetchpriority="high" decoding="async"><span class="ai-persona-index">01 / NÚCLEO CENTRAL</span><span class="ai-persona-seal">✧</span></div>
     <div class="ai-persona-info"><span class="ai-persona-kicker">KFYRA INTELLIGENCE</span><h3>Thalita</h3><strong>Inteligência central</strong><p>Conecta os assistentes, orienta experiências e ajuda cada pessoa a encontrar o caminho certo dentro da plataforma, respeitando suas permissões.</p><div class="ai-persona-tags"><span>Coordenação</span><span>Orientação</span><span>Visão integrada</span></div></div>
    </article>
    <article class="ai-persona ai-persona-camilly">
-    <div class="ai-persona-visual"><img src="assets/camilly.webp?v=1" alt="Camilly, assistente dos colaboradores no Meu Ponto" loading="lazy"><span class="ai-persona-index">02 / EXPERIÊNCIA DO COLABORADOR</span><span class="ai-persona-seal">◈</span></div>
+    <div class="ai-persona-visual"><img src="assets/camilly.webp?v=1" alt="Camilly, assistente dos colaboradores no Meu Ponto" loading="eager" decoding="async"><span class="ai-persona-index">02 / EXPERIÊNCIA DO COLABORADOR</span><span class="ai-persona-seal">◈</span></div>
     <div class="ai-persona-info"><span class="ai-persona-kicker">MEU PONTO</span><h3>Camilly</h3><strong>Assistente dos colaboradores</strong><p>Aproxima o colaborador da própria jornada, ajudando com registros, calendário, escalas e solicitações direcionadas ao RH.</p><div class="ai-persona-tags"><span>Jornada</span><span>Calendário</span><span>Solicitações</span></div><a href="ponto.html" class="ai-persona-link">Conheça o Meu Ponto <span>↗</span></a></div>
    </article>
    <article class="ai-persona ai-persona-pedro">
-    <div class="ai-persona-visual"><img src="assets/pedro.webp?v=1" alt="Pedro, assistente do painel empresarial" loading="lazy"><span class="ai-persona-index">03 / GESTÃO DA EMPRESA</span><span class="ai-persona-seal">⌘</span></div>
+    <div class="ai-persona-visual"><img src="assets/pedro.webp?v=1" alt="Pedro, assistente do painel empresarial" loading="eager" decoding="async"><span class="ai-persona-index">03 / GESTÃO DA EMPRESA</span><span class="ai-persona-seal">⌘</span></div>
     <div class="ai-persona-info"><span class="ai-persona-kicker">PAINEL DA EMPRESA</span><h3>Pedro</h3><strong>Assistente da empresa</strong><p>Apoia RH e gestores na leitura de indicadores, organização de pendências e consulta de informações da equipe.</p><div class="ai-persona-tags"><span>Gestão</span><span>Indicadores</span><span>Apoio ao RH</span></div><a href="login.html" class="ai-persona-link">Acessar o painel <span>↗</span></a></div>
    </article>
   </div>
@@ -978,5 +978,24 @@ renderCards();renderRecommendation();
 .kfyra-pricing .recommendation-price small{color:#b9bdd9!important}
 </style>
 
+
+<style id="kfyra-preview-acceptance-fixes">
+/* Ajustes de aceite visual: nenhuma lacuna artificial antes do rodapé. */
+main > section:not(.hero) { margin-bottom: 0 !important; }
+.kfyra-ai-ensemble { margin-bottom: 0 !important; }
+.ai-persona-visual { min-height: 320px; background: #211d2c; }
+.ai-persona-visual img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: inherit;
+  object-fit: cover !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+@media (max-width: 620px) {
+  .ai-persona-visual { min-height: 340px; }
+}
+</style>
 </body>
 </html>
