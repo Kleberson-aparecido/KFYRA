@@ -315,7 +315,7 @@ body:has(#areaLogada:not(.oculto)) .card{background:linear-gradient(145deg,#f5f8
 .camilly-page-compose{display:flex;gap:8px;padding:12px;border-top:1px solid #e1ebe4;background:#fff}
 #camillyInput{min-width:0;flex:1;padding:12px 13px;font-size:14px;border-radius:13px}
 #camillySend{width:46px;flex:0 0 46px;margin:0;padding:0;border-radius:13px;font-size:18px}
-.camilly-note{padding:0 13px 11px;margin:0;background:white;color:#829188;font-size:10px;text-align:center}
+.camilly-suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 0;background:#fff}.camilly-suggestions button{width:auto;margin:0;padding:8px 12px;border-radius:999px;border:1px solid #dcd8f1;background:#f3f1ff;color:#39345f;font-size:12px;font-weight:700;cursor:pointer}.camilly-note{padding:0 13px 11px;margin:0;background:white;color:#829188;font-size:10px;text-align:center}
 @media(max-width:500px){.camilly-page{min-height:calc(100dvh - 235px)}.camilly-page-messages{max-height:calc(100dvh - 390px);padding:12px}.ky-bottom-nav{width:calc(100% - 12px);padding:6px 4px;gap:2px}.ky-nav-item{font-size:9px;min-height:54px;padding:6px 1px}.ky-nav-icon{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.camilly-page,.camilly-typing span{animation:none!important}}
 
@@ -641,6 +641,12 @@ button,.btn,[type=submit]{background:linear-gradient(115deg,#6555b7,#39356f)!imp
 <div class="camilly-page-head"><span class="camilly-avatar"><img id="camillyAvatar" src="assets/camilly.webp" alt="Camilly" loading="eager"></span><div><h3>Camilly</h3><p>Sua assistente do Meu Ponto • Estou aqui para ajudar 💚</p></div><span class="camilly-online">● Online</span></div>
 
 <div id="camillyMessages" class="camilly-page-messages" aria-live="polite"><div class="camilly-msg bot">Oii! 💚 Que bom ter você por aqui! Eu sou a Camilly. 😊 Pode conversar comigo com tranquilidade: vou consultar suas informações do Meu Ponto e explicar tudo do jeito mais claro que eu conseguir. Se eu não souber alguma coisa, vou ser sincera com você, combinado?</div></div>
+<div class="camilly-suggestions" aria-label="Perguntas sugeridas para a Camilly">
+<button type="button" onclick="perguntarCamilly('Meu ponto de hoje está ok?')">Meu ponto está ok?</button>
+<button type="button" onclick="perguntarCamilly('Qual é minha escala de amanhã?')">Escala de amanhã</button>
+<button type="button" onclick="perguntarCamilly('Quando é minha próxima folga?')">Próxima folga</button>
+<button type="button" onclick="perguntarCamilly('Como estão minhas solicitações?')">Minhas solicitações</button>
+</div>
 <form class="camilly-compose camilly-page-compose" id="camillyForm"><input id="camillyInput" type="text" maxlength="500" placeholder="Escreva sua mensagem..." autocomplete="off" aria-label="Mensagem para Camilly"><button id="camillySend" type="submit" aria-label="Enviar mensagem">➤</button></form>
 <p class="camilly-note">Consultas pessoais do Meu Ponto • não realizo aprovações nem alterações.</p>
 </div></section>
@@ -2074,6 +2080,13 @@ async function responderCamilly(texto){
 const t=camillyNormalizar(texto);
 if(!usuarioAtual||!colaboradorAtual)return "Sua sessão não está ativa. Entre novamente no Meu Ponto para eu consultar seus dados. 💚";
 if(!t)return "Pode me contar o que você gostaria de saber? Estou aqui para ajudar. 💚";
+if(/\b(abre|abrir|abra|vai para|ir para|me leva)\b/.test(t)){
+const abas=[[/calendario|escala/,"calendario","Calendário"],[/espelho/,"espelho","Espelho de Ponto"],[/solicita|pedido/,"solicitacoes","Solicitações"],[/notifica|aviso/,"notificacoes","Notificações"],[/perfil/,"perfil","Meu Perfil"],[/ponto|jornada|registro/,"ponto","Registro de Jornada"]];
+for(const [padrao,aba,nome] of abas){if(padrao.test(t)){setTimeout(()=>ativarAba(aba),900);return "Abrindo "+nome+" para você. 💚"}}
+}
+if(/ponto.*(esta|ta) ok|(esta|ta) ok.*ponto|ponto.*certo|confer.*ponto/.test(t)){
+const r=await consultarDiaCompletoCamilly(camillyDataContextual(texto));camillyContexto={intencao:"dia_completo",data:dataChaveLocal(camillyDataContextual(texto)),ultimaResposta:r};return r;
+}
 try{
 if(camillyEhSaudacao(t))return "Oiii! 😄💚 Que bom falar com você! Como posso te ajudar hoje? Posso consultar seus horários, escala, próxima folga, marcações, solicitações, espelhos, horas extras e banco de horas. Pode perguntar do seu jeito, tá?";
 if(/^(obrigad[oa]+|valeu|brigad[oa]+|muito obrigado|muito obrigada)( camilly)?$/.test(t))return "Imagina! 💚 Fico feliz de verdade em poder ajudar. Se surgir outra dúvida, pode falar comigo."; 
@@ -2169,6 +2182,7 @@ async function digitarRespostaCamilly(texto){
  for(let i=0;i<texto.length;i+=passo){el.textContent=texto.slice(0,i+passo);camillyMessages.scrollTop=camillyMessages.scrollHeight;await pausaCamilly(Math.min(18,Math.max(7,2200/Math.max(1,texto.length))))}
  el.textContent=texto;
 }
+function perguntarCamilly(texto){const input=document.getElementById("camillyInput");if(!input||input.disabled)return;input.value=texto;document.getElementById("camillyForm").requestSubmit()}
 document.getElementById("camillyForm").addEventListener("submit",async function(e){
  e.preventDefault();const input=document.getElementById("camillyInput"),texto=input.value.trim();if(!texto)return;
  adicionarMensagemCamilly(texto,"user");input.value="";const botao=document.getElementById("camillySend"),campo=document.getElementById("camillyInput");botao.disabled=true;campo.disabled=true;

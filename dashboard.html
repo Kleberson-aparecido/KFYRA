@@ -401,7 +401,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <link rel="stylesheet" href="css/prisma-vivo.css?v=2">
 <link rel="stylesheet" href="css/imperio-cristal.css?v=1">
 <link rel="stylesheet" href="css/kfyra-padrao.css?v=2">
-<link rel="stylesheet" href="css/kfyra-dashboard.css?v=4">
+<link rel="stylesheet" href="css/kfyra-dashboard.css?v=5">
 <link rel="stylesheet" href="css/kfyra-painel-final.css?v=1">
 </head>
 <body>
@@ -771,7 +771,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
     <button type="button" onclick="askAssistant('pedro','Quais são as pendências do meu departamento?')">Pendências do departamento</button>
     <button type="button" onclick="askAssistant('pedro','Quais solicitações aguardam análise?')">Solicitações aguardando</button>
     <button type="button" onclick="askAssistant('pedro','Como está minha equipe?')">Como está minha equipe?</button>
-    <button type="button" onclick="askAssistant('pedro','Onde vejo ponto e escalas?')">Ponto e escalas</button>
+    <button type="button" onclick="askAssistant('pedro','Relatório dos funcionários')">Relatório dos funcionários</button>
    </div>
    <div id="pedroChatMessages" class="assistant-chat-messages" role="log" aria-live="polite" aria-label="Histórico da conversa com o Pedro"></div>
    <form class="assistant-chat-form" onsubmit="return sendAssistantChat(event,'pedro')">
@@ -803,8 +803,8 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
    <div class="assistant-chat-suggestions" aria-label="Perguntas sugeridas para a Thalita">
     <button type="button" onclick="askAssistant('thalita','Faça um resumo da gestão para mim')">Resumo da gestão</button>
     <button type="button" onclick="askAssistant('thalita','O que precisa de atenção agora?')">O que precisa de atenção?</button>
-    <button type="button" onclick="askAssistant('thalita','Como está meu departamento?')">Meu departamento</button>
-    <button type="button" onclick="askAssistant('thalita','O financeiro já está disponível?')">Financeiro</button>
+    <button type="button" onclick="askAssistant('thalita','O ponto dele está ok?')">O ponto dele está ok?</button>
+    <button type="button" onclick="askAssistant('thalita','Relatório dos funcionários')">Relatório dos funcionários</button>
    </div>
    <div id="thalitaChatMessages" class="assistant-chat-messages" role="log" aria-live="polite" aria-label="Histórico da conversa com a Thalita"></div>
    <form class="assistant-chat-form" onsubmit="return sendAssistantChat(event,'thalita')">
@@ -979,15 +979,18 @@ async function routeAfterLogin(){
  await showPage('departamento',btn);
 }
 
-// CHAT DE ATENDIMENTO — PEDRO E THALITA
-// Respostas locais e orientadas pelos dados já autorizados/carregados no painel.
-// Nenhuma chave de IA no navegador e nenhum número inventado.
+// CHAT DE ATENDIMENTO — PEDRO E THALITA (motor de autonomia)
+// Linguagem natural + contexto da conversa + consultas reais autorizadas.
+// Nenhuma chave de IA no navegador e nenhum número inventado: quando o dado
+// não existe ou o perfil não pode ver, o assistente diz isso com clareza.
 let assistantPendingData=null,assistantPendingLoaded=false;
 const assistantChatState={pedro:{busy:false,ready:false},thalita:{busy:false,ready:false}};
+const assistantChatContext={pedro:{employeeId:null,intent:null,date:null},thalita:{employeeId:null,intent:null,date:null}};
 const assistantChatInfo={
- pedro:{name:'Pedro',photo:'assets/pedro.webp',welcome:'Olá! Eu sou o Pedro, assistente principal da empresa. Posso mostrar as pendências e solicitações do seu departamento autorizado, resumir sua equipe e orientar você pelos módulos. O que você precisa agora?'},
- thalita:{name:'Thalita',photo:'assets/thalita.jpeg?v=3',welcome:'Olá! Eu sou a Thalita, inteligência central da KFYRA. Posso fazer uma leitura da gestão, apontar o que precisa de atenção e orientar você — sempre dentro das permissões do seu perfil. Como posso ajudar?'}
+ pedro:{name:'Pedro',photo:'assets/pedro.webp',welcome:'Olá! Eu sou o Pedro, assistente principal da empresa. Posso consultar de verdade: relatório dos funcionários, ponto de um colaborador, pendências, escalas e o resumo da operação — e abrir o módulo certo para você. Pergunte do seu jeito: por exemplo, “o ponto dele está ok?”'},
+ thalita:{name:'Thalita',photo:'assets/thalita.jpeg?v=3',welcome:'Olá! Eu sou a Thalita, inteligência central da KFYRA. Tenho a mesma autonomia do Pedro e da Camilly: consulto relatório dos funcionários, ponto, pendências, escalas e gestão dentro das suas permissões, explico o que encontrei e abro o módulo certo. Como posso ajudar?'}
 };
+const assistantModulePages={inicio:'Visão geral',live:'KFYRA LIVE',colaboradores:'Colaboradores',departamentos:'Departamentos',ponto:'Controle de ponto',escalas:'Escalas',solicitacoes:'Solicitações',relatorios:'Relatórios',fechamento:'Fechamento mensal',departamento:'Meu departamento',pedro:'Pedro',thalita:'Thalita'};
 function assistantChatKey(key){
  return 'kfyra-chat-'+key+'-'+(currentCompany?.id||'empresa')+'-'+(currentUser?.id||'usuario');
 }
@@ -1018,17 +1021,29 @@ function renderAssistantChat(key){
  }
  host.innerHTML=list.map(m=>{
   const mine=m.role==='user';
+  const actions=(!mine&&Array.isArray(m.actions)&&m.actions.length)
+   ?'<span class="assistant-chat-actions">'+m.actions.filter(a=>a&&assistantModulePages[a.page]).map(a=>'<button type="button" onclick="openAssistantModule(\''+a.page+'\''+(a.employeeId?',\''+String(a.employeeId).replace(/[^a-zA-Z0-9-]/g,'')+'\'':'')+')">'+escapeHTML(a.label||assistantModulePages[a.page])+' →</button>').join('')+'</span>':'';
   return '<div class="assistant-chat-row '+(mine?'user':'assistant')+'">'
    +(mine?'':'<img class="assistant-chat-avatar" src="'+info.photo+'" alt="Foto de '+info.name+'">')
-   +'<div class="assistant-chat-bubble">'+escapeHTML(m.text)
+   +'<div class="assistant-chat-bubble">'+escapeHTML(m.text)+actions
    +'<span class="assistant-chat-meta">'+(mine?'Você':info.name)+' · '+assistantChatTime(m.at)+'</span></div></div>';
  }).join('');
  host.scrollTop=host.scrollHeight;
  assistantChatState[key].ready=true;
 }
+async function openAssistantModule(page,employeeId){
+ if(!assistantModulePages[page])return;
+ await showPage(page,document.querySelector('.menu button[onclick*='+page+']'));
+ if(page==='ponto'&&employeeId&&typeof selectPointEmployee==='function')await selectPointEmployee(employeeId);
+ if(page==='colaboradores'&&employeeId){
+  const emp=employeesData.find(e=>String(e.id)===String(employeeId));
+  if(emp&&$('employeeSearch')){$('employeeSearch').value=emp.full_name||'';filterEmployees()}
+ }
+}
 function initAssistantChats(){renderAssistantChat('pedro');renderAssistantChat('thalita')}
 function clearAssistantChat(key){
  try{localStorage.removeItem(assistantChatKey(key))}catch(e){}
+ assistantChatContext[key]={employeeId:null,intent:null,date:null};
  renderAssistantChat(key);
  const input=$(key+'ChatInput');if(input)input.focus();
 }
@@ -1056,66 +1071,320 @@ async function ensureAssistantPendingData(){
  await loadAssistantAlerts();
  return assistantPendingData||[];
 }
+async function ensureAssistantBaseData(){
+ if(!employeesData.length)await loadEmployees();
+ if(!departmentsData.length)await loadDepartments();
+ if(!schedulesData.length)await loadSchedules();
+ resolveCurrentEmployee();
+}
+function assistantNormalize(text){
+ return normalizeDeptName(text).replace(/[!?.,;:]/g,' ').replace(/\s+/g,' ').trim();
+}
+function assistantDateFromText(text,fallback){
+ const today=localDateInSaoPaulo(new Date());
+ const shift=(base,days)=>{const d=new Date(base+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)};
+ if(/depois de amanha/.test(text))return shift(today,2);
+ if(/\bamanha\b/.test(text))return shift(today,1);
+ if(/\bontem\b/.test(text))return shift(today,-1);
+ if(/\bhoje\b/.test(text))return today;
+ const br=text.match(/\b(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b/);
+ if(br){
+  let year=br[3]?Number(br[3]):Number(today.slice(0,4));if(year<100)year+=2000;
+  const candidate=year+'-'+String(br[2]).padStart(2,'0')+'-'+String(br[1]).padStart(2,'0');
+  const d=new Date(candidate+'T12:00:00Z');
+  if(!Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===candidate)return candidate;
+ }
+ const weekdays={domingo:0,segunda:1,terca:2,quarta:3,quinta:4,sexta:5,sabado:6};
+ const wd=text.match(/\b(domingo|segunda|terca|quarta|quinta|sexta|sabado)(?: feira)?\b/);
+ if(wd){
+  const base=new Date(today+'T12:00:00Z'),target=weekdays[wd[1]];
+  let diff;
+  if(/proxim/.test(text)){diff=(target-base.getUTCDay()+7)%7;if(diff===0)diff=7}
+  else diff=-((base.getUTCDay()-target+7)%7);
+  return shift(today,diff);
+ }
+ return fallback||today;
+}
+function assistantDateLabel(date){
+ const today=localDateInSaoPaulo(new Date());
+ if(date===today)return 'hoje ('+formatDate(date)+')';
+ const d=new Date(date+'T12:00:00Z');
+ return d.toLocaleDateString('pt-BR',{timeZone:'UTC',weekday:'long',day:'2-digit',month:'long'});
+}
+function resolveAssistantEmployee(key,text){
+ const team=scopedEmployees();
+ const stop=new Set(['de','da','do','das','dos','e']);
+ let best=null,bestScore=0;
+ team.forEach(emp=>{
+  const parts=assistantNormalize(emp.full_name).split(' ').filter(p=>p.length>2&&!stop.has(p));
+  const score=parts.filter(p=>new RegExp('\\b'+p+'\\b').test(text)).length;
+  if(score>bestScore){bestScore=score;best=emp}
+ });
+ if(best&&bestScore>0)return{employee:best,ambiguous:false};
+ const ctx=assistantChatContext[key];
+ if(ctx.employeeId){
+  const remembered=team.find(e=>String(e.id)===String(ctx.employeeId));
+  if(remembered)return{employee:remembered,ambiguous:false};
+ }
+ if(/\b(ele|ela|dele|dela|nele|nela)\b/.test(text)||team.length===1){
+  if(team.length===1)return{employee:team[0],ambiguous:false};
+  if(team.length>1)return{employee:null,ambiguous:true};
+ }
+ return{employee:null,ambiguous:false};
+}
+function employeeDepartmentName(emp){
+ return departmentsData.find(d=>d.id===emp.department_id)?.nome||'sem departamento';
+}
+function employeeScheduleName(emp){
+ const ass=currentAssignment(emp.id);
+ return schedulesData.find(s=>s.id===ass?.schedule_id)?.name||'sem escala atribuída';
+}
+function employeeReportText(){
+ const team=scopedEmployees(),scope=assistantChatScopeLabel();
+ if(!team.length)return{text:'Consultei agora: ainda não há colaboradores cadastrados em '+scope+'. Se isso não estiver certo, confira o cadastro em Colaboradores.',actions:[{label:'Abrir Colaboradores',page:'colaboradores'}]};
+ const active=team.filter(e=>e.status==='active'),inactive=team.length-active.length;
+ const byDept={};team.forEach(e=>{const n=employeeDepartmentName(e);byDept[n]=(byDept[n]||0)+1});
+ const noSchedule=active.filter(e=>employeeScheduleName(e)==='sem escala atribuída');
+ const noDept=team.filter(e=>!e.department_id);
+ const lines=team.slice(0,15).map((e,i)=>'• '+e.full_name+' — '+(e.job_title||'cargo não informado')+' · '+employeeDepartmentName(e)+' · '+(e.status==='active'?'ativo':e.status==='terminated'?'desligado':'inativo')+' · escala: '+employeeScheduleName(e)+(e.hire_date?' · admissão '+formatDate(e.hire_date):''));
+ let text='Relatório dos funcionários de '+scope+' (consultado agora):\n'
+  +'• Total cadastrado: '+team.length+' · ativos: '+active.length+(inactive?' · inativos/desligados: '+inactive:'')+'\n'
+  +'• Por departamento: '+Object.entries(byDept).map(([n,c])=>n+' ('+c+')').join(', ')+'\n'
+  +(noSchedule.length?'• Atenção: '+noSchedule.length+' ativo(s) sem escala atribuída: '+noSchedule.map(e=>e.full_name).join(', ')+'.\n':'• Todos os ativos têm escala atribuída.\n')
+  +(noDept.length?'• Atenção: '+noDept.length+' sem departamento: '+noDept.map(e=>e.full_name).join(', ')+'.\n':'')
+  +'\n'+lines.join('\n')
+  +(team.length>15?'\nE mais '+(team.length-15)+' colaborador(es) na aba Colaboradores.':'')
+  +'\n\nQuer que eu verifique o ponto de alguém? É só dizer o nome — ou “o ponto dele está ok?” se for o único da equipe.';
+ return{text,actions:[{label:'Abrir Colaboradores',page:'colaboradores'},{label:'Controle de ponto',page:'ponto'}]};
+}
+const assistantEventLabels={entrada:'Entrada',inicio_intervalo:'Início do intervalo',retorno_intervalo:'Retorno do intervalo',inicio_pausa:'Início de pausa',retorno_pausa:'Retorno da pausa',saida:'Saída'};
+async function fetchAssistantMarks(employeeIds,date){
+ const next=new Date(date+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+1);
+ const end=next.toISOString().slice(0,10);
+ let query=supabaseClient.from('attendance_records')
+  .select('id,employee_id,event_type,recorded_at')
+  .eq('company_id',currentCompany.id).eq('is_test',false)
+  .gte('recorded_at',date+'T00:00:00-03:00').lt('recorded_at',end+'T00:00:00-03:00')
+  .order('recorded_at',{ascending:true}).limit(500);
+ if(employeeIds&&employeeIds.length===1)query=query.eq('employee_id',employeeIds[0]);
+ else if(employeeIds&&employeeIds.length)query=query.in('employee_id',employeeIds);
+ const {data,error}=await query;
+ if(error)throw error;
+ return data||[];
+}
+async function employeePointCheckText(emp,date){
+ const today=localDateInSaoPaulo(new Date());
+ const plan=typeof scheduleForEmployeeDate==='function'?scheduleForEmployeeDate(emp.id,date):null;
+ const marks=await fetchAssistantMarks([emp.id],date);
+ const first=type=>marks.find(m=>m.event_type===type);
+ const last=type=>[...marks].reverse().find(m=>m.event_type===type);
+ const entry=first('entrada'),exit=last('saida'),breakStart=first('inicio_intervalo'),breakEnd=first('retorno_intervalo');
+ const problems=[],notes=[];
+ if(plan&&!plan.day.is_working)notes.push('pela escala ('+plan.schedule.name+'), esse dia é folga');
+ if(!plan)problems.push('não encontrei escala atribuída válida para esse dia, então não consigo comparar com o horário previsto');
+ if(plan&&plan.day.is_working)notes.push('escala prevista: '+String(plan.day.start_time||'—').slice(0,5)+'–'+String(plan.day.end_time||'—').slice(0,5)+' ('+plan.schedule.name+')');
+ if(!marks.length){
+  if(plan&&!plan.day.is_working)return{text:'Consultei o ponto de '+emp.full_name+' em '+assistantDateLabel(date)+': é dia de folga na escala e não há marcações. Está coerente. ✅',actions:[{label:'Ver no Controle de ponto',page:'ponto',employeeId:emp.id}]};
+  return{text:'Consultei o ponto de '+emp.full_name+' em '+assistantDateLabel(date)+': não há nenhuma marcação registrada.\n'+(notes.length?'• '+notes.join('\n• ')+'\n':'')+'Isso não confirma falta por si só — pode ser ausência, esquecimento de registro ou vínculo ainda não usado no Meu Ponto. Para conferir o histórico completo, abra o Controle de ponto e pesquise pelo nome.',actions:[{label:'Ver no Controle de ponto',page:'ponto',employeeId:emp.id}]};
+ }
+ if(!entry)problems.push('falta a marcação de entrada');
+ if(entry&&!exit)problems.push(date===today?'a jornada ainda está em aberto (entrada registrada, saída ainda não) — normal se ele ainda estiver trabalhando':'falta a marcação de saída, a jornada ficou incompleta');
+ if(entry&&exit&&new Date(exit.recorded_at)<=new Date(entry.recorded_at))problems.push('a saída está no mesmo horário ou antes da entrada');
+ if(breakStart&&!breakEnd&&exit)problems.push('há início de intervalo sem retorno registrado');
+ if(breakStart&&breakEnd&&new Date(breakEnd.recorded_at)<=new Date(breakStart.recorded_at))problems.push('o retorno do intervalo está antes ou no mesmo horário do início');
+ const counts={};marks.forEach(m=>counts[m.event_type]=(counts[m.event_type]||0)+1);
+ Object.entries(counts).forEach(([type,count])=>{if(count>1&&['entrada','saida'].includes(type))problems.push(count+' marcações de '+(assistantEventLabels[type]||type).toLowerCase()+' no mesmo dia')});
+ const markLines=marks.map(m=>'• '+(assistantEventLabels[m.event_type]||m.event_type)+': '+formatPointTime(m.recorded_at)).join('\n');
+ const onlyOpenToday=date===today&&entry&&!exit&&problems.length===1;
+ const verdict=!problems.length?'Está ok. ✅':onlyOpenToday?'Até agora está coerente. 🟡':'Precisa de atenção. ⚠️';
+ return{text:'Consultei o ponto de '+emp.full_name+' em '+assistantDateLabel(date)+'. '+verdict+'\n'
+  +(notes.length?'• '+notes.join('\n• ')+'\n':'')
+  +'\nMarcações registradas:\n'+markLines
+  +(problems.length?'\n\nPontos de atenção:\n• '+problems.join('\n• '):'\n\nEntrada, intervalo e saída estão em sequência, sem inconsistência nas marcações consultadas.')
+  +'\n\nSe algo estiver errado, a correção é pedida pelo colaborador em Solicitações e analisada pelo RH — eu não altero marcação original.',
+  actions:[{label:'Ver no Controle de ponto',page:'ponto',employeeId:emp.id},{label:'Solicitações',page:'solicitacoes'}]};
+}
+async function teamPointTodayText(date){
+ const team=scopedEmployees().filter(e=>e.status==='active');
+ if(!team.length)return{text:'Não há colaboradores ativos em '+assistantChatScopeLabel()+' para consultar o ponto.',actions:[{label:'Abrir Colaboradores',page:'colaboradores'}]};
+ const marks=await fetchAssistantMarks(team.map(e=>e.id),date);
+ const byEmployee={};marks.forEach(m=>{(byEmployee[m.employee_id]=byEmployee[m.employee_id]||[]).push(m)});
+ const rows=team.map(emp=>{
+  const list=byEmployee[emp.id]||[];
+  const entry=list.find(m=>m.event_type==='entrada'),exit=[...list].reverse().find(m=>m.event_type==='saida');
+  const plan=typeof scheduleForEmployeeDate==='function'?scheduleForEmployeeDate(emp.id,date):null;
+  let state;
+  if(plan&&!plan.day.is_working)state=list.length?'folga na escala, mas há marcação':'folga';
+  else if(!list.length)state='sem marcação';
+  else if(entry&&exit)state='jornada encerrada ('+formatPointTime(entry.recorded_at)+'–'+formatPointTime(exit.recorded_at)+')';
+  else if(entry)state='em jornada desde '+formatPointTime(entry.recorded_at);
+  else state='marcações sem entrada';
+  return'• '+emp.full_name+': '+state;
+ });
+ return{text:'Ponto da equipe de '+assistantChatScopeLabel()+' em '+assistantDateLabel(date)+' (consultado agora):\n'+rows.join('\n')+'\n\nSem marcação não confirma falta sozinho. Para o detalhe de alguém, pergunte pelo nome.',actions:[{label:'Controle de ponto',page:'ponto'},{label:'KFYRA LIVE',page:'live'}]};
+}
 function pendingSummaryText(pending){
  const scope=assistantChatScopeLabel();
- if(!canViewRequests())return 'Seu perfil não recebe solicitações de outros colaboradores, então eu não consulto pendências de terceiros para você. Suas próprias pendências ficam no Meu Ponto.';
- if(!pending.length)return 'Consultei agora: nenhuma solicitação pendente em '+scope+'. Tudo em dia nesse escopo.';
- const lines=pending.slice(0,5).map((r,i)=>{
+ if(!canViewRequests())return{text:'Seu perfil não recebe solicitações de outros colaboradores, então eu não consulto pendências de terceiros para você. Suas próprias pendências ficam no Meu Ponto.',actions:[]};
+ if(!pending.length)return{text:'Consultei agora: nenhuma solicitação pendente em '+scope+'. Tudo em dia nesse escopo. ✅',actions:[{label:'Abrir Solicitações',page:'solicitacoes'}]};
+ const lines=pending.slice(0,8).map((r,i)=>{
   const emp=employeesData.find(e=>e.id===r.employee_id);
-  return (i+1)+'. '+assistantRequestLabel(r.request_type)+' — '+(emp?.full_name||'Colaborador')+', enviada em '+formatDateTime(r.created_at)+'.';
+  return(i+1)+'. '+assistantRequestLabel(r.request_type)+' — '+(emp?.full_name||'Colaborador')+(r.requested_date?', para '+formatDate(r.requested_date):'')+', enviada em '+formatDateTime(r.created_at)+'.';
  });
- return 'Consultei agora e encontrei '+pending.length+' solicitação(ões) pendente(s) em '+scope+':\n'+lines.join('\n')
-  +(pending.length>5?'\nE mais '+(pending.length-5)+' na aba Solicitações.':'\nVocê pode analisar cada uma na aba Solicitações ou tocando nos avisos acima.');
+ return{text:'Consultei agora e encontrei '+pending.length+' solicitação(ões) pendente(s) em '+scope+':\n'+lines.join('\n')
+  +(pending.length>8?'\nE mais '+(pending.length-8)+' na aba Solicitações.':''),
+  actions:[{label:'Analisar em Solicitações',page:'solicitacoes'}]};
 }
-function teamSummaryText(){
- const team=scopedEmployees();
- const active=team.filter(e=>e.status==='active').length;
- const scope=assistantChatScopeLabel();
- if(!team.length)return 'Ainda não há colaboradores cadastrados em '+scope+' nos dados carregados do painel. Se isso não estiver certo, confira a aba Colaboradores.';
- return 'Em '+scope+', os dados carregados mostram '+team.length+' colaborador(es) cadastrado(s), sendo '+active+' ativo(s). '
-  +(departmentScopeId?'Esse número é só do seu departamento autorizado.':'Como seu perfil tem visão da empresa, esse número é da empresa toda.');
+async function overtimePendingText(){
+ if(!canManage())return null;
+ const {data,error}=await supabaseClient.from('overtime_records')
+  .select('id,employee_id,work_date,minutes_worked').eq('company_id',currentCompany.id).eq('status','pending')
+  .order('work_date',{ascending:false}).limit(50);
+ if(error)return null;
+ const scoped=(data||[]).filter(r=>scopedEmployees().some(e=>e.id===r.employee_id));
+ if(!scoped.length)return'Nenhuma hora excedente aguardando análise em '+assistantChatScopeLabel()+'.';
+ const total=scoped.reduce((s,r)=>s+Number(r.minutes_worked||0),0);
+ return scoped.length+' ocorrência(s) de horas excedentes aguardando análise em '+assistantChatScopeLabel()+' ('+minutesToHours(total)+' no total).';
 }
-function departmentSummaryText(){
- if(isCompanyAdmin()&&!currentDepartment)return 'Você está como administrador, com visão da empresa toda. São '+departmentsData.length+' departamento(s) cadastrado(s) e '+employeesData.length+' colaborador(es) nos dados carregados.';
- if(!currentDepartment)return 'Seu usuário ainda não está vinculado a um departamento. Por segurança, eu não mostro dados de outro setor. Peça ao RH ou administrador para regularizar seu vínculo.';
- return 'Seu departamento autorizado é '+currentDepartment.nome+'. '+teamSummaryText();
+function schedulesSummaryText(emp,date){
+ if(emp){
+  const plan=typeof scheduleForEmployeeDate==='function'?scheduleForEmployeeDate(emp.id,date):null;
+  if(!plan)return{text:'Não encontrei escala atribuída válida para '+emp.full_name+' em '+assistantDateLabel(date)+'. Confira a atribuição em Escalas ou no cadastro do colaborador.',actions:[{label:'Abrir Escalas',page:'escalas'}]};
+  if(!plan.day.is_working)return{text:'A escala de '+emp.full_name+' ('+plan.schedule.name+') marca '+assistantDateLabel(date)+' como folga.',actions:[{label:'Abrir Escalas',page:'escalas'}]};
+  return{text:'Escala de '+emp.full_name+' em '+assistantDateLabel(date)+': '+String(plan.day.start_time||'—').slice(0,5)+'–'+String(plan.day.end_time||'—').slice(0,5)+' ('+plan.schedule.name+')'+(Number(plan.day.break_minutes)>0?', intervalo de '+plan.day.break_minutes+' min':'')+'.',actions:[{label:'Abrir Escalas',page:'escalas'}]};
+ }
+ const team=scopedEmployees().filter(e=>e.status==='active');
+ const noSchedule=team.filter(e=>employeeScheduleName(e)==='sem escala atribuída');
+ const lines=schedulesData.slice(0,10).map(s=>'• '+s.name+' ('+(s.schedule_type==='cyclic'?'cíclica de '+(s.cycle_days||'—')+' dias':'fixa semanal')+(s.active?', ativa':', inativa')+')');
+ return{text:'Escalas cadastradas: '+schedulesData.length+'.\n'+(lines.length?lines.join('\n')+'\n':'')
+  +(noSchedule.length?'⚠️ Ativos sem escala atribuída em '+assistantChatScopeLabel()+': '+noSchedule.map(e=>e.full_name).join(', ')+'.':'Todos os ativos de '+assistantChatScopeLabel()+' têm escala atribuída.'),
+  actions:[{label:'Abrir Escalas',page:'escalas'}]};
+}
+async function managementSummaryText(key,pending){
+ const team=scopedEmployees(),active=team.filter(e=>e.status==='active');
+ const date=localDateInSaoPaulo(new Date());
+ let pointLine='';
+ try{
+  const marks=await fetchAssistantMarks(active.map(e=>e.id),date);
+  const withEntry=new Set(marks.filter(m=>m.event_type==='entrada').map(m=>m.employee_id));
+  const finished=new Set(marks.filter(m=>m.event_type==='saida').map(m=>m.employee_id));
+  pointLine='\n• Ponto de hoje: '+withEntry.size+' de '+active.length+' ativo(s) com entrada registrada; '+finished.size+' já encerraram a jornada.';
+ }catch(e){pointLine='\n• Ponto de hoje: não consegui consultar as marcações agora.'}
+ const overtime=await overtimePendingText();
+ const noSchedule=active.filter(e=>employeeScheduleName(e)==='sem escala atribuída');
+ const attention=[];
+ if(canViewRequests()&&pending.length)attention.push(pending.length+' solicitação(ões) aguardando análise');
+ if(noSchedule.length)attention.push(noSchedule.length+' ativo(s) sem escala ('+noSchedule.map(e=>e.full_name).join(', ')+')');
+ const text=(key==='pedro'?'Resumo operacional de ':'Leitura da gestão de ')+assistantChatScopeLabel()+' (consultado agora):\n'
+  +'• Equipe: '+team.length+' cadastrado(s), '+active.length+' ativo(s), em '+departmentsData.length+' departamento(s).'
+  +pointLine
+  +'\n• Solicitações: '+(canViewRequests()?(pending.length?pending.length+' pendente(s).':'nenhuma pendente.'):'fora do seu perfil.')
+  +(overtime?'\n• Horas excedentes: '+overtime:'')
+  +'\n\n'+(attention.length?'⚠️ Precisa de atenção: '+attention.join('; ')+'.':'✅ Nada crítico identificado nas consultas disponíveis.')
+  +'\nQuer o relatório dos funcionários, o ponto de alguém ou as pendências detalhadas?';
+ return{text,actions:[{label:'KFYRA LIVE',page:'live'},{label:'Solicitações',page:'solicitacoes'},{label:'Colaboradores',page:'colaboradores'}]};
+}
+function assistantModuleFromText(text){
+ const map=[
+  [/colaborador|funcionario|equipe|cadastro/,'colaboradores'],
+  [/controle de ponto|ponto|jornada|marcac/,'ponto'],
+  [/escala|folga|turno/,'escalas'],
+  [/solicita|pedido|atestado/,'solicitacoes'],
+  [/departamento|setor/,'departamentos'],
+  [/fechamento|espelho|competencia/,'fechamento'],
+  [/relatorio/,'relatorios'],
+  [/live|ao vivo|tempo real/,'live'],
+  [/visao geral|inicio|dashboard|painel/,'inicio'],
+  [/pedro/,'pedro'],[/thalita/,'thalita']
+ ];
+ for(const [pattern,page] of map)if(pattern.test(text))return page;
+ return null;
 }
 async function assistantChatReply(key,rawText){
- const text=normalizeDeptName(rawText);
- const pending=await ensureAssistantPendingData();
+ const text=assistantNormalize(rawText);
+ const ctx=assistantChatContext[key];
  const isPedro=key==='pedro';
- if(/^(oi|ola|bom dia|boa tarde|boa noite|e ai)\b/.test(text)){
-  return isPedro
-   ?'Olá! Estou trabalhando no seu escopo autorizado ('+assistantChatScopeLabel()+'). Quer que eu mostre as pendências, as solicitações aguardando análise ou um resumo da equipe?'
-   :'Olá! Estou aqui para ajudar na leitura da gestão dentro das suas permissões. Posso resumir o que precisa de atenção, falar do seu departamento ou orientar sobre os módulos.';
+ await ensureAssistantBaseData();
+ const pending=await ensureAssistantPendingData();
+ const date=assistantDateFromText(text,ctx.date);
+ const {employee,ambiguous}=resolveAssistantEmployee(key,text);
+ if(employee)ctx.employeeId=employee.id;
+ const reply=(intent,result)=>{ctx.intent=intent;ctx.date=date;return typeof result==='string'?{text:result,actions:[]}:result};
+
+ if(/senha|cpf|salario|pix|conta bancaria|dados bancarios/.test(text))
+  return reply('seguranca','Por segurança, eu não mostro senha, CPF, salário ou dados bancários pelo chat — nem para administrador. Essas informações só aparecem nas telas autorizadas do painel.');
+ if(/^(oi+|ola+|oie+|bom dia|boa tarde|boa noite|e ai|tudo bem)\b/.test(text)&&text.length<30)
+  return reply('saudacao',(isPedro?'Olá! ':'Olá! ')+'Estou trabalhando em '+assistantChatScopeLabel()+'. Posso consultar agora: relatório dos funcionários, ponto de um colaborador, pendências, escalas ou um resumo da gestão. O que você quer ver?');
+ if(/obrigad|valeu|perfeito|muito bom|otimo/.test(text)&&text.length<40)
+  return reply('agradecimento','Por nada! Continuo por aqui. Se quiser, peça “relatório dos funcionários”, “o ponto dele está ok?” ou “o que precisa de atenção?”.');
+ if(/quem e voce|seu nome|o que voce faz|o que voce consegue|suas funcoes|como voce pode ajudar/.test(text))
+  return reply('capacidades',isPedro
+   ?'Eu sou o Pedro, assistente principal da empresa. Consulto dados reais do seu escopo autorizado: relatório dos funcionários, ponto e jornada de cada colaborador, pendências e solicitações, escalas e resumo da operação. Também abro o módulo certo para você. Não aprovo pedidos nem altero marcações.'
+   :'Eu sou a Thalita, inteligência central da KFYRA — com a mesma autonomia do Pedro e da Camilly. Consulto relatório dos funcionários, ponto de cada colaborador, pendências, escalas e a leitura da gestão, sempre dentro das suas permissões, e abro o módulo certo. Não aprovo pedidos nem altero marcações.');
+ if(/\bcamilly\b/.test(text)&&!/ponto|escala|solicita/.test(text))
+  return reply('camilly',{text:'A Camilly atende cada colaborador no Meu Ponto, com os dados pessoais dele: escala, marcações, solicitações, espelho e banco de horas. Aqui no painel da empresa, eu e '+(isPedro?'a Thalita':'o Pedro')+' temos a mesma autonomia, com a visão autorizada do seu perfil.',actions:[{label:isPedro?'Falar com a Thalita':'Falar com o Pedro',page:isPedro?'thalita':'pedro'}]});
+ if(/financeiro|fluxo de caixa|contas a pagar|contas a receber/.test(text))
+  return reply('financeiro',{text:'O módulo Financeiro integrado ainda está em construção, então eu não vou inventar saldo, contas ou fluxo de caixa. Hoje consigo ajudar com equipe, ponto, escalas, pendências e fechamento mensal.',actions:[{label:'Fechamento mensal',page:'fechamento'},{label:'Relatórios',page:'relatorios'}]});
+
+ const wantsOpen=/\b(abre|abrir|abra|vai para|ir para|me leva|mostra a tela|abre ai)\b/.test(text);
+ const modulePage=assistantModuleFromText(text);
+ if(wantsOpen&&modulePage&&!/relatorio dos funcionarios|ponto dele|ponto dela|esta ok|ta ok/.test(text)){
+  const result={text:'Abrindo '+assistantModulePages[modulePage]+' para você.',actions:[{label:'Abrir '+assistantModulePages[modulePage],page:modulePage,employeeId:employee?.id}],openPage:modulePage,openEmployeeId:employee?.id};
+  return reply('navegacao',result);
  }
- if(/pendenc|solicita|aguardando|analise|aprova/.test(text))return pendingSummaryText(pending);
- if(/equipe|colaborador|funcionario|pessoas|quantos/.test(text))return teamSummaryText();
- if(/departamento|setor|rh|financeiro|comercial|operac/.test(text)){
-  if(/financeiro/.test(text)&&!/meu departamento|setor/.test(text))return 'O módulo Financeiro integrado ainda está em construção, então eu não vou inventar saldo, contas ou fluxo de caixa. Hoje você pode usar Relatórios e Fechamento mensal. '+(currentDepartment?'Seu departamento autorizado é '+currentDepartment.nome+'.':'');
-  return departmentSummaryText();
+
+ const asksPoint=/ponto|marcac|bateu|bateu o ponto|entrada|saida|jornada|trabalhou|atraso|atrasado|faltou|falta|presente|chegou/.test(text)
+  ||(/esta ok|ta ok|esta certo|ta certo|confer/.test(text)&&['ponto','funcionarios','gestao'].includes(ctx.intent));
+ if(asksPoint){
+  if(!canManage()&&!(employee&&currentEmployee&&String(employee.id)===String(currentEmployee.id)))
+   return reply('ponto','Seu perfil não consulta o ponto de outros colaboradores. Suas próprias marcações ficam no Meu Ponto, com a Camilly. Aqui eu mostro só o que seu perfil pode consultar.');
+  if(employee)return reply('ponto',await employeePointCheckText(employee,date));
+  if(ambiguous||/\b(ele|ela|dele|dela)\b/.test(text)){
+   const names=scopedEmployees().filter(e=>e.status==='active').map(e=>e.full_name);
+   return reply('ponto','De qual colaborador você quer que eu verifique o ponto? Em '+assistantChatScopeLabel()+' tenho: '+names.join(', ')+'. É só me dizer o nome.');
+  }
+  return reply('ponto',await teamPointTodayText(date));
  }
- if(/ponto|jornada|marcac|atraso|ausencia|hora extra|excedente|banco de horas/.test(text)){
-  return canManage()
-   ?'Para jornada, use Controle de ponto: lá ficam marcações, horas excedentes e a fila de análise. As solicitações pendentes do seu escopo você também pode me pedir aqui — agora são '+(canViewRequests()?pending.length:0)+' em '+assistantChatScopeLabel()+'.'
-   :'Seu perfil não analisa horas excedentes de outros colaboradores. Suas marcações e solicitações pessoais ficam no Meu Ponto; aqui eu mostro só o que seu perfil pode consultar.';
+
+ if(/relatorio|lista|listar|quem (sao|trabalha)|quadro de funcionarios/.test(text)&&/funcionario|colaborador|equipe|pessoas|geral/.test(text)
+  ||/funcionarios|colaboradores|equipe|quantos (funcionarios|colaboradores|pessoas)/.test(text)){
+  if(employee&&!/todos|lista|relatorio/.test(text)){
+   return reply('funcionarios',{text:employee.full_name+' — '+(employee.job_title||'cargo não informado')+' · '+employeeDepartmentName(employee)+' · '+(employee.status==='active'?'ativo':employee.status)+' · escala: '+employeeScheduleName(employee)+(employee.hire_date?' · admissão em '+formatDate(employee.hire_date):'')+'.\nQuer que eu verifique o ponto dele/dela?',actions:[{label:'Ver em Colaboradores',page:'colaboradores',employeeId:employee.id}]});
+  }
+  return reply('funcionarios',employeeReportText());
  }
- if(/escala|folga|turno|horario/.test(text))return 'As escalas ficam na aba Escalas, com modelos fixos, cíclicos e atribuição aos colaboradores. Eu não altero escala pelo chat para não quebrar cálculo de jornada — a alteração é feita na tela do módulo, com registro.';
- if(/fechamento|relatorio|indicador|resumo|gestao|atencao|prioridade/.test(text)){
-  const base=teamSummaryText();
-  const pend=canViewRequests()?(pending.length?pending.length+' solicitação(ões) pendente(s) em '+assistantChatScopeLabel()+'.':'Nenhuma solicitação pendente em '+assistantChatScopeLabel()+'.'):'Solicitações de terceiros fora do seu perfil.';
-  return (isPedro?'Resumo operacional: ':'Leitura da gestão: ')+base+' '+pend+' Para aprofundar, veja KFYRA LIVE, Relatórios e Fechamento mensal.';
+
+ if(/pendenc|solicita|aguardando|analise|aprova|pedido/.test(text)){
+  const base=pendingSummaryText(pending);
+  const overtime=await overtimePendingText();
+  if(overtime&&canManage())base.text+='\n\nHoras excedentes: '+overtime;
+  return reply('pendencias',base);
  }
- if(/financeiro|conta|caixa|pagamento|receber|pagar|saldo/.test(text))return 'O Financeiro integrado ainda está em construção. Não vou apresentar saldo ou contas inventadas. Por enquanto, Relatórios e Fechamento mensal são as áreas disponíveis; quando o módulo estiver ativo, eu passo a responder com os dados autorizados.';
- if(/quem e voce|seu nome|o que voce faz|ajuda|modulo|onde|como faco|como uso/.test(text)){
-  return isPedro
-   ?'Eu sou o Pedro, assistente principal da empresa. Ajudo com pendências e solicitações do seu departamento autorizado, resumo da equipe e orientação pelos módulos: Colaboradores, Controle de ponto, Escalas, Solicitações, KFYRA LIVE e Meu departamento.'
-   :'Eu sou a Thalita, inteligência central da KFYRA. Conecto os assistentes, faço leitura da gestão e oriento sobre módulos e processos. O Pedro cuida da operação e das pendências; a Camilly, da experiência do colaborador no Meu Ponto.';
+ if(/hora extra|horas extras|excedente|banco de horas/.test(text)){
+  const overtime=await overtimePendingText();
+  return reply('horas',{text:overtime||'Seu perfil não analisa horas excedentes de outros colaboradores. O extrato pessoal fica no Meu Ponto.',actions:[{label:'Controle de ponto',page:'ponto'}]});
  }
- if(/camilly/.test(text))return 'A Camilly é a assistente dos colaboradores no Meu Ponto: jornada, calendário, escalas e solicitações pessoais. Aqui no painel da empresa, quem atende você somos eu e '+(isPedro?'a Thalita.':'o Pedro.');
- if(/obrigad|valeu|perfeito|otimo/.test(text))return 'Por nada! Continuo trabalhando por aqui. Se quiser, peça “pendências”, “resumo da gestão” ou “como está minha equipe”.';
- if(/senha|cpf|salario|banco|pix/.test(text))return 'Por segurança, eu não mostro senha, CPF, salário ou dados bancários pelo chat. Essas informações só aparecem nas telas autorizadas do painel, para perfis com permissão.';
- return 'Entendi. Para responder sem inventar, eu trabalho com o que já está autorizado e carregado no painel. Posso ajudar agora com: pendências e solicitações de '+assistantChatScopeLabel()+', resumo da equipe/departamento, orientação de ponto e escalas, ou um resumo da gestão. Qual desses você quer?';
+ if(/escala|folga|turno|horario de trabalho/.test(text))
+  return reply('escalas',schedulesSummaryText(employee,date));
+ if(/departamento|setor/.test(text)&&!/relatorio|funcionario/.test(text)){
+  if(isCompanyAdmin()&&!currentDepartment)
+   return reply('departamento',{text:'Você é administrador, com visão da empresa toda: '+departmentsData.length+' departamento(s) e '+employeesData.length+' colaborador(es) cadastrado(s).',actions:[{label:'Abrir Departamentos',page:'departamentos'}]});
+  if(!currentDepartment)
+   return reply('departamento','Seu usuário ainda não está vinculado a um departamento. Por segurança, eu não mostro dados de outro setor. Peça ao RH ou administrador para regularizar seu vínculo.');
+  return reply('departamento',{text:'Seu departamento autorizado é '+currentDepartment.nome+', com '+scopedEmployees().length+' colaborador(es). Pendências e avisos que eu mostro são só desse departamento.',actions:[{label:'Meu departamento',page:'departamento'}]});
+ }
+ if(/resumo|gestao|atencao|prioridade|como esta a empresa|como esta tudo|indicador|fechamento/.test(text))
+  return reply('gestao',await managementSummaryText(key,pending));
+ if(/^(e )?(ontem|hoje|amanha|depois de amanha)$/.test(text)||/^(e )?(no dia seguinte|mais detalhes|detalha|detalhe|explica melhor|me explica)$/.test(text)){
+  if(ctx.intent==='ponto'&&employee)return reply('ponto',await employeePointCheckText(employee,date));
+  if(ctx.intent==='escalas')return reply('escalas',schedulesSummaryText(employee,date));
+  if(ctx.intent==='funcionarios')return reply('funcionarios',employeeReportText());
+  if(ctx.intent==='pendencias')return reply('pendencias',pendingSummaryText(pending));
+  return reply('gestao',await managementSummaryText(key,pending));
+ }
+ if(employee)
+  return reply('funcionarios',{text:'Encontrei '+employee.full_name+' ('+(employee.job_title||'cargo não informado')+', '+employeeDepartmentName(employee)+'). Posso verificar o ponto, a escala ou as pendências dele/dela — o que você quer?',actions:[{label:'Ver em Colaboradores',page:'colaboradores',employeeId:employee.id}]});
+ return reply('ajuda','Entendi — e quero responder com dado real, sem inventar. Consigo consultar agora em '+assistantChatScopeLabel()+':\n• “Relatório dos funcionários”\n• “O ponto dele está ok?” (ou pelo nome)\n• “Quais são as pendências?”\n• “Como estão as escalas?”\n• “Resumo da gestão”\nTambém posso abrir qualquer módulo: é só dizer “abre o controle de ponto”.');
 }
 async function sendAssistantChat(event,key){
  event.preventDefault();
@@ -1129,27 +1398,30 @@ async function sendAssistantChat(event,key){
  input.value='';input.style.height='';
  renderAssistantChat(key);
  assistantChatState[key].busy=true;
- if(send){send.disabled=true;send.textContent='Respondendo...'}
+ if(send){send.disabled=true;send.textContent='Consultando...'}
  const info=assistantChatInfo[key];
  const typing=document.createElement('div');
  typing.className='assistant-chat-row assistant';
- typing.innerHTML='<img class="assistant-chat-avatar" src="'+info.photo+'" alt="Foto de '+info.name+'"><div class="assistant-chat-bubble"><span class="assistant-chat-typing" aria-label="'+info.name+' está respondendo"><i></i><i></i><i></i></span></div>';
+ typing.innerHTML='<img class="assistant-chat-avatar" src="'+info.photo+'" alt="Foto de '+info.name+'"><div class="assistant-chat-bubble"><span class="assistant-chat-typing" aria-label="'+info.name+' está consultando"><i></i><i></i><i></i></span></div>';
  host.appendChild(typing);host.scrollTop=host.scrollHeight;
  try{
-  const reply=await assistantChatReply(key,text);
+  const result=await assistantChatReply(key,text);
   const updated=assistantChatHistory(key);
-  updated.push({role:'assistant',text:reply,at:new Date().toISOString()});
+  updated.push({role:'assistant',text:result.text,actions:result.actions||[],at:new Date().toISOString()});
   saveAssistantChatHistory(key,updated);
- }catch(e){
-  const updated=assistantChatHistory(key);
-  updated.push({role:'assistant',text:'Não consegui consultar os dados agora. Sua mensagem ficou salva aqui; toque em “Atualizar avisos” ou tente de novo em instantes.',at:new Date().toISOString()});
-  saveAssistantChatHistory(key,updated);
- }finally{
   assistantChatState[key].busy=false;
   if(send){send.disabled=false;send.textContent='Enviar'}
   renderAssistantChat(key);
-  input.focus();
+  if(result.openPage)await openAssistantModule(result.openPage,result.openEmployeeId);
+ }catch(e){
+  const updated=assistantChatHistory(key);
+  updated.push({role:'assistant',text:'Não consegui consultar os dados agora ('+(e.message||'erro de conexão')+'). Sua mensagem ficou salva aqui; tente de novo em instantes ou abra o módulo pelo menu.',at:new Date().toISOString()});
+  saveAssistantChatHistory(key,updated);
+  assistantChatState[key].busy=false;
+  if(send){send.disabled=false;send.textContent='Enviar'}
+  renderAssistantChat(key);
  }
+ input.focus();
  return false;
 }
 document.addEventListener('input',event=>{

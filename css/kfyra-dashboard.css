@@ -333,3 +333,7 @@ input,select,textarea{background:rgba(11,8,23,.66)!important;color:#fff!importan
  .assistant-chat-suggestions button{flex:1 1 calc(50% - 8px);padding:10px 8px}
 }
 @media(prefers-reduced-motion:reduce){.assistant-chat-messages{scroll-behavior:auto}.assistant-chat-typing i{animation:none}}
+
+.assistant-chat-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;white-space:normal}
+.assistant-chat-actions button{border:1px solid rgba(227,192,127,.55);background:rgba(227,192,127,.14);color:#ffe9bd;border-radius:999px;padding:8px 13px;font:700 12px 'DM Sans',sans-serif;cursor:pointer}
+.assistant-chat-actions button:hover{background:rgba(227,192,127,.28);color:#fff}
