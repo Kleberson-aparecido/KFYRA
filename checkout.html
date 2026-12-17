@@ -88,7 +88,7 @@ button.primary:disabled{opacity:.65}
 const SUPABASE_URL="https://guiadodxikdvsfrhedls.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_dhAqwNSfwGj8_nBnudx_Hw_gMZpnyEL";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let currentUser=null,company=null,plans=[],cycle="monthly",existingSubscription=false;
+let currentUser=null,company=null,plans=[],cycle="monthly",existingSubscription=false,checkoutSubmitting=false;
 const $=id=>document.getElementById(id);
 const money=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 function message(text,type="info"){const el=$("message");el.textContent=text;el.className="message "+type;}
@@ -111,6 +111,9 @@ function checkoutIdempotencyKey(planCode,paymentMethod){
   return key;
  }catch(e){return null}
 }
+function escapeCheckoutHtml(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 function isCustomerPlan(plan){
  return !/test|teste|sandbox/i.test(String(plan.plan_code||"")+" "+String(plan.name||""));
 }
@@ -120,7 +123,7 @@ function render(){
  $("plans").innerHTML=plans.map(p=>{
   const code=String(p.plan_code),price=Number(cycle==="annual"?p.annual_price:p.monthly_price);
   const limit=Number(p.max_employees ?? p.plan_code);const employeeText=Number.isFinite(limit)&&limit>0?(limit===1?'1 colaborador':limit.toLocaleString('pt-BR')+' colaboradores'):'limite personalizado';
-  return '<label class="plan"><input type="radio" name="plan" value="'+code+'" '+(code===chosen?'checked':'')+'><span class="plan-name">'+p.name+'</span><span class="plan-desc">Para até '+employeeText+'</span><span class="price">'+money(price)+'</span><span class="sub">'+(cycle==="annual"?"por ano · 15% de desconto":"por mês")+'</span></label>';
+  return '<label class="plan"><input type="radio" name="plan" value="'+escapeCheckoutHtml(code)+'" '+(code===chosen?'checked':'')+'><span class="plan-name">'+escapeCheckoutHtml(p.name)+'</span><span class="plan-desc">Para até '+employeeText+'</span><span class="price">'+money(price)+'</span><span class="sub">'+(cycle==="annual"?"por ano · 15% de desconto":"por mês")+'</span></label>';
  }).join("");
  updateSummary();
 }
@@ -175,12 +178,17 @@ async function init(){
 $("cycleSwitch").addEventListener("click",e=>{const b=e.target.closest("button[data-cycle]");if(!b)return;cycle=b.dataset.cycle;document.querySelectorAll("#cycleSwitch button").forEach(x=>x.classList.toggle("active",x===b));render();});
 $("plans").addEventListener("change",updateSummary);
 $("startPayment").addEventListener("click",async()=>{
+ if(checkoutSubmitting)return;
  const planCode=selectedPlan(),paymentMethod=document.querySelector('input[name="payment"]:checked')?.value;
  if(!planCode||!paymentMethod){message("Selecione um plano e uma forma de pagamento.","error");return;}
  const p=plans.find(x=>String(x.plan_code)===String(planCode));
+ if(!p){message("Plano selecionado não está mais disponível. Recarregue a página.","error");return;}
  const amount=Number(cycle==="annual"?p.annual_price:p.monthly_price);
+ if(!Number.isFinite(amount)||amount<=0){message("Valor do plano inválido. Fale com o suporte KFYRA antes de continuar.","error");return;}
  if(!confirm("ATENÇÃO: o KFYRA está em PRODUÇÃO. Confirma iniciar/recuperar a assinatura "+p.name+" por "+money(amount)+(cycle==="annual"?" ao ano?":" por mês?")+"? O pagamento será uma cobrança REAL no Asaas. Só confirme se deseja prosseguir."))return;
+ checkoutSubmitting=true;
  const button=$("startPayment");button.disabled=true;button.textContent="Criando cobrança...";
+ document.querySelectorAll('#plans input[name="plan"],#cycleSwitch button,input[name="payment"]').forEach(el=>{el.disabled=true;});
  try{
   const {data:{session}}=await supabaseClient.auth.getSession();
   if(!session)throw new Error("Sua sessão expirou. Entre novamente.");
@@ -190,7 +198,8 @@ $("startPayment").addEventListener("click",async()=>{
   if(data.invoice_url&&!isSafeInvoiceUrl(data.invoice_url)){throw new Error("A cobrança retornou um endereço de pagamento inesperado e foi bloqueada por segurança. Fale com o suporte KFYRA.");}
   if(data.invoice_url){message("Cobrança disponível. Redirecionando para a página segura do Asaas. A empresa será ativada somente após a confirmação do pagamento.","success");button.textContent="Abrindo fatura do Asaas...";window.location.assign(data.invoice_url);}
   else{message(data.message||"Assinatura registrada. Aguardando a primeira fatura do Asaas. A empresa será ativada somente após a confirmação do pagamento.","success");button.textContent="Assinatura criada";}
- }catch(e){console.error(e);let detail=e.message||"Falha ao iniciar pagamento.";try{if(e.context?.json){const payload=await e.context.json();if(payload?.error)detail=payload.error;}}catch(_){}message(detail,"error");button.disabled=false;button.textContent="Tentar novamente";}
+ }catch(e){console.error(e);let detail=e.message||"Falha ao iniciar pagamento.";try{if(e.context?.json){const payload=await e.context.json();if(payload?.error)detail=payload.error;}}catch(_){}message(detail,"error");checkoutSubmitting=false;button.disabled=false;button.textContent="Tentar novamente";
+  if(!existingSubscription)document.querySelectorAll('#plans input[name="plan"],#cycleSwitch button,input[name="payment"]').forEach(el=>{el.disabled=false;});}
 });
 init();
 </script>

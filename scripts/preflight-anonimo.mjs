@@ -1,5 +1,6 @@
 // KFYRA — preflight SOMENTE LEITURA do acesso anônimo.
-// Não lê valores de linhas: pede só o status HTTP de cada tabela.
+// Não lê valores de linhas: limit=0 e só o status HTTP de cada tabela.
+// select=* evita falso positivo quando a tabela não tem coluna id.
 // Uso: SUPABASE_URL=... SUPABASE_PUBLISHABLE_KEY=... node scripts/preflight-anonimo.mjs
 // A chave publishable é pública (vai no navegador); nunca use service_role aqui.
 const base = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
@@ -24,7 +25,7 @@ let failures = 0;
 for (const table of tables) {
   let status = 'erro';
   try {
-    const res = await fetch(`${base}/rest/v1/${table}?select=id&limit=0`, {
+    const res = await fetch(`${base}/rest/v1/${table}?select=*&limit=0`, {
       headers: { apikey: key, authorization: `Bearer ${key}` },
     });
     status = res.status;

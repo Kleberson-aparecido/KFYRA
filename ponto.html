@@ -2076,6 +2076,25 @@ function camillyEhAgradecimento(t){return /^(obrigad[oa]+|valeu|brigad[oa]+|muit
 function camillyEhFollowup(t){
 return /^(e |e o |e a |e os |e as |tambem |e amanha|e hoje|e ontem|e no dia seguinte|no dia seguinte|mais detalhes|me explica|explica melhor|pode detalhar|qual horario|qual o horario|e depois|e antes|sim|nao|pode|quero|isso|certo|entendi|e ai)/.test(t);
 }
+async function tentarCamillyServidor(texto){
+ // IA no servidor (homologação): só para perguntas abertas que a Camilly
+ // local não soube responder. Consulta real de ponto/escala continua local,
+ // com dados do próprio colaborador. Sem chave no navegador; fallback local.
+ try{
+  if(localStorage.getItem("kfyra-assistant-server")!=="1")return null;
+  if(sessionStorage.getItem("kfyra-assistant-server-off")==="1")return null;
+  if(/senha|cpf|salario|pix|conta bancaria|dados bancarios/.test(camillyNormalizar(texto)))return null;
+  const {data,error}=await supabaseClient.functions.invoke("kfyra-assistant-chat",{
+   body:{assistant:"camilly",message:texto,company_id:colaboradorAtual?.company_id}});
+  if(error||!data||typeof data.answer!=="string"||!data.answer.trim()){
+   sessionStorage.setItem("kfyra-assistant-server-off","1");return null;
+  }
+  return data.answer.trim().slice(0,8000);
+ }catch(e){
+  try{sessionStorage.setItem("kfyra-assistant-server-off","1")}catch(_){}
+  return null;
+ }
+}
 async function responderCamilly(texto){
 const t=camillyNormalizar(texto);
 if(!usuarioAtual||!colaboradorAtual)return "Sua sessão não está ativa. Entre novamente no Meu Ponto para eu consultar seus dados. 💚";
@@ -2187,7 +2206,11 @@ document.getElementById("camillyForm").addEventListener("submit",async function(
  e.preventDefault();const input=document.getElementById("camillyInput"),texto=input.value.trim();if(!texto)return;
  adicionarMensagemCamilly(texto,"user");input.value="";const botao=document.getElementById("camillySend"),campo=document.getElementById("camillyInput");botao.disabled=true;campo.disabled=true;
  const digitando=mostrarDigitacaoCamilly();
- try{const resposta=await responderCamilly(texto);await pausaCamilly(450);digitando.remove();await digitarRespostaCamilly(resposta)}
+ try{let resposta=await responderCamilly(texto);
+ if(/^Quero te ajudar!|^Não consegui concluir/.test(resposta)){
+  const servidor=await tentarCamillyServidor(texto);if(servidor)resposta=servidor;
+ }
+ await pausaCamilly(450);digitando.remove();await digitarRespostaCamilly(resposta)}
  catch(error){digitando.remove();adicionarMensagemCamilly("Tive um probleminha por aqui. Pode tentar mais uma vez? 💚","bot");console.error("Erro ao responder Camilly:",error)}
  finally{botao.disabled=false;campo.disabled=false;campo.focus()}
 });

@@ -72,3 +72,26 @@ Consulta anônima com a chave publishable ao projeto oficial
   ler linhas, recusa chave secreta) e roteiro completo em
   `docs/HOMOLOGACAO_SEGURA.md` (preflight → backup → teste → A×B/perfis →
   produção → conferir).
+
+## Continuação — preflight refeito (somente leitura, 2026-12-17)
+- O script de preflight foi corrigido (`select=*&limit=0`, sem ler linhas):
+  `select=id` gerava falso positivo em tabela sem coluna `id`.
+- Resultado ao vivo com a chave publishable: `companies`, `employees`,
+  `company_memberships`, `platform_incidents`, `departamentos`,
+  `employee_requests`, `attendance_records`, `employee_absences`,
+  `overtime_records` e `employee_private_data` responderam **401**
+  (anônimo negado); `finance_entries`, `assistant_conversations` e
+  `internal_access_grants` responderam **404** (ainda não existem);
+  `subscription_plans` respondeu 200 (catálogo público de planos, esperado).
+- Isso fecha a leitura anônima nessas tabelas, mas **não** homologa RLS:
+  isolamento autenticado empresa A×B, perfis/departamentos, INSERT/UPDATE/
+  DELETE, RPCs, Storage e Edge Functions continuam exigindo backup,
+  ambiente de teste e JWTs reais de cada cargo antes de vender.
+- Camilly (Meu Ponto) ligada à mesma IA do servidor atrás da flag de
+  homologação, só para perguntas abertas que a resposta local não resolve;
+  ponto/escala continuam consultados localmente com dados do colaborador.
+- Financeiro: edição de lançamento, busca/filtros (tipo, situação, mês) e
+  saldo por centro de custo/mês — servidor continua dependendo da tabela
+  `finance_entries` com RLS validada.
+- Checkout: escape de nome/código do plano, validação de valor e trava
+  anti-duplo-envio durante a criação da cobrança. Nenhuma cobrança gerada.
