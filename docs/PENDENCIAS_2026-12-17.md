@@ -52,3 +52,23 @@ Consulta anônima com a chave publishable ao projeto oficial
 5. **Checkout Asaas sandbox**: conta/ambiente de teste, webhook
    idempotente, ativação/cancelamento/inadimplência testados antes de vender.
 6. **Homologação por perfil** com contas reais de cada cargo e duas empresas.
+
+## Continuação (mesmo dia, sem tocar produção)
+- Chat Pedro/Thalita ligado à Edge Function `kfyra-assistant-chat` atrás de
+  flag de homologação (`kfyra-assistant-server=1`), com fallback automático
+  para as respostas locais com dados autorizados e trava para pedidos de
+  senha/CPF/salário/dados bancários (nem vão ao servidor).
+- Financeiro: baixa (pago/recebido) e reabertura, vencidos destacados,
+  fluxo dos próximos 30 dias, exportação CSV e leitura real pelo chat
+  (só admin/financeiro/contabilidade). Servidor continua dependendo da
+  tabela `finance_entries` com RLS validada.
+- Checkout: chave de idempotência por tentativa, planos de teste fora da
+  vitrine do cliente e redirecionamento só para HTTPS em `*.asaas.com`.
+  A Edge Function ainda precisa honrar a idempotência e o sandbox Asaas.
+- Autorização interna: dashboard/checkout já consultam a RPC proposta
+  `kfyra_has_internal_access` com fallback para a exceção atual durante a
+  transição; remover o e-mail fixo só após concessão criada e validada.
+- Homologação: `scripts/preflight-anonimo.mjs` (somente status HTTP, sem
+  ler linhas, recusa chave secreta) e roteiro completo em
+  `docs/HOMOLOGACAO_SEGURA.md` (preflight → backup → teste → A×B/perfis →
+  produção → conferir).
