@@ -411,23 +411,23 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <div class="logo-sub">GESTÃO INTELIGENTE</div>
 <div class="menu">
 <div class="menu-title">PRINCIPAL</div>
-<button class="active" onclick="showPage('inicio',this)">▦ Visão geral</button>
-<button onclick="showPage('live',this)">◉ KFYRA LIVE</button>
-<button onclick="showPage('colaboradores',this)">♙ Colaboradores</button>
-<button onclick="showPage('departamentos',this)">▤ Departamentos</button>
-<button onclick="showPage('ponto',this)">◷ Controle de ponto</button>
-<button onclick="showPage('escalas',this)">▦ Escalas</button>
-<button onclick="showPage('solicitacoes',this)">▣ Solicitações</button>
-<button onclick="showPage('suporte',this)">⚑ Suporte TI / Abrir chamado <span class="menu-badge" id="supportMenuBadge"></span></button>
+<button data-page="inicio" class="active" onclick="showPage('inicio',this)">▦ Visão geral</button>
+<button data-page="live" onclick="showPage('live',this)">◉ KFYRA LIVE</button>
+<button data-page="colaboradores" onclick="showPage('colaboradores',this)">♙ Colaboradores</button>
+<button data-page="departamentos" onclick="showPage('departamentos',this)">▤ Departamentos</button>
+<button data-page="ponto" onclick="showPage('ponto',this)">◷ Controle de ponto</button>
+<button data-page="escalas" onclick="showPage('escalas',this)">▦ Escalas</button>
+<button data-page="solicitacoes" onclick="showPage('solicitacoes',this)">▣ Solicitações</button>
+<button data-page="suporte" onclick="showPage('suporte',this)">⚑ Suporte TI / Abrir chamado <span class="menu-badge" id="supportMenuBadge"></span></button>
 <div class="menu-title">GESTÃO</div>
-<button onclick="showPage('relatorios',this)">▥ Relatórios</button>
-<button onclick="showPage('fechamento',this)">▣ Fechamento mensal</button>
-<button onclick="showPage('disciplinar',this)">⚖ Disciplinar</button>
-<button onclick="showPage('configuracoes',this)">⚙ Configurações</button>
+<button data-page="relatorios" onclick="showPage('relatorios',this)">▥ Relatórios</button>
+<button data-page="fechamento" onclick="showPage('fechamento',this)">▣ Fechamento mensal</button>
+<button data-page="disciplinar" onclick="showPage('disciplinar',this)">⚖ Disciplinar</button>
+<button data-page="configuracoes" onclick="showPage('configuracoes',this)">⚙ Configurações</button>
 <div class="menu-title">INTELIGÊNCIA KFYRA</div>
-<button onclick="showPage('pedro',this)">✦ Pedro <span class="menu-badge" id="pedroMenuBadge"></span></button>
-<button onclick="showPage('thalita',this)">✧ Thalita <span class="menu-badge" id="thalitaMenuBadge"></span></button>
-<button onclick="showPage('departamento',this)">⌂ Meu departamento</button>
+<button data-page="pedro" onclick="showPage('pedro',this)">✦ Pedro <span class="menu-badge" id="pedroMenuBadge"></span></button>
+<button data-page="thalita" onclick="showPage('thalita',this)">✧ Thalita <span class="menu-badge" id="thalitaMenuBadge"></span></button>
+<button data-page="departamento" onclick="showPage('departamento',this)">⌂ Meu departamento</button>
 </div>
 <div class="sidebar-bottom"><button onclick="logout()">↪ Sair da plataforma</button></div>
 </aside>
@@ -450,7 +450,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
     <h2>Gestão inteligente.<br><em>Visão completa.</em></h2>
     <p>Um espaço único para acompanhar pessoas, jornadas e decisões da sua empresa.</p>
     <div class="imperial-welcome-actions">
-      <button type="button" onclick="showPage('live',document.querySelector('.menu button[onclick*=\'live\']'))">Abrir KFYRA Live <span>↗</span></button>
+      <button data-page="live" type="button" onclick="showPage('live',document.querySelector('.menu button[onclick*=\'live\']'))">Abrir KFYRA Live <span>↗</span></button>
       <span class="imperial-secure"><b>✦</b> Ambiente empresarial</span>
     </div>
   </div>
@@ -459,11 +459,11 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 </div>
 <div class="imperial-quick-head"><div><span class="imperial-eyebrow dark">ACESSO RÁPIDO</span><h2>O que você deseja gerenciar?</h2></div><span class="imperial-quick-note">Escolha um módulo para continuar</span></div>
 <div class="imperial-quick-grid">
-  <button class="imperial-quick-card" onclick="showPage('colaboradores',document.querySelector('.menu button[onclick*=\'colaboradores\']'))"><span class="quick-icon">♙</span><strong>Colaboradores</strong><small>Equipe, cadastros e vínculos</small><b>Explorar módulo ↗</b></button>
-  <button class="imperial-quick-card" onclick="showPage('ponto',document.querySelector('.menu button[onclick*=\'ponto\']'))"><span class="quick-icon">◷</span><strong>Jornada e ponto</strong><small>Marcações e horas excedentes</small><b>Explorar módulo ↗</b></button>
-  <button class="imperial-quick-card" onclick="showPage('escalas',document.querySelector('.menu button[onclick*=\'escalas\']'))"><span class="quick-icon">▦</span><strong>Escalas</strong><small>Horários, ciclos e folgas</small><b>Explorar módulo ↗</b></button>
-  <button class="imperial-quick-card" onclick="showPage('solicitacoes',document.querySelector('.menu button[onclick*=\'solicitacoes\']'))"><span class="quick-icon">✉</span><strong>Solicitações</strong><small>Decisões e acompanhamentos</small><b>Explorar módulo ↗</b></button>
-  <button class="imperial-quick-card" onclick="showPage('suporte',document.querySelector('.menu button[onclick*=\'suporte\']'))"><span class="quick-icon">⚑</span><strong>Suporte TI</strong><small>Problema no sistema? Abra um chamado com print do erro</small><b>Abrir chamado ↗</b></button>
+  <button data-page="colaboradores" class="imperial-quick-card" onclick="showPage('colaboradores',document.querySelector('.menu button[onclick*=\'colaboradores\']'))"><span class="quick-icon">♙</span><strong>Colaboradores</strong><small>Equipe, cadastros e vínculos</small><b>Explorar módulo ↗</b></button>
+  <button data-page="ponto" class="imperial-quick-card" onclick="showPage('ponto',document.querySelector('.menu button[onclick*=\'ponto\']'))"><span class="quick-icon">◷</span><strong>Jornada e ponto</strong><small>Marcações e horas excedentes</small><b>Explorar módulo ↗</b></button>
+  <button data-page="escalas" class="imperial-quick-card" onclick="showPage('escalas',document.querySelector('.menu button[onclick*=\'escalas\']'))"><span class="quick-icon">▦</span><strong>Escalas</strong><small>Horários, ciclos e folgas</small><b>Explorar módulo ↗</b></button>
+  <button data-page="solicitacoes" class="imperial-quick-card" onclick="showPage('solicitacoes',document.querySelector('.menu button[onclick*=\'solicitacoes\']'))"><span class="quick-icon">✉</span><strong>Solicitações</strong><small>Decisões e acompanhamentos</small><b>Explorar módulo ↗</b></button>
+  <button data-page="suporte" class="imperial-quick-card" onclick="showPage('suporte',document.querySelector('.menu button[onclick*=\'suporte\']'))"><span class="quick-icon">⚑</span><strong>Suporte TI</strong><small>Problema no sistema? Abra um chamado com print do erro</small><b>Abrir chamado ↗</b></button>
 </div>
 <div class="imperial-pedro imperial-thalita">
   <div class="imperial-pedro-photo"><img src="assets/thalita.jpeg?v=2" alt="Thalita, KFYRA IA" loading="eager"></div>
@@ -483,7 +483,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <div class="card"><div class="card-label">Plano</div><div class="card-number" style="font-size:19px" id="planIndicator">—</div><div class="card-note">Plano da empresa</div></div>
 </div>
 <div class="exec-pulse">
- <div class="exec-pulse-head"><div><span class="dept-kicker">PULSO EXECUTIVO</span><h3>A empresa em uma leitura</h3></div><button class="btn btn-secondary" onclick="showPage('live',document.querySelector('.menu button[onclick*=live]'))">Abrir KFYRA LIVE ↗</button></div>
+ <div class="exec-pulse-head"><div><span class="dept-kicker">PULSO EXECUTIVO</span><h3>A empresa em uma leitura</h3></div><button data-page="live" class="btn btn-secondary" onclick="showPage('live',document.querySelector('.menu button[onclick*=live]'))">Abrir KFYRA LIVE ↗</button></div>
  <div class="exec-bars">
   <div class="exec-bar-row"><span>Colaboradores ativos</span><div class="exec-track"><i id="execBarActive"></i></div><strong id="execValActive">—</strong></div>
   <div class="exec-bar-row"><span>Departamentos</span><div class="exec-track gold"><i id="execBarDept"></i></div><strong id="execValDept">—</strong></div>
@@ -804,9 +804,9 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
   <div class="assistant-grid">
    <div class="panel"><div class="panel-header"><h3>Pendências para você</h3><strong id="pedroPendingCount">—</strong></div><div id="pedroAlerts" class="assistant-alerts"><div class="empty">Carregando pendências...</div></div></div>
    <div class="panel"><h3 style="margin-bottom:12px">Acesso rápido</h3><div class="assistant-actions">
-    <button class="btn" onclick="showPage('solicitacoes',document.querySelector('.menu button[onclick*=solicitacoes]'))">Solicitações</button>
-    <button class="btn btn-secondary" onclick="showPage('departamento',document.querySelector('.menu button[onclick*=departamento]'))">Meu departamento</button>
-    <button class="btn btn-secondary" onclick="showPage('live',document.querySelector('.menu button[onclick*=live]'))">KFYRA LIVE</button>
+    <button data-page="solicitacoes" class="btn" onclick="showPage('solicitacoes',document.querySelector('.menu button[onclick*=solicitacoes]'))">Solicitações</button>
+    <button data-page="departamento" class="btn btn-secondary" onclick="showPage('departamento',document.querySelector('.menu button[onclick*=departamento]'))">Meu departamento</button>
+    <button data-page="live" class="btn btn-secondary" onclick="showPage('live',document.querySelector('.menu button[onclick*=live]'))">KFYRA LIVE</button>
     <button class="btn btn-secondary" onclick="loadAssistantAlerts()">↻ Atualizar avisos</button>
    </div><p class="hint" style="margin-top:14px">O Pedro mostra somente pendências do departamento autorizado para o seu perfil. Administrador da empresa vê a visão geral.</p></div>
   </div>
@@ -839,8 +839,8 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
   <div class="assistant-grid">
    <div class="panel"><div class="panel-header"><h3>Avisos da Thalita</h3><strong id="thalitaPendingCount">—</strong></div><div id="thalitaAlerts" class="assistant-alerts"><div class="empty">Carregando avisos...</div></div></div>
    <div class="panel"><h3 style="margin-bottom:12px">Como ela ajuda</h3><p class="hint" style="line-height:1.8">Orientação sobre módulos, apoio à gestão e ao RH e integração com o Pedro — sempre respeitando as permissões do seu perfil e o departamento autorizado.</p><div class="assistant-actions" style="margin-top:14px">
-    <button class="btn" onclick="showPage('pedro',document.querySelector('.menu button[onclick*=pedro]'))">Ir para o Pedro</button>
-    <button class="btn btn-secondary" onclick="showPage('departamento',document.querySelector('.menu button[onclick*=departamento]'))">Meu departamento</button>
+    <button data-page="pedro" class="btn" onclick="showPage('pedro',document.querySelector('.menu button[onclick*=pedro]'))">Ir para o Pedro</button>
+    <button data-page="departamento" class="btn btn-secondary" onclick="showPage('departamento',document.querySelector('.menu button[onclick*=departamento]'))">Meu departamento</button>
    </div></div>
   </div>
   <div class="panel assistant-chat-panel" aria-label="Chat de atendimento com a Thalita">
@@ -904,8 +904,97 @@ let privateEmployeesData={};
 let editingEmployeeId=null,editingDepartmentId=null,editingScheduleId=null;
 let selectedPhotoFile=null,existingPhotoPath=null,employeePhotoObjectUrl=null;
 
-const canManage=()=>['admin_empresa','rh'].includes(currentRole);
-const canViewRequests=()=>['admin_empresa','rh','gerente','coordenador','supervisor'].includes(currentRole);
+// HIERARQUIA:INICIO — matriz de cargos/permissões (funções puras, testáveis)
+// Cargo, departamento e nível de autorização são coisas separadas: o nome do
+// departamento direciona a área, mas quem manda no acesso é o perfil efetivo
+// (papel do vínculo + cargo + departamento). Financeiro e contabilidade nunca
+// controlam ponto nem veem documentos de saúde; ponto é do administrador/RH.
+function hierarchyNormalize(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+function departmentKindFromName(name){
+ const n=hierarchyNormalize(name);
+ if(/(^|[^a-z])(rh|recursos humanos|gestao de pessoas|departamento pessoal)([^a-z]|$)/.test(n))return 'rh';
+ if(/contabil|contabilidade|fiscal/.test(n))return 'contabilidade';
+ if(/financ|tesouraria|contas a pagar|contas a receber/.test(n))return 'financeiro';
+ if(/operac|logist|producao|estoque|expedicao|almoxarifado/.test(n))return 'operacoes';
+ if(/comercial|vendas/.test(n))return 'comercial';
+ return 'geral';
+}
+function detectProfileFrom(role,jobTitle,deptKind){
+ const r=hierarchyNormalize(role).replace(/[\s-]+/g,'_');
+ const job=hierarchyNormalize(jobTitle);
+ if(['admin_empresa','admin','administrador','administrador_empresa','proprietario','dono','owner'].includes(r)||/administrador da empresa|proprietario/.test(job))return 'admin';
+ if(['rh','recursos_humanos','gestao_de_pessoas','departamento_pessoal'].includes(r)||/(^|[^a-z])rh([^a-z]|$)|recursos humanos|gestao de pessoas|departamento pessoal/.test(job))return 'rh';
+ if(['financeiro','financas','tesouraria'].includes(r)||/financeir|tesouraria/.test(job))return 'financeiro';
+ if(['contabilidade','contabil','fiscal'].includes(r)||/contabil|contador|fiscal/.test(job))return 'contabilidade';
+ // Departamento financeiro/contábil direciona e restringe mesmo sem papel
+ // específico: quem loga do financeiro cai no financeiro, sem ponto.
+ if(deptKind==='financeiro')return 'financeiro';
+ if(deptKind==='contabilidade')return 'contabilidade';
+ // Quem trabalha no RH (sem ser só colaborador comum de outro setor) atua
+ // como RH: controla ponto, faltas e atestados da empresa.
+ if(deptKind==='rh'&&!['colaborador','employee','funcionario'].includes(r))return 'rh';
+ if(['supervisor','supervisor_operacional','lider','lider_operacional'].includes(r)||/supervisor|lider de|lideranca operacional/.test(job))return 'supervisor';
+ if(['gerente','coordenador','gestor'].includes(r)||/gerente|coordenador|gestor/.test(job))return 'gerente';
+ return 'colaborador';
+}
+const PROFILE_LABELS={admin:'Administrador da empresa',rh:'RH',financeiro:'Financeiro',contabilidade:'Contabilidade',supervisor:'Supervisor operacional',gerente:'Gerente / Coordenador',colaborador:'Colaborador'};
+function permissionsForProfile(profile){
+ const base={profile,scope:'self',home:'departamento',pages:['departamento','solicitacoes','suporte','pedro','thalita'],
+  canManagePeople:false,canControlPoint:false,canViewTeamPoint:false,canViewRequests:true,canDecideRequests:false,
+  canViewAbsenceDetail:false,canViewAbsenceSituation:false,canViewSchedules:false,canViewLive:false,canViewTeam:false};
+ if(profile==='admin')return{...base,scope:'company',home:'inicio',
+  pages:['inicio','live','colaboradores','departamentos','ponto','escalas','solicitacoes','suporte','relatorios','fechamento','disciplinar','configuracoes','pedro','thalita','departamento'],
+  canManagePeople:true,canControlPoint:true,canViewTeamPoint:true,canDecideRequests:true,
+  canViewAbsenceDetail:true,canViewAbsenceSituation:true,canViewSchedules:true,canViewLive:true,canViewTeam:true};
+ if(profile==='rh')return{...base,scope:'company',home:'departamento',
+  pages:['inicio','live','colaboradores','departamentos','ponto','escalas','solicitacoes','suporte','relatorios','fechamento','disciplinar','pedro','thalita','departamento'],
+  canManagePeople:true,canControlPoint:true,canViewTeamPoint:true,canDecideRequests:true,
+  canViewAbsenceDetail:true,canViewAbsenceSituation:true,canViewSchedules:true,canViewLive:true,canViewTeam:true};
+ if(profile==='financeiro'||profile==='contabilidade')return{...base,scope:'department',
+  pages:['departamento','colaboradores','solicitacoes','suporte','relatorios','pedro','thalita'],canViewTeam:true};
+ if(profile==='supervisor'||profile==='gerente')return{...base,scope:'department',
+  pages:['departamento','live','colaboradores','escalas','solicitacoes','suporte','relatorios','pedro','thalita'],
+  canViewAbsenceSituation:true,canViewSchedules:true,canViewLive:true,canViewTeam:true};
+ return base;
+}
+// HIERARQUIA:FIM
+let currentProfile='colaborador',currentPermissions=permissionsForProfile('colaborador');
+function refreshPermissions(){
+ const kind=departmentKindFromName(currentDepartment?.nome||'');
+ currentProfile=detectProfileFrom(currentRole,currentEmployee?.job_title||'',kind);
+ // Conta de teste do fundador: acesso total ao painel por ordem expressa
+ // dele (sem pagar). Substituir por autorização interna no backend é
+ // pendência registrada — não ampliar esta exceção para outras contas.
+ if(String(currentUser?.email||'').toLowerCase()==='souzakleber876@gmail.com')currentProfile='admin';
+ currentPermissions=permissionsForProfile(currentProfile);
+ if(currentPermissions.scope==='company')departmentScopeId=null;
+ else if(currentPermissions.scope==='department')departmentScopeId=currentDepartment?.id||'__sem_departamento__';
+ else departmentScopeId='__proprio__';
+ return currentPermissions;
+}
+const canManage=()=>currentPermissions.canManagePeople;
+const canControlPoint=()=>currentPermissions.canControlPoint;
+const canViewRequests=()=>currentPermissions.canViewRequests;
+const canAccessPage=page=>currentPermissions.pages.includes(page);
+function applyPermissionUI(){
+ document.querySelectorAll('[data-page]').forEach(el=>{
+  el.classList.toggle('hidden',!canAccessPage(el.getAttribute('data-page')));
+ });
+ // Títulos de grupo do menu somem quando nenhum item do grupo é permitido.
+ document.querySelectorAll('.menu-title').forEach(title=>{
+  let el=title.nextElementSibling,visible=false;
+  while(el&&!el.classList.contains('menu-title')){
+   if(el.tagName==='BUTTON'&&!el.classList.contains('hidden'))visible=true;
+   el=el.nextElementSibling;
+  }
+  title.classList.toggle('hidden',!visible);
+ });
+ ['newEmployeeButton','newDepartmentButton','newScheduleButton'].forEach(id=>{if($(id))$(id).classList.toggle('hidden',!canManage())});
+ if($('employeePrivateSection'))$('employeePrivateSection').classList.toggle('hidden',!canManage());
+ if($('employeeBankSection'))$('employeeBankSection').classList.toggle('hidden',!canManage());
+ const label=PROFILE_LABELS[currentProfile]||currentRole||'Usuário';
+ if($('userRole'))$('userRole').textContent=label+(currentDepartment?.nome?' · '+currentDepartment.nome:'');
+}
 const dayNames=['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Domingo'];
 function $(id){return document.getElementById(id)}
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -922,62 +1011,138 @@ function onlyDigits(value){return String(value||'').replace(/\D/g,'')}
 
 // DEPARTAMENTO / INTELIGÊNCIA KFYRA
 function normalizeDeptName(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
-function isCompanyAdmin(){return currentRole==='admin_empresa'}
+function isCompanyAdmin(){return currentProfile==='admin'}
 function resolveCurrentEmployee(){
- currentEmployee=employeesData.find(e=>e.user_id&&e.user_id===currentUser.id)
+ const found=employeesData.find(e=>e.user_id&&e.user_id===currentUser.id)
   ||employeesData.find(e=>String(e.email||'').toLowerCase()===String(currentUser.email||'').toLowerCase())
   ||null;
- currentDepartment=currentEmployee?.department_id?departmentsData.find(d=>d.id===currentEmployee.department_id)||null:null;
- // Admin vê a empresa toda. Demais perfis com departamento ficam restritos a ele.
- // RH sem departamento vinculado mantém a visão autorizada do papel.
- departmentScopeId=(!isCompanyAdmin()&&currentDepartment)?currentDepartment.id:null;
+ if(found)currentEmployee=found;
+ if(currentEmployee?.department_id){
+  currentDepartment=departmentsData.find(d=>d.id===currentEmployee.department_id)||currentDepartment;
+ }
+ refreshPermissions();
  return currentEmployee;
 }
+const REQUEST_TYPES_HIDDEN_FROM_FINANCE=['medical_certificate','time_correction'];
 function requestInScope(request){
- if(!departmentScopeId)return true;
+ // Financeiro/contabilidade não veem atestado nem correção de ponto.
+ if((currentProfile==='financeiro'||currentProfile==='contabilidade')&&REQUEST_TYPES_HIDDEN_FROM_FINANCE.includes(request.request_type))return false;
+ if(currentPermissions.scope==='company')return true;
+ if(currentPermissions.scope==='self')return !!currentEmployee&&String(request.employee_id)===String(currentEmployee.id);
  const emp=employeesData.find(e=>e.id===request.employee_id);
  return !!emp&&emp.department_id===departmentScopeId;
 }
 function scopeRequests(list){return (list||[]).filter(requestInScope)}
 function deptKind(){
- const n=normalizeDeptName(currentDepartment?.nome||(currentRole==='rh'?'rh':''));
- if(/(^|\b)(rh|recursos humanos|gestao de pessoas|pessoas)(\b|$)/.test(n))return 'rh';
- if(/financ|contabil|fiscal|tesouraria/.test(n))return 'financeiro';
- if(/comercial|vendas/.test(n))return 'comercial';
- if(/operac|logist|producao|estoque/.test(n))return 'operacoes';
- return 'geral';
+ if(currentProfile==='financeiro')return 'financeiro';
+ if(currentProfile==='contabilidade')return 'contabilidade';
+ if(currentProfile==='rh')return 'rh';
+ return departmentKindFromName(currentDepartment?.nome||'');
 }
 function renderDepartmentHome(){
  const title=$('deptHomeTitle'),sub=$('deptHomeSubtitle'),badge=$('deptHomeBadge'),host=$('deptHomeContent');
  if(!host)return;
- if(isCompanyAdmin()&&!currentDepartment){
-  title.textContent='Visão geral da empresa';sub.textContent='Perfil administrador: acesso à empresa toda.';badge.textContent='ADMINISTRADOR';
-  host.innerHTML='<div class="panel"><h3>Você está na visão geral</h3><p class="hint" style="margin-top:10px;line-height:1.8">Como administrador, você acompanha todos os departamentos. O Pedro e a Thalita avisam as pendências da empresa na aba Inteligência KFYRA.</p><div class="assistant-actions" style="margin-top:16px"><button class="btn" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[onclick*=pedro]\'))">Abrir o Pedro</button><button class="btn btn-secondary" onclick="showPage(\'inicio\',document.querySelector(\'.menu button[onclick*=inicio]\'))">Visão geral</button></div></div>';
+ const profileLabel=PROFILE_LABELS[currentProfile]||'Usuário';
+ if(currentProfile==='admin'){
+  title.textContent='Visão geral da empresa';sub.textContent='Administrador: acesso a todos os departamentos.';badge.textContent='ADMINISTRADOR';
+  host.innerHTML='<div class="panel"><h3>Você está na visão geral</h3><p class="hint" style="margin-top:10px;line-height:1.8">Como administrador, você acompanha todos os departamentos, o ponto, faltas e atestados. O Pedro e a Thalita avisam as pendências da empresa.</p><div class="assistant-actions" style="margin-top:16px"><button class="btn" onclick="showPage(\'inicio\',document.querySelector(\'.menu button[data-page=inicio]\'))">Visão geral</button><button class="btn btn-secondary" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[data-page=pedro]\'))">Abrir o Pedro</button></div></div>';
   return;
  }
- if(!currentDepartment){
+ if(currentPermissions.scope==='department'&&!currentDepartment){
   title.textContent='Departamento não vinculado';sub.textContent='Seu usuário ainda não está ligado a um departamento.';badge.textContent='REGULARIZAR VÍNCULO';
-  host.innerHTML='<div class="panel"><h3>Peça a regularização do seu vínculo</h3><p class="hint" style="margin-top:10px;line-height:1.8">Para cair direto na área do seu departamento e receber só os avisos dele, o RH ou administrador precisa vincular seu cadastro de colaborador a um departamento. Nenhum dado de outro departamento foi liberado.</p></div>';
+  host.innerHTML='<div class="panel"><h3>Peça a regularização do seu vínculo</h3><p class="hint" style="margin-top:10px;line-height:1.8">Para cair direto na área do seu departamento ('+escapeHTML(profileLabel)+') e receber só os avisos dele, o RH ou administrador precisa vincular seu cadastro de colaborador a um departamento. Nenhum dado de outro departamento foi liberado.</p></div>';
   return;
  }
- const kind=deptKind(),name=currentDepartment.nome||'Meu departamento';
- const team=employeesData.filter(e=>e.department_id===currentDepartment.id);
- title.textContent=name;sub.textContent='Você entrou direto na área do seu departamento.';badge.textContent=name.toUpperCase();
- const links={
-  rh:[['colaboradores','Colaboradores'],['solicitacoes','Solicitações'],['ponto','Controle de ponto'],['escalas','Escalas']],
-  financeiro:[['relatorios','Relatórios'],['fechamento','Fechamento mensal'],['solicitacoes','Solicitações'],['live','KFYRA LIVE']],
-  comercial:[['live','KFYRA LIVE'],['solicitacoes','Solicitações'],['colaboradores','Equipe'],['relatorios','Relatórios']],
-  operacoes:[['live','KFYRA LIVE'],['escalas','Escalas'],['ponto','Controle de ponto'],['solicitacoes','Solicitações']],
-  geral:[['live','KFYRA LIVE'],['solicitacoes','Solicitações'],['escalas','Escalas'],['colaboradores','Equipe']]
- }[kind];
- host.innerHTML='<div class="cards"><div class="card"><div class="card-label">Departamento</div><div class="card-number" style="font-size:22px">'+escapeHTML(name)+'</div><div class="card-note">Área autorizada do seu perfil</div></div>'
-  +'<div class="card"><div class="card-label">Pessoas no departamento</div><div class="card-number">'+team.length+'</div><div class="card-note">Colaboradores cadastrados</div></div>'
-  +'<div class="card"><div class="card-label">Solicitações pendentes</div><div class="card-number" id="deptPendingCount">—</div><div class="card-note">Somente deste departamento</div></div></div>'
+ const isRH=currentProfile==='rh';
+ const name=isRH?'Central de RH':(currentDepartment?.nome||(currentProfile==='colaborador'?'Minha área':'Meu departamento'));
+ const team=scopedEmployees();
+ const active=team.filter(e=>e.status==='active');
+ title.textContent=name;
+ sub.textContent=isRH?'Você entrou direto na área do RH: ponto, faltas, atestados e solicitações de todos os departamentos.'
+  :currentProfile==='colaborador'?'Sua área pessoal. Seu ponto, escala e solicitações ficam no Meu Ponto, com a Camilly.'
+  :'Você entrou direto no seu departamento. Só aparece o que o seu cargo pode ver.';
+ badge.textContent=(isRH?'RH':name).toUpperCase();
+ const linkSets={
+  rh:[['ponto','Controle de ponto'],['solicitacoes','Solicitações'],['colaboradores','Colaboradores'],['escalas','Escalas'],['fechamento','Fechamento mensal']],
+  financeiro:[['relatorios','Relatórios'],['colaboradores','Equipe do setor'],['solicitacoes','Solicitações do setor']],
+  contabilidade:[['relatorios','Relatórios'],['colaboradores','Equipe do setor'],['solicitacoes','Solicitações do setor']],
+  supervisor:[['live','KFYRA LIVE'],['escalas','Escalas'],['solicitacoes','Solicitações'],['colaboradores','Equipe do setor']],
+  gerente:[['live','KFYRA LIVE'],['escalas','Escalas'],['solicitacoes','Solicitações'],['colaboradores','Equipe do setor'],['relatorios','Relatórios']],
+  colaborador:[['solicitacoes','Minhas solicitações']]
+ };
+ const links=(linkSets[currentProfile]||linkSets.colaborador).filter(l=>canAccessPage(l[0]));
+ const showAbsence=currentPermissions.canViewAbsenceDetail||currentPermissions.canViewAbsenceSituation;
+ const teamRows=team.slice(0,30).map(e=>'<tr><td><strong>'+escapeHTML(e.full_name)+'</strong></td><td>'+escapeHTML(e.job_title||'—')+'</td><td>'+escapeHTML(departmentsData.find(d=>d.id===e.department_id)?.nome||'—')+'</td><td>'+escapeHTML(e.status==='active'?'Ativo':e.status==='terminated'?'Desligado':'Inativo')+'</td></tr>').join('');
+ host.innerHTML='<div class="cards">'
+  +'<div class="card"><div class="card-label">'+(isRH?'Área':'Departamento')+'</div><div class="card-number" style="font-size:22px">'+escapeHTML(name)+'</div><div class="card-note">'+escapeHTML(profileLabel)+'</div></div>'
+  +'<div class="card"><div class="card-label">Colaboradores '+(isRH?'da empresa':'no setor')+'</div><div class="card-number">'+team.length+'</div><div class="card-note">'+active.length+' ativo(s)</div></div>'
+  +'<div class="card"><div class="card-label">Solicitações pendentes</div><div class="card-number" id="deptPendingCount">—</div><div class="card-note">'+(isRH?'Todos os departamentos':'Somente do seu escopo')+'</div></div>'
+  +(showAbsence?'<div class="card"><div class="card-label">Faltas / ausências em análise</div><div class="card-number" id="deptAbsenceCount">—</div><div class="card-note" id="deptAbsenceNote">Consultando registros de hoje…</div></div>'
+   +'<div class="card"><div class="card-label">Atestados aguardando análise</div><div class="card-number" id="deptMedicalCount">—</div><div class="card-note">'+(currentPermissions.canViewAbsenceDetail?'Documento só RH/administrador':'Situação apenas — documento só do RH')+'</div></div>':'')
+  +'</div>'
+  +(showAbsence?'<div class="panel"><div class="panel-header"><h3>Situação de hoje — faltas e ausências</h3></div><div id="deptAbsenceList"><div class="empty">Consultando marcações e ausências autorizadas…</div></div><p class="hint" style="margin-top:10px">Sem marcação é alerta operacional, não falta confirmada. Quem confirma e decide é o RH ou o administrador.</p></div>':'')
+  +(currentPermissions.canViewTeam||isRH?'<div class="panel"><div class="panel-header"><h3>Colaboradores '+(isRH?'da empresa':'do setor')+'</h3><strong style="font-size:12px">'+team.length+'</strong></div><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Cargo</th><th>Departamento</th><th>Status</th></tr></thead><tbody>'+(teamRows||'<tr><td colspan="4" class="empty">Nenhum colaborador neste escopo.</td></tr>')+'</tbody></table></div></div>':'')
   +'<div class="panel"><div class="panel-header"><h3>Acesso rápido — '+escapeHTML(name)+'</h3></div><div class="assistant-actions">'
-  +links.map(l=>'<button class="btn btn-secondary" onclick="showPage(\''+l[0]+'\',document.querySelector(\'.menu button[onclick*='+l[0]+']\'))">'+l[1]+'</button>').join('')
-  +'<button class="btn" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[onclick*=pedro]\'))">Avisos do Pedro</button></div>'
-  +(kind==='financeiro'?'<p class="hint" style="margin-top:14px">O módulo Financeiro integrado está em construção; por enquanto use Relatórios e Fechamento mensal. Nada foi inventado aqui.</p>':'')
+  +links.map(l=>'<button class="btn btn-secondary" onclick="showPage(\''+l[0]+'\',document.querySelector(\'.menu button[data-page='+l[0]+']\'))">'+l[1]+'</button>').join('')
+  +(currentProfile==='colaborador'?'<a class="btn" href="ponto.html" style="text-decoration:none">Abrir Meu Ponto (Camilly)</a>':'')
+  +'<button class="btn" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[data-page=pedro]\'))">Avisos do Pedro</button></div>'
+  +(currentProfile==='financeiro'?'<p class="hint" style="margin-top:14px">Área do Financeiro: sem controle de ponto, sem atestados e sem módulos de outros setores. O módulo Financeiro integrado (contas a pagar/receber e fluxo de caixa) está em construção — nada foi inventado aqui.</p>':'')
+  +(currentProfile==='contabilidade'?'<p class="hint" style="margin-top:14px">Área da Contabilidade: sem controle de ponto e sem documentos médicos. Relatórios contábeis completos estão em construção — nada foi inventado aqui.</p>':'')
   +'</div>';
+ loadDepartmentHomeData();
+}
+async function loadDepartmentHomeData(){
+ if(!(currentPermissions.canViewAbsenceDetail||currentPermissions.canViewAbsenceSituation)||!currentCompany)return;
+ const team=scopedEmployees().filter(e=>e.status==='active');
+ const ids=team.map(e=>e.id);
+ const today=localDateInSaoPaulo(new Date());
+ const tomorrow=new Date(today+'T12:00:00Z');tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
+ const end=tomorrow.toISOString().slice(0,10);
+ try{
+  let absQuery=supabaseClient.from('employee_absences').select('id,employee_id,absence_type,start_date,end_date,status')
+   .eq('company_id',currentCompany.id).eq('status','pending').lte('start_date',today).gte('end_date',today);
+  let medQuery=supabaseClient.from('employee_requests').select('id,employee_id,request_type,requested_date,status')
+   .eq('company_id',currentCompany.id).eq('status','pending').eq('request_type','medical_certificate');
+  let markQuery=supabaseClient.from('attendance_records').select('id,employee_id,event_type,recorded_at')
+   .eq('company_id',currentCompany.id).eq('is_test',false)
+   .gte('recorded_at',today+'T00:00:00-03:00').lt('recorded_at',end+'T00:00:00-03:00');
+  if(currentPermissions.scope==='department'&&ids.length){absQuery=absQuery.in('employee_id',ids);medQuery=medQuery.in('employee_id',ids);markQuery=markQuery.in('employee_id',ids)}
+  const [abs,med,marks]=await Promise.all([absQuery,medQuery,markQuery]);
+  const absences=(abs.data||[]).filter(a=>ids.includes(a.employee_id));
+  const medical=(med.data||[]).filter(r=>ids.includes(r.employee_id));
+  const withEntry=new Set((marks.data||[]).filter(m=>m.event_type==='entrada').map(m=>m.employee_id));
+  const noEntry=team.filter(e=>!withEntry.has(e.id));
+  if($('deptAbsenceCount'))$('deptAbsenceCount').textContent=absences.length;
+  if($('deptAbsenceNote'))$('deptAbsenceNote').textContent=noEntry.length+' sem entrada registrada hoje (alerta, não falta confirmada)';
+  if($('deptMedicalCount'))$('deptMedicalCount').textContent=medical.length;
+  const host=$('deptAbsenceList');
+  if(host){
+   const rows=[];
+   absences.forEach(a=>{const emp=team.find(e=>e.id===a.employee_id);rows.push('<div class="live-dept-row"><span><strong>'+escapeHTML(emp?.full_name||'Colaborador')+'</strong> · ausência em análise'+(currentPermissions.canViewAbsenceDetail?' ('+escapeHTML(String(a.absence_type||'ausência').replace(/_/g,' '))+')':'')+'</span><strong>'+formatDate(a.start_date)+'–'+formatDate(a.end_date)+'</strong></div>')});
+   medical.forEach(r=>{const emp=team.find(e=>e.id===r.employee_id);rows.push('<div class="live-dept-row"><span><strong>'+escapeHTML(emp?.full_name||'Colaborador')+'</strong> · atestado aguardando análise do RH</span><strong>'+formatDate(r.requested_date)+'</strong></div>')});
+   noEntry.slice(0,15).forEach(e=>rows.push('<div class="live-dept-row"><span><strong>'+escapeHTML(e.full_name)+'</strong> · sem entrada registrada hoje</span><strong>verificar</strong></div>'));
+   host.innerHTML=rows.length?rows.join(''):'<div class="empty">Nenhuma falta, ausência ou atestado em análise neste escopo hoje.</div>';
+  }
+ }catch(e){
+  if($('deptAbsenceList'))$('deptAbsenceList').innerHTML='<div class="empty">Não foi possível consultar faltas/ausências agora.</div>';
+ }
+}
+function scopedRequestsQuery(select){
+ let q=supabaseClient.from('employee_requests').select(select).eq('company_id',currentCompany.id);
+ if(currentPermissions.scope==='department'){
+  const ids=scopedEmployees().map(e=>e.id);
+  q=q.in('employee_id',ids.length?ids:['__sem_colaboradores__']);
+ }else if(currentPermissions.scope==='self'){
+  q=q.eq('employee_id',currentEmployee?.id||'__sem_vinculo__');
+ }
+ if(currentProfile==='financeiro'||currentProfile==='contabilidade'){
+  q=q.not('request_type','in','(medical_certificate,time_correction)');
+ }
+ return q;
+}
+function requestDisplayLabel(type){
+ if(type==='medical_certificate'&&!currentPermissions.canViewAbsenceDetail)return 'Ausência justificada em análise';
+ return requestTypeLabels[type]||type;
 }
 async function loadAssistantAlerts(){
  const hosts=[$('pedroAlerts'),$('thalitaAlerts')].filter(Boolean);
@@ -989,17 +1154,16 @@ async function loadAssistantAlerts(){
   ['pedroMenuBadge','thalitaMenuBadge'].forEach(id=>{if($(id))$(id).textContent=''});renderExecutivePulse(0);
   return;
  }
- const {data,error}=await supabaseClient.from('employee_requests')
-  .select('id,employee_id,request_type,requested_date,status,created_at')
-  .eq('company_id',currentCompany.id).eq('status','pending')
+ const {data,error}=await scopedRequestsQuery('id,employee_id,request_type,requested_date,status,created_at')
+  .eq('status','pending')
   .order('created_at',{ascending:false}).limit(50);
  if(error){assistantPendingData=[];assistantPendingLoaded=false;hosts.forEach(h=>h.innerHTML='<div class="empty">Não foi possível carregar os avisos agora.</div>');return}
  const pending=scopeRequests(data||[]);
  assistantPendingData=pending;assistantPendingLoaded=true;
- const scopeLabel=departmentScopeId?(currentDepartment?.nome||'seu departamento'):'empresa toda';
+ const scopeLabel=assistantChatScopeLabel();
  const html=pending.length?pending.map(r=>{
    const emp=employeesData.find(e=>e.id===r.employee_id);
-   return '<button type="button" class="assistant-alert" onclick="openAssistantRequest(\''+r.id+'\')"><strong>'+escapeHTML(requestTypeLabels[r.request_type]||r.request_type)+'</strong><span>'+escapeHTML(emp?.full_name||'Colaborador')+' · '+escapeHTML(scopeLabel)+' · enviada em '+formatDateTime(r.created_at)+'</span><b>Analisar →</b></button>';
+   return '<button type="button" class="assistant-alert" onclick="openAssistantRequest(\''+r.id+'\')"><strong>'+escapeHTML(requestDisplayLabel(r.request_type))+'</strong><span>'+escapeHTML(emp?.full_name||'Colaborador')+' · '+escapeHTML(scopeLabel)+' · enviada em '+formatDateTime(r.created_at)+'</span><b>Analisar →</b></button>';
   }).join(''):'<div class="empty">Nenhuma pendência em '+escapeHTML(scopeLabel)+' agora. Tudo em dia por aqui.</div>';
  hosts.forEach(h=>h.innerHTML=html);
  ['pedroPendingCount','thalitaPendingCount','deptPendingCount'].forEach(id=>{if($(id))$(id).textContent=pending.length});
@@ -1010,7 +1174,7 @@ async function openAssistantRequest(id){
  await showRequestDetails(id);
 }
 function renderExecutivePulse(pending){
- const total=employeesData.length,active=employeesData.filter(e=>e.status==='active').length,dept=departmentsData.length;
+ const total=scopedEmployees().length,active=scopedEmployees().filter(e=>e.status==='active').length,dept=departmentsData.length;
  const set=(bar,val,pct,text)=>{if($(bar))$(bar).style.width=Math.max(4,Math.min(100,pct))+'%';if($(val))$(val).textContent=text};
  set('execBarActive','execValActive',total?active/total*100:0,active+' / '+total);
  set('execBarDept','execValDept',dept*12,dept);
@@ -1018,11 +1182,16 @@ function renderExecutivePulse(pending){
 }
 async function routeAfterLogin(){
  resolveCurrentEmployee();
+ applyPermissionUI();
  renderDepartmentHome();renderExecutivePulse();
  loadAssistantAlerts();
- if(isCompanyAdmin())return; // visão geral
- const btn=document.querySelector('.menu button[onclick*=departamento]');
- await showPage('departamento',btn);
+ // Direcionamento direto: admin -> visão geral; RH -> Central de RH;
+ // financeiro/contabilidade/supervisor/gerente -> seu departamento;
+ // colaborador -> sua área. Link com #pagina só abre se o cargo permite.
+ const hash=(location.hash||'').replace('#','');
+ const target=hash&&canAccessPage(hash)?hash:currentPermissions.home;
+ const btn=document.querySelector('.menu button[data-page="'+target+'"]');
+ await showPage(target,btn);
 }
 
 // CHAT DE ATENDIMENTO — PEDRO E THALITA (motor de autonomia)
@@ -1041,7 +1210,7 @@ function assistantChatKey(key){
  return 'kfyra-chat-'+key+'-'+(currentCompany?.id||'empresa')+'-'+(currentUser?.id||'usuario');
 }
 function assistantChatScopeLabel(){
- return departmentScopeId?(currentDepartment?.nome||'seu departamento'):'empresa toda';
+ return assistantChatScopeLabel2();
 }
 function assistantChatHistory(key){
  try{
@@ -1068,7 +1237,7 @@ function renderAssistantChat(key){
  host.innerHTML=list.map(m=>{
   const mine=m.role==='user';
   const actions=(!mine&&Array.isArray(m.actions)&&m.actions.length)
-   ?'<span class="assistant-chat-actions">'+m.actions.filter(a=>a&&assistantModulePages[a.page]).map(a=>'<button type="button" onclick="openAssistantModule(\''+a.page+'\''+(a.employeeId?',\''+String(a.employeeId).replace(/[^a-zA-Z0-9-]/g,'')+'\'':'')+')">'+escapeHTML(a.label||assistantModulePages[a.page])+' →</button>').join('')+'</span>':'';
+   ?'<span class="assistant-chat-actions">'+m.actions.filter(a=>a&&assistantModulePages[a.page]&&canAccessPage(a.page)).map(a=>'<button type="button" onclick="openAssistantModule(\''+a.page+'\''+(a.employeeId?',\''+String(a.employeeId).replace(/[^a-zA-Z0-9-]/g,'')+'\'':'')+')">'+escapeHTML(a.label||assistantModulePages[a.page])+' →</button>').join('')+'</span>':'';
   return '<div class="assistant-chat-row '+(mine?'user':'assistant')+'">'
    +(mine?'':'<img class="assistant-chat-avatar" src="'+info.photo+'" alt="Foto de '+info.name+'">')
    +'<div class="assistant-chat-bubble">'+escapeHTML(m.text)+actions
@@ -1078,8 +1247,8 @@ function renderAssistantChat(key){
  assistantChatState[key].ready=true;
 }
 async function openAssistantModule(page,employeeId){
- if(!assistantModulePages[page])return;
- await showPage(page,document.querySelector('.menu button[onclick*='+page+']'));
+ if(!assistantModulePages[page]||!canAccessPage(page))return;
+ await showPage(page,document.querySelector('.menu button[data-page="'+page+'"]'));
  if(page==='ponto'&&employeeId&&typeof selectPointEmployee==='function')await selectPointEmployee(employeeId);
  if(page==='colaboradores'&&employeeId){
   const emp=employeesData.find(e=>String(e.id)===String(employeeId));
@@ -1106,7 +1275,14 @@ function askAssistant(key,text){
  input.closest('form')?.requestSubmit();
 }
 function scopedEmployees(){
- return departmentScopeId?employeesData.filter(e=>e.department_id===departmentScopeId):employeesData;
+ if(currentPermissions.scope==='company')return employeesData;
+ if(currentPermissions.scope==='self')return currentEmployee?employeesData.filter(e=>String(e.id)===String(currentEmployee.id)):[];
+ return employeesData.filter(e=>e.department_id===departmentScopeId);
+}
+function assistantChatScopeLabel2(){
+ if(currentPermissions.scope==='company')return currentProfile==='rh'?'empresa toda (visão do RH)':'empresa toda';
+ if(currentPermissions.scope==='self')return 'seus próprios dados';
+ return currentDepartment?.nome||'seu departamento';
 }
 function assistantRequestLabel(type){
  const labels={time_correction:'Correção de ponto',day_off_change:'Troca de folga',schedule_change:'Alteração de escala',medical_certificate:'Atestado médico',attendance_declaration:'Declaração de horas/comparecimento',union_declaration:'Declaração sindical',other_declaration:'Outra declaração'};
@@ -1269,13 +1445,35 @@ async function teamPointTodayText(date){
  });
  return{text:'Ponto da equipe de '+assistantChatScopeLabel()+' em '+assistantDateLabel(date)+' (consultado agora):\n'+rows.join('\n')+'\n\nSem marcação não confirma falta sozinho. Para o detalhe de alguém, pergunte pelo nome.',actions:[{label:'Controle de ponto',page:'ponto'},{label:'KFYRA LIVE',page:'live'}]};
 }
+async function teamSituationText(date){
+ // Supervisor/gerente: situação da equipe do setor, sem horários de marcação
+ // (ponto detalhado é só do RH/administrador).
+ const team=scopedEmployees().filter(e=>e.status==='active');
+ if(!team.length)return{text:'Não há colaboradores ativos em '+assistantChatScopeLabel()+' para consultar a situação.',actions:[{label:'Meu departamento',page:'departamento'}]};
+ const marks=await fetchAssistantMarks(team.map(e=>e.id),date);
+ const byEmployee={};marks.forEach(m=>{(byEmployee[m.employee_id]=byEmployee[m.employee_id]||[]).push(m)});
+ const rows=team.map(emp=>{
+  const list=byEmployee[emp.id]||[];
+  const entry=list.find(m=>m.event_type==='entrada'),exit=[...list].reverse().find(m=>m.event_type==='saida');
+  const plan=typeof scheduleForEmployeeDate==='function'?scheduleForEmployeeDate(emp.id,date):null;
+  let state;
+  if(plan&&!plan.day.is_working)state=list.length?'folga na escala, mas há registro':'folga';
+  else if(!list.length)state='sem entrada registrada (verificar — não é falta confirmada)';
+  else if(entry&&exit)state='jornada encerrada';
+  else if(entry)state='presente / em jornada';
+  else state='registro incompleto — RH precisa conferir';
+  return'• '+emp.full_name+': '+state;
+ });
+ return{text:'Situação da equipe de '+assistantChatScopeLabel()+' em '+assistantDateLabel(date)+' (consultado agora, sem horários — ponto detalhado é do RH/administrador):\n'+rows.join('\n'),
+  actions:[{label:'Meu departamento',page:'departamento'},{label:'KFYRA LIVE',page:'live'}]};
+}
 function pendingSummaryText(pending){
  const scope=assistantChatScopeLabel();
  if(!canViewRequests())return{text:'Seu perfil não recebe solicitações de outros colaboradores, então eu não consulto pendências de terceiros para você. Suas próprias pendências ficam no Meu Ponto.',actions:[]};
  if(!pending.length)return{text:'Consultei agora: nenhuma solicitação pendente em '+scope+'. Tudo em dia nesse escopo. ✅',actions:[{label:'Abrir Solicitações',page:'solicitacoes'}]};
  const lines=pending.slice(0,8).map((r,i)=>{
   const emp=employeesData.find(e=>e.id===r.employee_id);
-  return(i+1)+'. '+assistantRequestLabel(r.request_type)+' — '+(emp?.full_name||'Colaborador')+(r.requested_date?', para '+formatDate(r.requested_date):'')+', enviada em '+formatDateTime(r.created_at)+'.';
+  return(i+1)+'. '+requestDisplayLabel(r.request_type)+' — '+(emp?.full_name||'Colaborador')+(r.requested_date?', para '+formatDate(r.requested_date):'')+', enviada em '+formatDateTime(r.created_at)+'.';
  });
  return{text:'Consultei agora e encontrei '+pending.length+' solicitação(ões) pendente(s) em '+scope+':\n'+lines.join('\n')
   +(pending.length>8?'\nE mais '+(pending.length-8)+' na aba Solicitações.':''),
@@ -1310,7 +1508,9 @@ async function managementSummaryText(key,pending){
  const team=scopedEmployees(),active=team.filter(e=>e.status==='active');
  const date=localDateInSaoPaulo(new Date());
  let pointLine='';
- try{
+ if(!canControlPoint()&&!currentPermissions.canViewAbsenceSituation){
+  pointLine='\n• Ponto: fora do seu perfil — controle de ponto é do RH/administrador.';
+ }else try{
   const marks=await fetchAssistantMarks(active.map(e=>e.id),date);
   const withEntry=new Set(marks.filter(m=>m.event_type==='entrada').map(m=>m.employee_id));
   const finished=new Set(marks.filter(m=>m.event_type==='saida').map(m=>m.employee_id));
@@ -1322,7 +1522,7 @@ async function managementSummaryText(key,pending){
  if(canViewRequests()&&pending.length)attention.push(pending.length+' solicitação(ões) aguardando análise');
  if(noSchedule.length)attention.push(noSchedule.length+' ativo(s) sem escala ('+noSchedule.map(e=>e.full_name).join(', ')+')');
  const text=(key==='pedro'?'Resumo operacional de ':'Leitura da gestão de ')+assistantChatScopeLabel()+' (consultado agora):\n'
-  +'• Equipe: '+team.length+' cadastrado(s), '+active.length+' ativo(s), em '+departmentsData.length+' departamento(s).'
+  +'• Equipe: '+team.length+' cadastrado(s), '+active.length+' ativo(s) em '+assistantChatScopeLabel()+'.'
   +pointLine
   +'\n• Solicitações: '+(canViewRequests()?(pending.length?pending.length+' pendente(s).':'nenhuma pendente.'):'fora do seu perfil.')
   +(overtime?'\n• Horas excedentes: '+overtime:'')
@@ -1375,6 +1575,9 @@ async function assistantChatReply(key,rawText){
 
  const wantsOpen=/\b(abre|abrir|abra|vai para|ir para|me leva|mostra a tela|abre ai)\b/.test(text);
  const modulePage=assistantModuleFromText(text);
+ if(wantsOpen&&modulePage&&!canAccessPage(modulePage)){
+  return reply('navegacao','A tela '+assistantModulePages[modulePage]+' não faz parte do acesso do seu cargo ('+(PROFILE_LABELS[currentProfile]||currentProfile)+'). Eu só abro e consulto o que seu perfil pode ver — por exemplo, sua área em Meu departamento.');
+ }
  if(wantsOpen&&modulePage&&!/relatorio dos funcionarios|ponto dele|ponto dela|esta ok|ta ok/.test(text)){
   const result={text:'Abrindo '+assistantModulePages[modulePage]+' para você.',actions:[{label:'Abrir '+assistantModulePages[modulePage],page:modulePage,employeeId:employee?.id}],openPage:modulePage,openEmployeeId:employee?.id};
   return reply('navegacao',result);
@@ -1385,8 +1588,13 @@ async function assistantChatReply(key,rawText){
  const asksPoint=/ponto|marcac|bateu|bateu o ponto|entrada|saida|jornada|trabalhou|atraso|atrasado|faltou|falta|presente|chegou/.test(text)
   ||(/esta ok|ta ok|esta certo|ta certo|confer/.test(text)&&['ponto','funcionarios','gestao'].includes(ctx.intent));
  if(asksPoint){
-  if(!canManage()&&!(employee&&currentEmployee&&String(employee.id)===String(currentEmployee.id)))
+  const isSelf=employee&&currentEmployee&&String(employee.id)===String(currentEmployee.id);
+  if(currentProfile==='financeiro'||currentProfile==='contabilidade')
+   return reply('ponto','No seu cargo ('+(PROFILE_LABELS[currentProfile]||currentProfile)+') não entra controle de ponto: quem controla ponto, faltas e atestados é o RH ou o administrador da empresa. Eu sigo te ajudando com a equipe e as solicitações do seu setor.');
+  if(!canControlPoint()&&!isSelf){
+   if(currentPermissions.canViewAbsenceSituation)return reply('ponto',await teamSituationText(date));
    return reply('ponto','Seu perfil não consulta o ponto de outros colaboradores. Suas próprias marcações ficam no Meu Ponto, com a Camilly. Aqui eu mostro só o que seu perfil pode consultar.');
+  }
   if(employee)return reply('ponto',await employeePointCheckText(employee,date));
   if(ambiguous||/\b(ele|ela|dele|dela)\b/.test(text)){
    const names=scopedEmployees().filter(e=>e.status==='active').map(e=>e.full_name);
@@ -1413,11 +1621,15 @@ async function assistantChatReply(key,rawText){
   const overtime=await overtimePendingText();
   return reply('horas',{text:overtime||'Seu perfil não analisa horas excedentes de outros colaboradores. O extrato pessoal fica no Meu Ponto.',actions:[{label:'Controle de ponto',page:'ponto'}]});
  }
- if(/escala|folga|turno|horario de trabalho/.test(text))
+ if(/escala|folga|turno|horario de trabalho/.test(text)){
+  const isSelf=employee&&currentEmployee&&String(employee.id)===String(currentEmployee.id);
+  if(!currentPermissions.canViewSchedules&&!isSelf)
+   return reply('escalas','Escalas da equipe não fazem parte do acesso do seu cargo ('+(PROFILE_LABELS[currentProfile]||currentProfile)+'). Sua própria escala fica no Meu Ponto, com a Camilly.');
   return reply('escalas',schedulesSummaryText(employee,date));
+ }
  if(/departamento|setor/.test(text)&&!/relatorio|funcionario/.test(text)){
-  if(isCompanyAdmin()&&!currentDepartment)
-   return reply('departamento',{text:'Você é administrador, com visão da empresa toda: '+departmentsData.length+' departamento(s) e '+employeesData.length+' colaborador(es) cadastrado(s).',actions:[{label:'Abrir Departamentos',page:'departamentos'}]});
+  if(currentPermissions.scope==='company')
+   return reply('departamento',{text:'Seu cargo ('+(PROFILE_LABELS[currentProfile]||currentProfile)+') tem visão da empresa toda: '+departmentsData.length+' departamento(s) e '+scopedEmployees().length+' colaborador(es) cadastrado(s).',actions:[{label:'Abrir Departamentos',page:'departamentos'},{label:'Meu departamento',page:'departamento'}]});
   if(!currentDepartment)
    return reply('departamento','Seu usuário ainda não está vinculado a um departamento. Por segurança, eu não mostro dados de outro setor. Peça ao RH ou administrador para regularizar seu vínculo.');
   return reply('departamento',{text:'Seu departamento autorizado é '+currentDepartment.nome+', com '+scopedEmployees().length+' colaborador(es). Pendências e avisos que eu mostro são só desse departamento.',actions:[{label:'Meu departamento',page:'departamento'}]});
@@ -1425,7 +1637,11 @@ async function assistantChatReply(key,rawText){
  if(/resumo|gestao|atencao|prioridade|como esta a empresa|como esta tudo|indicador|fechamento/.test(text))
   return reply('gestao',await managementSummaryText(key,pending));
  if(/^(e )?(ontem|hoje|amanha|depois de amanha)$/.test(text)||/^(e )?(no dia seguinte|mais detalhes|detalha|detalhe|explica melhor|me explica)$/.test(text)){
-  if(ctx.intent==='ponto'&&employee)return reply('ponto',await employeePointCheckText(employee,date));
+  if(ctx.intent==='ponto'&&employee){
+   if(canControlPoint()||(currentEmployee&&String(employee.id)===String(currentEmployee.id)))return reply('ponto',await employeePointCheckText(employee,date));
+   if(currentPermissions.canViewAbsenceSituation)return reply('ponto',await teamSituationText(date));
+   return reply('ponto','Ponto detalhado é só do RH/administrador. No seu cargo eu mostro a situação do setor, sem horários.');
+  }
   if(ctx.intent==='escalas')return reply('escalas',schedulesSummaryText(employee,date));
   if(ctx.intent==='funcionarios')return reply('funcionarios',employeeReportText());
   if(ctx.intent==='pendencias')return reply('pendencias',pendingSummaryText(pending));
@@ -1481,6 +1697,29 @@ document.addEventListener('input',event=>{
 });
 
 // INICIALIZAÇÃO
+async function loadCurrentEmployeeContext(){
+ // Descobre cargo/departamento de quem logou ANTES de carregar listas, para
+ // as consultas já nascerem no escopo autorizado (não buscar tudo e filtrar).
+ const cols='id,employee_code,full_name,email,phone,job_title,status,hire_date,created_at,department_id,user_id,employment_type,profile_photo_url';
+ let found=null;
+ const byUser=await supabaseClient.from('employees').select(cols)
+  .eq('company_id',currentCompany.id).eq('user_id',currentUser.id).limit(1).maybeSingle();
+ if(byUser.data)found=byUser.data;
+ if(!found&&currentUser.email){
+  const byEmail=await supabaseClient.from('employees').select(cols)
+   .eq('company_id',currentCompany.id).eq('email',String(currentUser.email).toLowerCase()).limit(1).maybeSingle();
+  if(byEmail.data)found=byEmail.data;
+ }
+ currentEmployee=found||null;
+ if(currentEmployee?.department_id){
+  const {data:dept}=await supabaseClient.from('departamentos')
+   .select('id,id_da_empresa,nome,descrição,criado_em')
+   .eq('id',currentEmployee.department_id).eq('id_da_empresa',currentCompany.id).maybeSingle();
+  if(dept)currentDepartment=dept;
+ }
+ refreshPermissions();
+ return currentEmployee;
+}
 async function initializeDashboard(){
  const {data:{session},error}=await supabaseClient.auth.getSession();
  if(error||!session){location.href='login.html';return}
@@ -1500,20 +1739,18 @@ async function initializeDashboard(){
  }
  const {data:profile}=await supabaseClient.from('profiles').select('full_name').eq('id',currentUser.id).maybeSingle();
  $('userName').textContent=profile?.full_name||currentUser.email;
- $('userRole').textContent=currentRole||'Usuário';
+ refreshPermissions();
+ $('userRole').textContent=PROFILE_LABELS[currentProfile]||currentRole||'Usuário';
  $('companyName').textContent=company.name||'Minha empresa';
  const plans={'700':'Até 700 colaboradores','1400':'Até 1.400 colaboradores','enterprise':'Enterprise'};
  const plan=plans[company.plan_code]||'Plano contratado';
  $('companyPlan').textContent=plan;
  $('planIndicator').textContent=plan;
- ['newEmployeeButton','newDepartmentButton','newScheduleButton'].forEach(id=>$(id).classList.toggle('hidden',!canManage()));
- $('employeePrivateSection').classList.toggle('hidden',!canManage());
- $('employeeBankSection').classList.toggle('hidden',!canManage());
- const requestButton=document.querySelector('.menu button[onclick*="solicitacoes"]');
- if(requestButton)requestButton.classList.toggle('hidden',!canViewRequests());
+ await loadCurrentEmployeeContext();
+ applyPermissionUI();
  await loadDepartments();
- await loadSchedules();
  await loadEmployees();
+ await loadSchedules();
  await routeAfterLogin();
  initAssistantChats();
 }
@@ -1660,7 +1897,9 @@ async function uploadEmployeePhoto(employeeId){
 // DEPARTAMENTOS
 async function loadDepartments(){
  if(!currentCompany)return;
- const {data,error}=await supabaseClient.from('departamentos').select('id,id_da_empresa,nome,descrição,criado_em').eq('id_da_empresa',currentCompany.id).order('nome');
+ let deptQuery=supabaseClient.from('departamentos').select('id,id_da_empresa,nome,descrição,criado_em').eq('id_da_empresa',currentCompany.id);
+ if(currentPermissions.scope!=='company')deptQuery=deptQuery.eq('id',currentDepartment?.id||'__sem_departamento__');
+ const {data,error}=await deptQuery.order('nome');
  if(error){$('departmentsTable').innerHTML=`<tr><td colspan="5" class="empty">Erro: ${escapeHTML(error.message)}</td></tr>`;return}
  departmentsData=data||[];
  $('totalDepartments').textContent=departmentsData.length;
@@ -1756,9 +1995,14 @@ async function loadSchedules(){
   scheduleDaysData=[];
  }
 
- const {data:assign,error:ae}=await supabaseClient.from('employee_work_schedules').select('id,company_id,employee_id,schedule_id,effective_from,effective_until,created_at').eq('company_id',currentCompany.id).order('effective_from',{ascending:false});
+ let assignQuery=supabaseClient.from('employee_work_schedules').select('id,company_id,employee_id,schedule_id,effective_from,effective_until,created_at').eq('company_id',currentCompany.id);
+ if(currentPermissions.scope!=='company'){
+  const scopedIds=scopedEmployees().map(e=>e.id);
+  assignQuery=assignQuery.in('employee_id',scopedIds.length?scopedIds:['__sem_colaboradores__']);
+ }
+ const {data:assign,error:ae}=await assignQuery.order('effective_from',{ascending:false});
  if(ae){showScheduleMessage('Erro ao carregar atribuições: '+ae.message,'error');assignmentsData=[]}else assignmentsData=assign||[];
- renderSchedules();updateScheduleOptions();renderEmployeeScheduleAssignments();
+ renderSchedules();updateScheduleOptions();renderEmployeeScheduleAssignments();if(employeesData.length)renderEmployees(scopedEmployees());
 }
 
 function scheduleLabel(s){return s.schedule_type==='cyclic'?'Cíclica':'Fixa semanal'}
@@ -2233,13 +2477,16 @@ function renderEmployeeScheduleAssignments(){
 // COLABORADORES
 async function loadEmployees(){
  if(!currentCompany)return;
- const {data,error}=await supabaseClient.from('employees').select('id,employee_code,full_name,email,phone,job_title,status,hire_date,created_at,department_id,user_id,employment_type,profile_photo_url').eq('company_id',currentCompany.id).order('created_at',{ascending:false});
+ let empQuery=supabaseClient.from('employees').select('id,employee_code,full_name,email,phone,job_title,status,hire_date,created_at,department_id,user_id,employment_type,profile_photo_url').eq('company_id',currentCompany.id);
+ if(currentPermissions.scope==='department')empQuery=empQuery.eq('department_id',currentDepartment?.id||'__sem_departamento__');
+ else if(currentPermissions.scope==='self')empQuery=empQuery.eq('id',currentEmployee?.id||'__sem_vinculo__');
+ const {data,error}=await empQuery.order('created_at',{ascending:false});
  if(error){$('employeesTable').innerHTML=`<tr><td colspan="9" class="empty">Erro ao carregar colaboradores: ${escapeHTML(error.message)}</td></tr>`;return}
  employeesData=data||[];
  if(canManage())await loadPrivateEmployeeData();
  $('totalEmployees').textContent=employeesData.length;
  $('activeEmployees').textContent=employeesData.filter(e=>e.status==='active').length;
- renderEmployees(employeesData);renderDepartments();renderEmployeeScheduleAssignments();
+ renderEmployees(scopedEmployees());renderDepartments();renderEmployeeScheduleAssignments();
 }
 function currentAssignment(employeeId){return assignmentsData.find(a=>a.employee_id===employeeId&&!a.effective_until)||assignmentsData.find(a=>a.employee_id===employeeId)}
 function renderEmployees(list){
@@ -2250,12 +2497,12 @@ function renderEmployees(list){
   const dep=departmentsData.find(d=>d.id===e.department_id),ass=currentAssignment(e.id),sch=schedulesData.find(s=>s.id===ass?.schedule_id);
   let access=e.user_id?'<button class="btn btn-linked" disabled>Acesso vinculado</button>':e.status==='active'&&e.email?`<button class="btn btn-invite" id="invite-${e.id}" onclick="inviteEmployee('${e.id}')">Enviar convite</button>`:'<button class="btn btn-linked" disabled>Sem acesso</button>';
   const actions=canManage()?`<div class="actions"><button class="btn btn-edit" onclick="editEmployee('${e.id}')">Editar</button><button class="btn btn-delete" onclick="deleteEmployee('${e.id}')">Desligar</button>${access}</div>`:'—';
-  return `<tr><td><strong>${escapeHTML(e.full_name)}</strong></td><td>${escapeHTML(e.employee_code||'—')}</td><td>${escapeHTML(e.job_title||'—')}</td><td>${escapeHTML(e.employment_type||'CLT')}</td><td>${escapeHTML(dep?.nome||'—')}</td><td>${escapeHTML(sch?.name||'—')}</td><td>${escapeHTML(e.email||'—')}</td><td><span class="badge ${escapeHTML(e.status||'active')}">${escapeHTML(labels[e.status]||e.status||'Ativo')}</span></td><td>${actions}</td></tr>`;
+  return `<tr><td><strong>${escapeHTML(e.full_name)}</strong></td><td>${escapeHTML(e.employee_code||'—')}</td><td>${escapeHTML(e.job_title||'—')}</td><td>${escapeHTML(e.employment_type||'CLT')}</td><td>${escapeHTML(dep?.nome||'—')}</td><td>${escapeHTML(sch?.name||'—')}</td><td>${canManage()?escapeHTML(e.email||'—'):'—'}</td><td><span class="badge ${escapeHTML(e.status||'active')}">${escapeHTML(labels[e.status]||e.status||'Ativo')}</span></td><td>${actions}</td></tr>`;
  }).join('');
 }
 function filterEmployees(){
  const q=$('employeeSearch').value.toLowerCase();
- renderEmployees(employeesData.filter(e=>{
+ renderEmployees(scopedEmployees().filter(e=>{
   const d=departmentsData.find(x=>x.id===e.department_id),s=schedulesData.find(x=>x.id===currentAssignment(e.id)?.schedule_id);
   return [e.full_name,e.email,e.employee_code,e.job_title,e.employment_type,d?.nome,s?.name].some(v=>(v||'').toLowerCase().includes(q));
  }));
@@ -2377,7 +2624,7 @@ function getRequestEmployee(request){return employeesData.find(e=>e.id===request
 async function loadRequests(){
  if(!currentCompany||!canViewRequests())return;
  $('requestsTable').innerHTML='<tr><td colspan="6" class="empty">Carregando solicitações...</td></tr>';
- const {data,error}=await supabaseClient.from('employee_requests').select('id,company_id,employee_id,user_id,request_type,description,requested_date,requested_start_time,requested_end_time,document_path,status,decision_reason,decided_by,decided_at,created_at,updated_at').eq('company_id',currentCompany.id).order('created_at',{ascending:false});
+ const {data,error}=await scopedRequestsQuery('id,company_id,employee_id,user_id,request_type,description,requested_date,requested_start_time,requested_end_time,document_path,status,decision_reason,decided_by,decided_at,created_at,updated_at').order('created_at',{ascending:false});
  if(error){$('requestsTable').innerHTML=`<tr><td colspan="6" class="empty">Erro ao carregar solicitações: ${escapeHTML(error.message)}</td></tr>`;showRequestMessage('Não foi possível carregar as solicitações: '+error.message,'error');return}
  requestsData=scopeRequests(data||[]);updateRequestCounters();renderRequests();loadAssistantAlerts();
  if(selectedRequest){const updated=requestsData.find(r=>r.id===selectedRequest.id);if(updated){selectedRequest=updated;await showRequestDetails(updated.id)}else closeRequestDetails()}
@@ -2390,11 +2637,13 @@ function renderRequests(){
  if(status!=='all')list=list.filter(r=>r.status===status);
  if(search)list=list.filter(r=>(getRequestEmployee(r)?.full_name||'').toLowerCase().includes(search));
  if(!list.length){tbody.innerHTML='<tr><td colspan="6" class="empty">Nenhuma solicitação encontrada.</td></tr>';return}
- tbody.innerHTML=list.map(r=>{const emp=getRequestEmployee(r);return `<tr><td><strong>${escapeHTML(emp?.full_name||'Colaborador não identificado')}</strong></td><td>${escapeHTML(requestTypeLabels[r.request_type]||r.request_type)}</td><td>${formatDate(r.requested_date)}</td><td>${formatDateTime(r.created_at)}</td><td>${requestStatusBadge(r.status)}</td><td><button class="btn btn-secondary" onclick="showRequestDetails('${r.id}')">Ver detalhes</button></td></tr>`}).join('');
+ tbody.innerHTML=list.map(r=>{const emp=getRequestEmployee(r);return `<tr><td><strong>${escapeHTML(emp?.full_name||'Colaborador não identificado')}</strong></td><td>${escapeHTML(requestDisplayLabel(r.request_type))}</td><td>${formatDate(r.requested_date)}</td><td>${formatDateTime(r.created_at)}</td><td>${requestStatusBadge(r.status)}</td><td><button class="btn btn-secondary" onclick="showRequestDetails('${r.id}')">Ver detalhes</button></td></tr>`}).join('');
 }
 async function openRequestDocument(path,button){
  if(!path){showRequestMessage('Esta solicitação não possui comprovante anexado.','error');return}
- if(!canViewRequests()){showRequestMessage('Você não possui permissão para visualizar este comprovante.','error');return}
+ const ownerRequest=requestsData.find(r=>r.document_path===path);
+ const isOwner=ownerRequest&&currentEmployee&&String(ownerRequest.employee_id)===String(currentEmployee.id);
+ if(!canManage()&&!isOwner){showRequestMessage('Comprovante e documento só podem ser abertos pelo RH, pelo administrador ou pelo próprio colaborador.','error');return}
  const originalText=button?button.textContent:'Visualizar comprovante';if(button){button.disabled=true;button.textContent='Gerando acesso seguro...'}
  try{
   const {data,error}=await supabaseClient.storage.from(BUCKET_COMPROVANTES).createSignedUrl(path,300);if(error)throw error;
@@ -2405,11 +2654,13 @@ async function openRequestDocument(path,button){
 }
 async function showRequestDetails(id){
  const request=requestsData.find(r=>r.id===id);if(!request)return;selectedRequest=request;
- const emp=getRequestEmployee(request),employeeName=emp?.full_name||'Colaborador não identificado',type=requestTypeLabels[request.request_type]||request.request_type,canDecide=canManage()&&request.status==='pending';
+ const emp=getRequestEmployee(request),employeeName=emp?.full_name||'Colaborador não identificado',type=requestDisplayLabel(request.request_type),canDecide=canManage()&&request.status==='pending';
+ const isOwnRequest=currentEmployee&&String(request.employee_id)===String(currentEmployee.id);
+ const hideMedical=request.request_type==='medical_certificate'&&!canManage()&&!isOwnRequest;
  $('requestDetailPanel').classList.remove('hidden');$('requestDecisionArea').classList.toggle('hidden',!canDecide);$('requestDecisionReason').value='';
  const period=request.requested_start_time||request.requested_end_time?`${request.requested_start_time||'—'} até ${request.requested_end_time||'—'}`:'—';
- const documentHTML=request.document_path?`<p><strong>Comprovante anexado:</strong></p><button type="button" class="request-document-link" onclick="openRequestDocument('${escapeHTML(request.document_path)}',this)">↗ Visualizar comprovante</button><p class="hint">O documento será aberto em uma nova aba por meio de um link privado e temporário.</p>`:'<p><strong>Comprovante:</strong> Nenhum arquivo anexado.</p>';
- $('requestDetails').innerHTML=`<div class="request-detail"><h4>${escapeHTML(type)}</h4><p><strong>Colaborador:</strong> ${escapeHTML(employeeName)}</p><p><strong>Tipo de solicitação:</strong> ${escapeHTML(type)}</p><p><strong>Data solicitada:</strong> ${formatDate(request.requested_date)}</p><p><strong>Horário solicitado:</strong> ${escapeHTML(period)}</p><p><strong>Enviada em:</strong> ${formatDateTime(request.created_at)}</p><p><strong>Status:</strong> ${requestStatusBadge(request.status)}</p><p><strong>Justificativa / descrição:</strong></p><p>${escapeHTML(request.description||'Nenhuma descrição informada.').replace(/\n/g,'<br>')}</p>${documentHTML}${request.decision_reason?`<p><strong>Observação da decisão:</strong></p><p>${escapeHTML(request.decision_reason)}</p>`:''}${request.decided_at?`<p><strong>Decidida em:</strong> ${formatDateTime(request.decided_at)}</p>`:''}</div>`;
+ const documentHTML=hideMedical?'<p><strong>Documento:</strong> protegido — somente RH ou administrador pode abrir o atestado. Você vê apenas a situação e o período.</p>':request.document_path?`<p><strong>Comprovante anexado:</strong></p><button type="button" class="request-document-link" onclick="openRequestDocument('${escapeHTML(request.document_path)}',this)">↗ Visualizar comprovante</button><p class="hint">O documento será aberto em uma nova aba por meio de um link privado e temporário.</p>`:'<p><strong>Comprovante:</strong> Nenhum arquivo anexado.</p>';
+ $('requestDetails').innerHTML=`<div class="request-detail"><h4>${escapeHTML(type)}</h4><p><strong>Colaborador:</strong> ${escapeHTML(employeeName)}</p><p><strong>Tipo de solicitação:</strong> ${escapeHTML(type)}</p><p><strong>Data solicitada:</strong> ${formatDate(request.requested_date)}</p><p><strong>Horário solicitado:</strong> ${escapeHTML(period)}</p><p><strong>Enviada em:</strong> ${formatDateTime(request.created_at)}</p><p><strong>Status:</strong> ${requestStatusBadge(request.status)}</p><p><strong>Justificativa / descrição:</strong></p><p>${hideMedical?'Descrição protegida (conteúdo de saúde — só RH/administrador).':escapeHTML(request.description||'Nenhuma descrição informada.').replace(/\n/g,'<br>')}</p>${documentHTML}${request.decision_reason?`<p><strong>Observação da decisão:</strong></p><p>${escapeHTML(request.decision_reason)}</p>`:''}${request.decided_at?`<p><strong>Decidida em:</strong> ${formatDateTime(request.decided_at)}</p>`:''}</div>`;
  $('requestHistory').innerHTML='<div class="empty">Carregando histórico...</div>';$('requestDetailPanel').scrollIntoView({behavior:'smooth',block:'start'});await loadRequestHistory(id);
 }
 async function loadRequestHistory(requestId){
@@ -2584,7 +2835,7 @@ function renderPointEmployeeSearch(){
  const box=$('pointEmployeeResults'),input=$('pointEmployeeSearch');if(!box||!input)return;
  const q=input.value.trim().toLocaleLowerCase('pt-BR');
  if(!q){box.innerHTML='';return}
- const matches=employeesData.filter(e=>(e.full_name||'').toLocaleLowerCase('pt-BR').includes(q)||(e.employee_code||'').toLocaleLowerCase('pt-BR').includes(q)).slice(0,10);
+ const matches=scopedEmployees().filter(e=>(e.full_name||'').toLocaleLowerCase('pt-BR').includes(q)||(e.employee_code||'').toLocaleLowerCase('pt-BR').includes(q)).slice(0,10);
  box.innerHTML=matches.length?matches.map(e=>`<button type="button" onclick="selectPointEmployee('${e.id}')"><strong>${escapeHTML(e.full_name)}</strong><span style="color:var(--muted);font-size:11px"> · ${escapeHTML(e.employee_code||'Sem matrícula')}</span></button>`).join(''):'<div class="empty">Nenhum colaborador encontrado.</div>';
 }
 async function selectPointEmployee(id){
@@ -3038,7 +3289,7 @@ function renderKfyraLive(rows,counts,absences,overtime){
  const classes={present:'present',break:'break',pause:'pause',finished:'finished',pending:'pending',off:''};
  $('liveRoster').innerHTML=rows.length?rows.map(row=>{
   const names={entrada:'Entrada',inicio_intervalo:'Início intervalo',retorno_intervalo:'Retorno intervalo',inicio_pausa:'Início pausa',retorno_pausa:'Retorno pausa',saida:'Saída'};
-  const last=row.latest?liveClock(row.latest.recorded_at)+' • '+(names[row.latest.event_type]||row.latest.event_type):'Sem marcação',cls=row.late&&row.state==='present'?'late':(classes[row.state]||''),label=row.late&&row.state==='present'?'Trabalhando • atrasado':row.label;
+  const last=row.latest?(canControlPoint()?liveClock(row.latest.recorded_at)+' • '+(names[row.latest.event_type]||row.latest.event_type):'Situação registrada (horário só RH/admin)'):'Sem marcação',cls=row.late&&row.state==='present'?'late':(classes[row.state]||''),label=row.late&&row.state==='present'?'Trabalhando • atrasado':row.label;
   return '<tr><td><div class="live-person"><div class="live-avatar">'+escapeHTML(liveInitials(row.employee.full_name))+'</div><div><strong>'+escapeHTML(row.employee.full_name)+'</strong><small>'+escapeHTML(row.employee.job_title||'Colaborador')+'</small></div></div></td><td>'+escapeHTML(row.department)+'</td><td>'+escapeHTML(row.shiftLabel)+'</td><td>'+escapeHTML(last)+'</td><td><span class="live-state '+cls+'">'+escapeHTML(label)+'</span></td></tr>';
  }).join(''):'<tr><td colspan="5" class="live-empty">Nenhum colaborador ativo cadastrado.</td></tr>';
  const groups={};rows.forEach(row=>{const key=row.department;if(!groups[key])groups[key]={total:0,on:0};groups[key].total++;if(['present','break','pause','finished'].includes(row.state))groups[key].on++});
@@ -3050,16 +3301,19 @@ async function loadKfyraLive(manual=false){
  try{
   const now=new Date(),date=localDateInSaoPaulo(now),tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);
   const start=date+'T00:00:00-03:00',end=localDateInSaoPaulo(tomorrow)+'T00:00:00-03:00';
+  const scopedIds=scopedEmployees().filter(x=>x.status==='active').map(x=>x.id);
+  let liveMarksQuery=supabaseClient.from('attendance_records').select('id,employee_id,event_type,recorded_at').eq('company_id',currentCompany.id).eq('is_test',false).gte('recorded_at',start).lt('recorded_at',end).order('recorded_at',{ascending:true});
+  if(currentPermissions.scope!=='company')liveMarksQuery=liveMarksQuery.in('employee_id',scopedIds.length?scopedIds:['__sem_colaboradores__']);
   const results=await Promise.all([
-   supabaseClient.from('attendance_records').select('id,employee_id,event_type,recorded_at').eq('company_id',currentCompany.id).eq('is_test',false).gte('recorded_at',start).lt('recorded_at',end).order('recorded_at',{ascending:true}),
+   liveMarksQuery,
    canManage()?supabaseClient.from('employee_absences').select('id,employee_id,absence_type,start_date,end_date').eq('company_id',currentCompany.id).eq('status','pending').lte('start_date',date).gte('end_date',date):Promise.resolve({data:null,error:null}),
    canManage()?supabaseClient.from('overtime_records').select('id,employee_id,work_date,minutes_worked').eq('company_id',currentCompany.id).eq('status','pending').eq('work_date',date):Promise.resolve({data:null,error:null}),
-   canViewRequests()?supabaseClient.from('employee_requests').select('id,employee_id,request_type,requested_date,created_at').eq('company_id',currentCompany.id).eq('status','pending').order('created_at',{ascending:false}).limit(20):Promise.resolve({data:null,error:null})
+   canViewRequests()?scopedRequestsQuery('id,employee_id,request_type,requested_date,created_at').eq('status','pending').order('created_at',{ascending:false}).limit(20):Promise.resolve({data:null,error:null})
   ]);
   if(results[0].error)throw new Error('Falha ao consultar marcações: '+results[0].error.message);if(results[1].error)throw new Error('Falha ao consultar ausências: '+results[1].error.message);if(results[2].error)throw new Error('Falha ao consultar horas excedentes: '+results[2].error.message);if(results[3].error)throw new Error('Falha ao consultar solicitações: '+results[3].error.message);
   const grouped={};(results[0].data||[]).forEach(mark=>{if(!grouped[mark.employee_id])grouped[mark.employee_id]=[];grouped[mark.employee_id].push(mark)});
   const ps=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now),pm={};ps.forEach(x=>pm[x.type]=x.value);
-  const nowMinutes=Number(pm.hour)*60+Number(pm.minute),active=employeesData.filter(x=>x.status==='active'),rows=active.map(e=>liveState(e,grouped[e.id]||[],date,nowMinutes));
+  const nowMinutes=Number(pm.hour)*60+Number(pm.minute),active=scopedEmployees().filter(x=>x.status==='active'),rows=active.map(e=>liveState(e,grouped[e.id]||[],date,nowMinutes));
   const counts={present:0,break:0,pause:0,finished:0,late:0,noEntry:0};
   rows.forEach(row=>{if(row.state==='present')counts.present++;if(row.state==='break')counts.break++;if(row.state==='pause')counts.pause++;if(row.state==='finished')counts.finished++;if(row.late)counts.late++;if(row.noEntry)counts.noEntry++});
   renderKfyraLive(rows,counts,canManage()?(results[1].data||[]).length:null,canManage()?(results[2].data||[]).length:null);
@@ -3114,9 +3368,11 @@ function renderSupportTickets(){
 }
 async function loadSupportTickets(){
  if(!currentCompany||!currentUser)return;
- const {data,error}=await supabaseClient.from('platform_incidents')
+ let supportQuery=supabaseClient.from('platform_incidents')
   .select('id,company_id,title,description,category,severity,status,source,reported_by,resolution,metadata,created_at,updated_at,resolved_at')
-  .eq('company_id',currentCompany.id).order('created_at',{ascending:false}).limit(50);
+  .eq('company_id',currentCompany.id);
+ if(!canManage())supportQuery=supportQuery.eq('reported_by',currentUser.id);
+ const {data,error}=await supportQuery.order('created_at',{ascending:false}).limit(50);
  if(error){showBox('supportMessage','Não foi possível carregar os chamados: '+(error.message||error),'error');return}
  supportTicketsData=data||[];renderSupportTickets();
 }
@@ -3169,8 +3425,30 @@ async function submitSupportTicket(event){
  return false;
 }
 
+function renderReports(){
+ const host=document.querySelector('#page-relatorios .panel');
+ if(!host)return;
+ const team=scopedEmployees(),active=team.filter(e=>e.status==='active');
+ const scope=assistantChatScopeLabel();
+ const pending=assistantPendingData;
+ host.innerHTML='<h3>Relatórios — '+escapeHTML(scope)+'</h3>'
+  +'<p class="hint" style="margin:10px 0;line-height:1.8">Leitura do seu escopo autorizado ('+escapeHTML(PROFILE_LABELS[currentProfile]||currentProfile)+'), com dados reais cadastrados. Sem números inventados.</p>'
+  +'<div class="cards"><div class="card"><div class="card-label">Colaboradores no escopo</div><div class="card-number">'+team.length+'</div><div class="card-note">'+active.length+' ativo(s)</div></div>'
+  +'<div class="card"><div class="card-label">Solicitações pendentes</div><div class="card-number">'+(pending?pending.length:'—')+'</div><div class="card-note">Somente do seu escopo</div></div>'
+  +(currentPermissions.scope==='company'?'<div class="card"><div class="card-label">Departamentos</div><div class="card-number">'+departmentsData.length+'</div><div class="card-note">Estrutura da empresa</div></div>':'')
+  +'</div>'
+  +((currentProfile==='financeiro'||currentProfile==='contabilidade')?'<p class="hint" style="margin-top:12px">Relatórios financeiros/contábeis completos (contas a pagar/receber, fluxo de caixa, centros de custo) estão em construção. Ponto, faltas e atestados não fazem parte desta área — são do RH/administrador.</p>':'')
+  +'<div class="assistant-actions" style="margin-top:14px"><button class="btn btn-secondary" onclick="showPage(\'departamento\',document.querySelector(\'.menu button[data-page=departamento]\'))">Minha área</button><button class="btn" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[data-page=pedro]\'))">Pedir leitura ao Pedro</button></div>';
+}
+
 // NAVEGAÇÃO / SESSÃO
 async function showPage(page,button){
+ if(currentCompany&&!canAccessPage(page)){
+  // Hierarquia: página fora do cargo não abre — volta para a área do perfil.
+  const home=currentPermissions.home;
+  if(page!==home)return showPage(home,document.querySelector('.menu button[data-page="'+home+'"]'));
+ }
+ if(history.replaceState)history.replaceState(null,'','#'+page);
  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('page-'+page)?.classList.remove('hidden');
  document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');
  const titles={
@@ -3198,7 +3476,8 @@ async function showPage(page,button){
    if($('closingMonth')&&!$('closingMonth').value)$('closingMonth').value=localDateInSaoPaulo(new Date()).slice(0,7);
    await loadMonthlyClosingReview();
   }
-  if(page==='departamentos')await loadDepartments();
+  if(page==='relatorios')renderReports();
+ if(page==='departamentos')await loadDepartments();
  if(page==='suporte')await loadSupportTickets();
  if(page==='pedro'||page==='thalita'){await loadAssistantAlerts();renderAssistantChat(page);setTimeout(()=>$(page+'ChatInput')?.focus(),60)}
  if(page==='departamento'){renderDepartmentHome();await loadAssistantAlerts()}
