@@ -1,0 +1,74 @@
+/* KFYRA — padrão visual único corporativo roxo.
+   Camada final sobre todas as páginas internas. Não altera IDs, JS,
+   Supabase, autenticação, ponto, escalas ou cálculos. */
+:root{
+  --k-ink:#0e0b1a;--k-deep:#171230;--k-surface:#1a1433;--k-violet:#7b5cc9;
+  --k-ametista:#8f6fe8;--k-lilas:#c4b0f2;--k-nevoa:#a99fc4;--k-ouro:#c9a86a;
+  --k-linha:#372b5e;--k-claro:#f5f3f8;--k-texto:#292532;--k-muted:#6f6885;
+  --green:#4b3485;--green2:#7b5cc9;--mint:#ece7fb;--gold:#c9a86a;
+  --bg:#f4f1fa;--text:#292532;--muted:#6f6885;--border:#e2dcf2;
+  --navy:#171230;--violet:#7b5cc9;--ice:#c4b0f2;--line:#e2dcf2;
+  --night:#171230;--night2:#211a3d;--royal:#7b5cc9;--opal:#f5f3f8;
+  --paper:#f4f1fa;--shadow:0 18px 48px rgba(23,18,48,.10);
+}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif!important;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.logo,.brand{font-family:"Manrope",system-ui,sans-serif!important;letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--k-ametista)!important;outline-offset:3px}
+::selection{background:var(--k-violet);color:#fff}
+
+/* Superfícies claras de trabalho, assinatura roxa profunda */
+body{background:linear-gradient(160deg,#f7f4fc,#efeaf9 60%,#f7f4fc)!important;color:var(--k-texto)}
+.sidebar,.brand-panel,.side,header{background:linear-gradient(165deg,#1d1540,#120e24 70%)!important;color:var(--k-claro)!important}
+.sidebar{border-right:1px solid var(--k-linha)!important}
+.menu a,.nav a,.nav button{border-radius:4px 14px 4px 14px!important}
+.menu a.active,.menu .active,.nav .active,.ky-nav-item.ativa{background:linear-gradient(120deg,var(--k-violet),var(--k-ametista))!important;color:#fff!important}
+.menu-title,.nav-label,.eyebrow,.logo-sub{color:var(--k-ouro)!important;letter-spacing:.18em}
+.logo i,.logo span,header span{color:var(--k-lilas)}
+
+/* Cartões e painéis: canto lapidado, borda violeta, sombra sóbria */
+.card,.painel-ponto,.login-box,.auth-card,.company-banner,.imperial-pedro,
+.thalita-workspace-head,.camilly-page,.summary,.method{
+  border:1px solid #e0d8f3!important;border-radius:6px 22px 6px 22px!important;
+  box-shadow:0 16px 42px rgba(23,18,48,.08)!important;background:#fff}
+.topbar{border-bottom:1px solid #e2dcf2!important;background:rgba(255,255,255,.82)!important;backdrop-filter:blur(12px)}
+
+/* Ações e formulários */
+button,.btn,.primary{font-family:"DM Sans",system-ui,sans-serif}
+button.primary,.primary,.btn-gold,.ky-nav-item.ativa{
+  background:linear-gradient(120deg,var(--k-violet),var(--k-ametista))!important;color:#fff!important;border-color:transparent!important}
+input,select,textarea{border:1px solid #d8cff0!important;border-radius:4px 14px 4px 14px!important;background:#fff!important;color:var(--k-texto)!important}
+input:focus,select:focus,textarea:focus{border-color:var(--k-violet)!important;box-shadow:0 0 0 3px rgba(123,92,201,.18)!important;outline:none!important}
+a{color:var(--k-violet)}
+.sidebar a,.brand-panel a,.side a,header a{color:var(--k-claro)}
+.switch .active{background:var(--k-violet)!important;color:#fff!important}
+.plan.popular,.method.selected{border-color:var(--k-ouro)!important}
+
+/* Tabelas e indicadores executivos */
+table{border-collapse:collapse}
+th{color:var(--k-muted)!important;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+td,th{border-bottom:1px solid #e8e2f5!important}
+tbody tr:hover{background:#f3effc!important}
+
+/* Inteligências: fotografias originais sempre visíveis, moldura reta */
+.imperial-pedro-photo,.thalita-profile-photo,.camilly-avatar{
+  border-radius:6px 18px 6px 18px!important;background:linear-gradient(135deg,var(--k-violet),var(--k-ouro))!important;
+  box-shadow:0 12px 30px rgba(23,18,48,.22)!important;overflow:hidden}
+.imperial-pedro-photo img,.thalita-profile-photo img,.camilly-avatar img{
+  display:block!important;opacity:1!important;visibility:visible!important;
+  width:100%!important;height:100%!important;object-fit:cover;border-radius:4px 15px 4px 15px!important}
+.imperial-pedro-star{display:none!important}
+.camilly-page-head{background:linear-gradient(120deg,#1d1540,#4b3485)!important;color:#fff!important}
+#areaLogada .camilly-page-head h3,#areaLogada .camilly-page-head p{color:#fff!important}
+.camilly-msg.bot{background:#f0ebfc!important;color:#342a58!important}
+.camilly-msg.user{background:linear-gradient(120deg,var(--k-violet),var(--k-ametista))!important;color:#fff!important}
+.camilly-online{color:#8fe3c0!important}
+.ky-bottom-nav{background:rgba(18,14,36,.96)!important;border:1px solid var(--k-linha)!important;border-radius:6px 20px 6px 20px!important}
+.ky-nav-item{color:#c9c2dc!important;border-radius:4px 14px 4px 14px!important}
+.ky-nav-badge{background:var(--k-ouro)!important;color:#171230!important}
+
+/* Página não encontrada no mesmo padrão */
+body:has(>main>h1){background:radial-gradient(800px 420px at 85% -10%,rgba(123,92,201,.45),transparent 60%),linear-gradient(160deg,#171230,#0e0b1a)!important;color:var(--k-claro)!important}
+body:has(>main>h1) a{color:var(--k-lilas)!important}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
