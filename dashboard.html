@@ -402,6 +402,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <link rel="stylesheet" href="css/imperio-cristal.css?v=1">
 <link rel="stylesheet" href="css/kfyra-padrao.css?v=2">
 <link rel="stylesheet" href="css/kfyra-dashboard.css?v=4">
+<link rel="stylesheet" href="css/kfyra-painel-final.css?v=1">
 </head>
 <body>
 <div class="layout">
@@ -2795,5 +2796,6 @@ async function showPage(page,button){
 async function logout(){await supabaseClient.auth.signOut();location.href='login.html'}
 initializeDashboard();
 </script>
+<script src="js/kfyra-painel-final.js?v=1"></script>
 </body>
 </html>
