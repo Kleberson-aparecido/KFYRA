@@ -1716,7 +1716,7 @@ areaDocumento.appendChild(criarElemento("p","detalhe","Comprovante anexado:"));
 try{
 const url=await criarLinkComprovante(item.document_path);
 const link=document.createElement("a");
-link.className="link-comprovante";link.href=url;link.target="_blank";
+link.className="link-comprovante";link.href=url;link.target="_blank";link.rel="noopener";
 link.rel="noopener noreferrer";link.textContent="Abrir comprovante";
 areaDocumento.appendChild(link);
 }catch(erroDocumento){

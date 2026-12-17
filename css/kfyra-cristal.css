@@ -1,0 +1,25 @@
+/* KFYRA — Império de Cristal: evolução visual aprovada em 2026-12-16.
+   Camada de apresentação sobre a landing atual. Não altera IDs, JS,
+   chamadas Supabase, login, ponto ou escalas. Roxo cristal, sem verde. */
+:root{
+  --void:#0b0618;--deep:#150a2e;--royal:#5b21b6;--violet:#8b5cf6;
+  --lilac:#c4b5fd;--crystal:#e9d5ff;--magenta:#d946ef;--gold:#e7c873;
+  --cristal-line:rgba(196,181,253,.28);
+  --cristal-glass:linear-gradient(155deg,rgba(255,255,255,.10),rgba(139,92,246,.08) 45%,rgba(255,255,255,.02));
+  --cristal-shadow:0 30px 80px rgba(11,6,24,.55),inset 0 1px 0 rgba(255,255,255,.16);
+}
+::selection{background:var(--violet);color:#fff}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:6px}
+.header{background:linear-gradient(120deg,rgba(11,6,24,.97),rgba(43,16,101,.94) 58%,rgba(91,33,182,.90))!important;border-bottom:1px solid var(--cristal-line)!important;box-shadow:0 18px 50px rgba(11,6,24,.35)}
+.logo{color:#fff!important}.logo::after{color:var(--gold)!important}
+.nav-links a{color:#ddd0ff!important}.nav-links a:hover{color:#fff!important}
+.hero{background:radial-gradient(1000px 560px at 88% -12%,rgba(139,92,246,.48),transparent 62%),radial-gradient(760px 500px at -12% 24%,rgba(217,70,239,.22),transparent 60%),radial-gradient(700px 520px at 55% 115%,rgba(91,33,182,.42),transparent 62%),linear-gradient(180deg,var(--void),var(--deep) 55%,var(--void))!important}
+.hero h1 span,.hero h1 em{background:linear-gradient(92deg,var(--crystal),var(--lilac) 45%,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.eyebrow{color:var(--gold)!important}.eyebrow:before{background:var(--gold)!important}
+.hero-copy{color:#d8c9f5!important}.hero-note{color:#b8a8d9!important}
+.btn-gold{background:linear-gradient(135deg,var(--crystal),var(--lilac) 45%,var(--gold))!important;color:#210b45!important;box-shadow:0 16px 38px rgba(139,92,246,.45)!important;border:1px solid rgba(255,255,255,.35)}
+.btn-outline{border-color:var(--cristal-line)!important;color:#fff!important;background:rgba(255,255,255,.04)}
+.preview-window,.live-board{background:var(--cristal-glass)!important;border:1px solid var(--cristal-line)!important;border-radius:26px!important;box-shadow:var(--cristal-shadow)!important;backdrop-filter:blur(14px)}
+.feature,.plan,.crew-card{border:1px solid rgba(139,92,246,.22)!important;border-radius:22px!important;box-shadow:0 18px 45px rgba(43,16,101,.10)}
+.feature:hover,.plan:hover,.crew-card:hover{border-color:rgba(139,92,246,.45)!important;box-shadow:0 24px 60px rgba(91,33,182,.20)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
