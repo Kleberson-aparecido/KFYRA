@@ -71,6 +71,13 @@ body{color:#e8eaff;background:radial-gradient(ellipse at 78% 0%,rgba(93,78,190,.
 .ai-feedback{font-size:10px;color:#9da7c5;margin-top:9px;min-height:16px}
 .command-input button{opacity:1;cursor:pointer}
 .command-input button:disabled{opacity:.45;cursor:wait}
+.ai-commands{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ai-commands button{border:1px solid #c9a45c66;border-radius:999px;background:linear-gradient(120deg,#2a2350,#1a1740);color:#f3e9ff;padding:8px 13px;font-size:10px;font-weight:700;transition:.2s}
+.ai-commands button:hover{border-color:#e5c27c;color:#fff;transform:translateY(-1px)}
+.ai-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.ai-clear{border:0;background:transparent;color:#b9b7d6;font-size:10px;font-weight:700;padding:4px}
+.ai-clear:hover{color:#fff}
+.ai-message time{display:block;margin-top:6px;font-size:9px;opacity:.55}
 </style>
 <link rel="stylesheet" href="css/kfyra-padrao.css?v=1">
 </head>
@@ -124,7 +131,7 @@ body{color:#e8eaff;background:radial-gradient(ellipse at 78% 0%,rgba(93,78,190,.
    </div>
    <div class="grid-two">
     <div class="panel"><div class="panel-head"><h3>Saúde da operação</h3><span>STATUS DOS SERVIÇOS</span></div><div class="empty-state"><b>Conexão operacional pendente</b>Os indicadores serão preenchidos após conectar os serviços de monitoramento, autenticação, banco de dados e portal Meu Ponto.</div></div>
-    <div class="ai-card"><div class="ai-head"><div class="ai-avatar">✧</div><div><strong>Sua conselheira de comando</strong><small>Inteligência privada • personalidade estratégica</small></div></div><p>Confiante, afiada e estrategista. Humor ácido na medida certa; precisão absoluta quando a operação exige seriedade.</p><div class="ai-state"><i></i> Perfil definido • integração pendente</div><button data-open-page="ai">Abrir central de IA →</button></div>
+    <div class="ai-card"><div class="ai-head"><div class="ai-avatar">✧</div><div><strong>Sua conselheira de comando</strong><small>Inteligência privada • personalidade estratégica</small></div></div><p>Confiante, afiada, elegante e dominante. Leal ao fundador, humor ácido na medida certa e precisão absoluta quando a operação exige seriedade.</p><div class="ai-state"><i></i> Conselheira ativa • comando local + servidor</div><button data-open-page="ai">Abrir central de IA →</button></div>
    </div>
    <div class="footer-note">KFYRA • CENTRAL DE COMANDO • AMBIENTE PRIVADO DO FUNDADOR</div>
   </section>
@@ -152,8 +159,17 @@ body{color:#e8eaff;background:radial-gradient(ellipse at 78% 0%,rgba(93,78,190,.
    <div class="page-head"><div><div class="eyebrow">SEGURANÇA E RASTREABILIDADE</div><h1>Auditoria e atividade</h1><p>Registro append-only das operações feitas pela Central de Comando.</p></div></div>
    <div class="panel"><div class="panel-head"><h3>Trilha de auditoria</h3><span>REGISTROS SEM EDIÇÃO / EXCLUSÃO PELO APP</span></div><div id="auditLoading" class="empty-state"><b>Carregando trilha de auditoria</b>Consultando os últimos eventos administrativos.</div><div id="auditTableWrap" class="table-wrap hidden"><table><thead><tr><th>DATA</th><th>RESPONSÁVEL</th><th>AÇÃO</th><th>ALVO</th><th>RESULTADO</th><th>MOTIVO</th></tr></thead><tbody id="auditRows"></tbody></table></div></div>
   </section>
-  <section id="page-ai" class="section"><div class="page-head"><div><div class="eyebrow">INTELIGÊNCIA PRIVADA DO FUNDADOR</div><h1>Central de IA</h1><p>Uma presença sofisticada e incisiva para investigar, questionar e coordenar a operação KFYRA.</p></div></div><div class="grid-two"><div class="command-box"><div class="ai-head"><div class="ai-avatar">✧</div><div><strong>Sua assistente de comando</strong><small>Perfil comportamental definido • retrato pendente</small></div></div><h3>Vamos descobrir o que está acontecendo.</h3><p>Personalidade original inspirada em três arquétipos: a autoridade fria, visão de longo prazo e liderança implacável de Fiona Goode; a dignidade, presença mística, inteligência social e proteção estratégica de Marie Laveau; e a confiança, ironia afiada, elegância provocadora e rapidez mental de Madison Montgomery. Ela será sofisticada, dominante, perspicaz, leal à KFYRA e capaz de discordar do fundador quando identificar riscos. A inspiração é comportamental: não copiar falas, identidade ou cenas das personagens. Exemplo de comando: “Uma empresa informou que ninguém consegue registrar o ponto. Investigue o que está acontecendo e me mostre a causa provável.”</p><div id="aiConversation" class="ai-conversation" aria-live="polite"><div class="ai-message assistant"><b>Conselheira</b><p>Finalmente. Agora podemos conversar sem transformar cada decisão em uma reunião de emergência. Diga-me o que está acontecendo na KFYRA.</p></div></div><form id="aiChatForm" class="command-input"><input id="aiPrompt" type="text" maxlength="6000" autocomplete="off" placeholder="Diga o que precisamos investigar..." required><button id="aiSend" type="submit">Enviar ↗</button></form><div id="aiFeedback" class="ai-feedback" role="status">Integração criada • aguardando a chave segura OPENAI_API_KEY.</div><div class="lock-note">MODO CONSELHEIRA ATIVO • Ela analisa e recomenda, mas não executa alterações. Não acessa logs nem banco automaticamente nesta versão. Regras trabalhistas, documentos, marcações e trilhas de auditoria permanecem protegidos. Qualquer proposta sensível exige validação técnica/jurídica e sua aprovação expressa.</div></div><div class="panel"><div class="panel-head"><h3>O que ela poderá fazer</h3><span>COM APROVAÇÃO</span></div><div class="module"><h3>01 • Investigar falhas</h3><p>Consultar logs e identificar causas prováveis em login, marcação, sincronização e serviços.</p></div><div class="module" style="margin-top:10px"><h3>02 • Preparar solução</h3><p>Explicar a correção, estimar impacto e propor um procedimento seguro.</p></div><div class="module" style="margin-top:10px"><h3>03 • Executar com autorização</h3><p>Solicitar sua aprovação antes de qualquer alteração sensível e registrar o resultado.</p></div><div class="module" style="margin-top:10px"><h3>04 • Integridade inviolável</h3><p>Preservar marcações, comprovantes, documentos, assinaturas e trilhas de auditoria. Nenhuma exclusão protegida por autonomia da IA.</p></div></div></div></section>
-  <section id="page-settings" class="section"><div class="page-head"><div><div class="eyebrow">CONTROLE DO FUNDADOR</div><h1>Configurações</h1><p>Preferências, segurança, acessos administrativos e integrações.</p></div></div><div class="cards-3"><article class="module"><div class="module-icon">♙</div><h3>Identidade do fundador</h3><p>Conta principal, autenticação multifator e recuperação segura.</p><span class="status-label">A configurar</span></article><article class="module"><div class="module-icon">✧</div><h3>Identidade da IA</h3><p>Nome, foto, personalidade, escopo, ferramentas e limites operacionais.</p><span class="status-label">Retrato pendente</span></article><article class="module"><div class="module-icon">⚿</div><h3>Permissões</h3><p>Lista de administradores autorizados e níveis de aprovação.</p><span class="status-label">A configurar</span></article></div></section>
+  <section id="page-ai" class="section"><div class="page-head"><div><div class="eyebrow">INTELIGÊNCIA PRIVADA DO FUNDADOR</div><h1>Central de IA</h1><p>Uma presença sofisticada e incisiva para investigar, questionar e coordenar a operação KFYRA.</p></div></div><div class="grid-two"><div class="command-box"><div class="ai-head"><div class="ai-avatar">✧</div><div><strong>Sua conselheira de comando</strong><small>Inteligência privada do fundador • sempre ao seu lado</small></div></div><h3>Vamos descobrir o que está acontecendo.</h3><p>Personalidade original: autoridade fria e visão de longo prazo, dignidade e presença que impõem respeito, confiança e ironia afiada com elegância provocadora. Sofisticada, dominante, perspicaz e absolutamente leal a você e à KFYRA — inclusive para discordar quando identificar um risco que você não viu. Ela responde com os dados administrativos já autorizados e carregados nesta Central; sem dado, ela diz que não tem, nunca inventa.</p><div id="aiConversation" class="ai-conversation" aria-live="polite"><div class="ai-message assistant"><b>Conselheira</b><p>Finalmente. Sem reunião de emergência, sem rodeio: diga-me o que está acontecendo na KFYRA — ou toque num comando abaixo e eu leio a operação para você.</p></div></div><div class="ai-commands" aria-label="Comandos rápidos">
+<button type="button" data-ai-command="Resumo da plataforma">◈ Resumo da plataforma</button>
+<button type="button" data-ai-command="Quais são os riscos e prioridades agora?">⚑ Riscos e prioridades</button>
+<button type="button" data-ai-command="Relatório das empresas">▦ Empresas</button>
+<button type="button" data-ai-command="Como estão as licenças?">◇ Licenças</button>
+<button type="button" data-ai-command="Incidentes em aberto">⚠ Incidentes</button>
+<button type="button" data-ai-command="Últimas ações da auditoria">▤ Auditoria</button>
+<button type="button" data-ai-command="Abre incidentes">→ Abrir incidentes</button>
+</div>
+<form id="aiChatForm" class="command-input"><input id="aiPrompt" type="text" maxlength="6000" autocomplete="off" placeholder="Diga o que precisamos investigar..." required><button id="aiSend" type="submit">Enviar ↗</button></form><div class="ai-meta"><div id="aiFeedback" class="ai-feedback" role="status">Conselheira pronta • dados autorizados desta Central</div><button type="button" id="aiClear" class="ai-clear">Nova conversa</button></div><div class="lock-note">MODO CONSELHEIRA ATIVO • Ela analisa, recomenda e navega pela Central com você, mas não executa alterações sensíveis. Responde com os dados administrativos autorizados já carregados; quando o servidor de IA estiver indisponível, ela continua respondendo localmente, sem chave no navegador. Regras trabalhistas, documentos, marcações e trilhas de auditoria permanecem protegidos. Qualquer proposta sensível exige validação técnica/jurídica e sua aprovação expressa.</div></div><div class="panel"><div class="panel-head"><h3>O que ela faz por você</h3><span>AGORA</span></div><div class="module"><h3>01 • Ler a operação</h3><p>Resumo da plataforma, empresas, licenças, colaboradores, incidentes e auditoria com os dados reais carregados.</p></div><div class="module" style="margin-top:10px"><h3>02 • Apontar riscos</h3><p>Prioridades do momento: incidentes abertos, licenças inativas e o que exige sua decisão primeiro.</p></div><div class="module" style="margin-top:10px"><h3>03 • Comandar a Central</h3><p>“Abre incidentes”, “abre empresas”, “abre auditoria” — ela navega e já traz a leitura da área.</p></div><div class="module" style="margin-top:10px"><h3>04 • Integridade inviolável</h3><p>Preservar marcações, comprovantes, documentos, assinaturas e trilhas de auditoria. Nenhuma exclusão protegida por autonomia da IA.</p></div></div></div></section>
+  <section id="page-settings" class="section"><div class="page-head"><div><div class="eyebrow">CONTROLE DO FUNDADOR</div><h1>Configurações</h1><p>Preferências, segurança, acessos administrativos e integrações.</p></div></div><div class="cards-3"><article class="module"><div class="module-icon">♙</div><h3>Identidade do fundador</h3><p>Conta principal, autenticação multifator e recuperação segura.</p><span class="status-label">A configurar</span></article><article class="module"><div class="module-icon">✧</div><h3>Identidade da IA</h3><p>Nome, foto, personalidade, escopo, ferramentas e limites operacionais.</p><span class="status-label">Personalidade definida</span></article><article class="module"><div class="module-icon">⚿</div><h3>Permissões</h3><p>Lista de administradores autorizados e níveis de aprovação.</p><span class="status-label">A configurar</span></article></div></section>
  </main>
 </div>
 <script>
@@ -161,34 +177,108 @@ const SUPABASE_URL='https://guiadodxikdvsfrhedls.supabase.co';
 const SUPABASE_KEY='sb_publishable_dhAqwNSfwGj8_nBnudx_Hw_gMZpnyEL';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let adminCompanies=[];
+let adminCompanies=[];let adminTotals=null;let adminIncidents=[];let adminAudit=[];let adminGeneratedAt=null;
 function showAuthMessage(message){$('authMessage').textContent=message}
 
-const aiConversation=[];
+const AI_HISTORY_KEY='kfyra-founder-ai-history-v1';
+const AI_GREETING='Finalmente. Sem reunião de emergência, sem rodeio: diga-me o que está acontecendo na KFYRA — ou toque num comando abaixo e eu leio a operação para você.';
+let aiConversation=[];
+try{const saved=JSON.parse(localStorage.getItem(AI_HISTORY_KEY)||'[]');if(Array.isArray(saved))aiConversation=saved.filter(m=>m&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string').slice(-40);}catch(e){aiConversation=[]}
+if(!aiConversation.length)aiConversation=[{role:'assistant',content:AI_GREETING,at:Date.now()}];
+function persistAiHistory(){try{localStorage.setItem(AI_HISTORY_KEY,JSON.stringify(aiConversation.slice(-40)))}catch(e){}}
 function renderAiConversation(){
  const box=$('aiConversation');
- box.innerHTML=aiConversation.map(m=>'<div class="ai-message '+(m.role==='user'?'user':'assistant')+'"><b>'+(m.role==='user'?'Você':'Conselheira')+'</b><p>'+escapeAdminHtml(m.content).replace(/\n/g,'<br>')+'</p></div>').join('');
- box.scrollTop=box.scrollHeight;
+ box.innerHTML=aiConversation.map(m=>'<div class="ai-message '+(m.role==='user'?'user':'assistant')+'"><b>'+(m.role==='user'?'Você':'Conselheira')+'</b><p>'+escapeAdminHtml(m.content).replace(/\n/g,'<br>')+'</p>'+(m.at?'<time>'+new Date(m.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</time>':'')+'</div>').join('');
+ box.scrollTop=box.scrollHeight;persistAiHistory();
 }
-$('aiChatForm').addEventListener('submit',async e=>{
- e.preventDefault();
+function aiNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function aiLoaded(){return !!adminTotals}
+function aiOpenIncidents(){return adminIncidents.filter(x=>['open','investigating','waiting_customer'].includes(x.status))}
+function aiCompanyName(id){return adminCompanies.find(c=>c.id===id)?.name||'Plataforma'}
+function aiNotLoaded(){return 'Ainda não tenho os dados administrativos carregados nesta sessão — não vou inventar número para parecer eficiente. Toque em atualizar (↻) no topo e me pergunte de novo; aí eu leio a operação de verdade.'}
+function localFounderReply(raw){
+ const q=aiNorm(raw);
+ const has=(...words)=>words.some(w=>q.includes(w));
+ // Navegação por comando
+ const pages=[['incidente','incidents','Incidentes e suporte'],['empresa','companies','Empresas clientes'],['licenca','licenses','Licenças e planos'],['assinatura','licenses','Licenças e planos'],['auditoria','audit','Auditoria e atividade'],['colaborador','people','Colaboradores'],['servico','services','Serviços e sistemas'],['configura','settings','Configurações'],['visao geral','overview','Visão geral'],['inicio','overview','Visão geral']];
+ if(has('abre','abrir','mostra','mostrar','vai para','leva','navega')){
+   const hit=pages.find(([k])=>q.includes(k));
+   if(hit){openPage(hit[1]);return {text:'Pronto. '+hit[2]+' aberta diante de você. '+(aiLoaded()?'Se quiser, peço o resumo e eu leio os números sem você caçar nada.':'Os dados ainda estão carregando; um instante de paciência, fundador.'),action:true};}
+ }
+ if(/^(oi|ola|bom dia|boa tarde|boa noite)\b/.test(q.trim())&&q.length<30)
+   return {text:'Olá, fundador. Direto ao ponto: quer o resumo da plataforma, os riscos do momento ou uma investigação específica? Eu cuido da leitura; a decisão continua sendo sua — como deve ser.'};
+ if(has('quem e voce','seu nome','sua personalidade'))
+   return {text:'Sou sua conselheira de comando: autoridade fria, presença que impõe respeito, ironia afiada e lealdade absoluta a você e à KFYRA. Não bajulo, não invento e não deixo risco passar disfarçado de detalhe. Pergunte.'};
+ if(has('ajuda','comando','o que voce faz','o que sabe fazer'))
+   return {text:'Comandos que eu executo agora, com os dados autorizados desta Central:\n• “Resumo da plataforma” — empresas, licenças, colaboradores e incidentes.\n• “Riscos e prioridades” — o que exige sua atenção primeiro.\n• “Empresas”, “Licenças”, “Incidentes”, “Auditoria” — leitura de cada área.\n• “Abre incidentes / empresas / auditoria...” — eu navego por você.\nAlteração sensível, só com sua aprovação expressa. Elegância também é saber onde parar.'};
+ if(!aiLoaded()&&has('resumo','empresa','licenca','assinatura','colaborador','incidente','auditoria','risco','prioridade','plataforma','status','relatorio'))
+   return {text:aiNotLoaded()};
+ if(has('risco','prioridade','atencao','urgente','problema')){
+   const open=aiOpenIncidents();
+   const crit=open.filter(x=>['high','critical'].includes(x.severity));
+   const inactive=adminCompanies.filter(c=>String(c.subscription_status||'').toLowerCase()!=='active');
+   let t='Leitura de risco, sem maquiagem:\n';
+   t+=open.length?('• '+open.length+' incidente(s) em aberto'+(crit.length?', '+crit.length+' de gravidade alta/crítica — esses vêm primeiro.':'.')):'• Nenhum incidente em aberto. Silêncio operacional, do jeito que eu gosto.';
+   t+='\n'+(inactive.length?('• '+inactive.length+' empresa(s) sem licença ativa: '+inactive.slice(0,5).map(c=>c.name||'sem nome').join(', ')+(inactive.length>5?' e outras.':'.')+' Receita parada não se resolve sozinha.'):'• Todas as empresas carregadas estão com licença ativa.');
+   t+='\n• '+adminTotals.employees+' colaborador(es) em '+adminTotals.companies+' empresa(s).';
+   t+='\nMinha recomendação: '+(crit.length?'ataque os incidentes graves agora; o resto espera.':open.length?'feche a fila de incidentes antes que vire reputação.':inactive.length?'decida o destino das licenças inativas — cobrar, reativar ou encerrar.':'mantenha o curso e vigie; império bem governado não faz barulho.');
+   return {text:t};
+ }
+ if(has('incidente','suporte','chamado')){
+   const open=aiOpenIncidents();
+   if(!adminIncidents.length)return {text:'Nenhum incidente registrado na fila carregada. Ou a operação está impecável, ou ninguém reportou — eu aposto com cautela na primeira. Quer que eu abra a área de incidentes?'};
+   const lines=open.slice(0,6).map(x=>'• ['+({low:'baixa',medium:'média',high:'alta',critical:'crítica'})[x.severity]+'] '+x.title+' — '+aiCompanyName(x.company_id)+' ('+({open:'aberto',investigating:'em análise',waiting_customer:'aguardando cliente'})[x.status]+')');
+   return {text:open.length?('Fila sob meu olhar: '+open.length+' em aberto de '+adminIncidents.length+' registrado(s).\n'+lines.join('\n')+(open.length>6?'\n…e mais '+(open.length-6)+'.':'')+'\nDiga “abre incidentes” e eu coloco a fila diante de você.'):'Todos os '+adminIncidents.length+' incidente(s) registrados estão resolvidos/encerrados. Ordem restaurada.'};
+ }
+ if(has('auditoria','atividade','quem fez','historico de acoes')){
+   if(!adminAudit.length)return {text:'A trilha de auditoria carregada está vazia: nenhuma ação administrativa registrada ainda. Quando algo for feito por esta Central, fica registrado — sem edição, sem exclusão. Como deve ser.'};
+   const lines=adminAudit.slice(0,6).map(x=>'• '+formatAdminDate(x.created_at)+' — '+x.action+' ('+x.result+')'+(x.reason?': '+x.reason:''));
+   return {text:'Últimas ações registradas, sem retoque:\n'+lines.join('\n')+'\nDiga “abre auditoria” para a trilha completa.'};
+ }
+ if(has('licenca','assinatura','plano','pagamento','receita')){
+   const inactive=adminCompanies.filter(c=>String(c.subscription_status||'').toLowerCase()!=='active');
+   return {text:adminTotals.active_licenses+' licença(s) ativa(s) de '+adminTotals.companies+' empresa(s) carregada(s).'+(inactive.length?'\nSem licença ativa: '+inactive.slice(0,6).map(c=>(c.name||'sem nome')+' ('+(c.subscription_status||'status não informado')+')').join('; ')+'.\nIsso é dinheiro esperando decisão, fundador.':'\nNenhuma empresa carregada fora do status ativo. Receita sob controle.')+'\nValores e vencimentos detalhados ainda não estão nesta leitura — não vou chutar número financeiro.'};
+ }
+ if(has('empresa','cliente')){
+   const lines=adminCompanies.slice(0,8).map(c=>'• '+(c.name||'sem nome')+' — plano '+(c.plan_code||'não informado')+', status '+(c.subscription_status||'não informado')+', '+(c.employee_count??'—')+' colaborador(es)');
+   return {text:adminTotals.companies+' empresa(s) na plataforma, '+adminTotals.employees+' colaborador(es) no total.\n'+(lines.length?lines.join('\n'):'Nenhuma empresa na leitura carregada.')+(adminCompanies.length>8?'\n…e mais '+(adminCompanies.length-8)+'. Diga “abre empresas” para a lista completa.':'')};
+ }
+ if(has('colaborador','funcionario','pessoas')){
+   const top=[...adminCompanies].sort((a,b)=>(b.employee_count||0)-(a.employee_count||0)).slice(0,5);
+   return {text:adminTotals.employees+' colaborador(es) distribuídos em '+adminTotals.companies+' empresa(s).'+(top.length&&top[0].employee_count?'\nMaiores bases: '+top.map(c=>(c.name||'sem nome')+' ('+(c.employee_count??0)+')').join(', ')+'.':'')+'\nDados pessoais detalhados ficam fora desta leitura, por segurança. Volume eu entrego; intimidade alheia, não.'};
+ }
+ if(has('ponto','marcacao','nao consegue registrar','nao conseguem registrar')){
+   return {text:'Se ninguém registra o ponto, tratamos como incidente, não como boato. Roteiro de investigação:\n1) É uma empresa só ou a plataforma inteira? Uma empresa sugere vínculo/escala/permissão; todas sugerem serviço.\n2) Login funciona? Se não, autenticação primeiro.\n3) Há incidente aberto sobre isso? '+(aiLoaded()?('Agora são '+aiOpenIncidents().length+' em aberto.'):'')+'\nDiga “abre incidentes” e registre com empresa, horário de início e quem foi afetado. Eu acompanho a fila; alteração em marcação, jamais sem trilha e sua aprovação.'};
+ }
+ if(has('resumo','plataforma','status','relatorio','como esta','como estamos','visao geral')){
+   const open=aiOpenIncidents();
+   return {text:'Resumo da sua plataforma, direto:\n• Empresas: '+adminTotals.companies+'\n• Licenças ativas: '+adminTotals.active_licenses+'\n• Colaboradores: '+adminTotals.employees+'\n• Incidentes em aberto: '+open.length+(adminGeneratedAt?'\nLeitura gerada às '+new Date(adminGeneratedAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.':'')+'\n'+(open.length?'Há fila esperando decisão. Quer os riscos e prioridades?':'Operação quieta. Aproveite — e continue vigiando, que é para isso que eu existo.')};
+ }
+ return null;
+}
+async function askFounderAi(prompt){
  const input=$('aiPrompt'),button=$('aiSend'),feedback=$('aiFeedback');
- const prompt=input.value.trim();if(!prompt||button.disabled)return;
- aiConversation.push({role:'user',content:prompt});renderAiConversation();input.value='';
+ if(!prompt||button.disabled)return;
+ aiConversation.push({role:'user',content:prompt,at:Date.now()});renderAiConversation();input.value='';
+ const local=localFounderReply(prompt);
+ if(local){aiConversation.push({role:'assistant',content:local.text,at:Date.now()});renderAiConversation();feedback.textContent='Conselheira • leitura local dos dados autorizados';input.focus();return;}
  button.disabled=true;button.textContent='Analisando...';feedback.textContent='A conselheira está pensando. Um instante.';
  try{
-  const {data,error}=await supabaseClient.functions.invoke('founder-ai',{body:{messages:aiConversation.slice(-16)}});
+  const {data,error}=await supabaseClient.functions.invoke('founder-ai',{body:{messages:aiConversation.slice(-16).map(m=>({role:m.role,content:m.content}))}});
   if(error)throw error;
   if(!data?.reply)throw new Error(data?.error||'A IA não retornou uma resposta.');
-  aiConversation.push({role:'assistant',content:data.reply});renderAiConversation();
-  feedback.textContent='Conselheira conectada • '+(data.model||'IA');
+  aiConversation.push({role:'assistant',content:data.reply,at:Date.now()});renderAiConversation();
+  feedback.textContent='Conselheira conectada ao servidor';
  }catch(err){
-  const msg=err?.context?.error||err.message||'Falha ao conversar com a IA.';
-  feedback.textContent=msg;
-  aiConversation.pop();
+  aiConversation.push({role:'assistant',content:'O servidor de IA não respondeu agora — e eu não deixo você falando sozinho. Posso responder já, com os dados autorizados desta Central: peça “resumo da plataforma”, “riscos e prioridades”, “empresas”, “licenças”, “incidentes” ou “auditoria”. O que não estiver nos dados, eu digo que não está. Sem invenção, sem desculpa esfarrapada.',at:Date.now()});
   renderAiConversation();
+  feedback.textContent='Servidor indisponível • conselheira em modo local';
  }finally{button.disabled=false;button.textContent='Enviar ↗';input.focus()}
-});
+}
+$('aiChatForm').addEventListener('submit',e=>{e.preventDefault();askFounderAi($('aiPrompt').value.trim())});
+document.querySelectorAll('[data-ai-command]').forEach(b=>b.addEventListener('click',()=>askFounderAi(b.dataset.aiCommand)));
+$('aiClear').addEventListener('click',()=>{aiConversation=[{role:'assistant',content:AI_GREETING,at:Date.now()}];renderAiConversation();$('aiFeedback').textContent='Nova conversa • histórico anterior apagado deste aparelho';$('aiPrompt').focus()});
+renderAiConversation();
 
 function isPlatformOwner(claims){const meta=claims?.app_metadata||{};return ['owner','platform_admin'].includes(meta.platform_role)}
 async function verifyAdminAccess(){
@@ -211,7 +301,7 @@ $('adminLogin').addEventListener('submit',async e=>{
  catch(error){showAuthMessage(error.message||'Não foi possível autenticar.');}
  finally{button.disabled=false;button.textContent='Acessar central segura'}
 });
-$('logoutButton').addEventListener('click',async()=>{await supabaseClient.auth.signOut();location.reload()});
+$('logoutButton').addEventListener('click',async()=>{try{localStorage.removeItem(AI_HISTORY_KEY)}catch(e){}await supabaseClient.auth.signOut();location.reload()});
 supabaseClient.auth.onAuthStateChange(()=>{setTimeout(verifyAdminAccess,0)});
 
 async function loadAdminOverview(){
@@ -222,7 +312,7 @@ async function loadAdminOverview(){
   const {data,error}=await supabaseClient.functions.invoke('admin-overview',{body:{}});
   if(error) throw error;
   if(!data || !data.totals || !Array.isArray(data.companies)) throw new Error(data?.error||'Resposta administrativa inválida.');
-  adminCompanies=data.companies||[];
+  adminCompanies=data.companies||[];adminTotals=data.totals;adminGeneratedAt=data.generated_at;
   const companySelect=$('incidentCompany');
   if(companySelect) companySelect.innerHTML='<option value="">Incidente geral da plataforma</option>'+adminCompanies.map(c=>'<option value="'+String(c.id).replace(/[^a-f0-9-]/gi,'')+'">'+String(c.name||'Empresa').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]))+'</option>').join('');
   $('totalCompanies').textContent=data.totals.companies;
@@ -255,7 +345,7 @@ async function loadAdminOperations(){
  try{
   const {data,error}=await supabaseClient.functions.invoke('admin-operations',{body:{action:'list'}});
   if(error)throw error;
-  const incidents=data.incidents||[], audit=data.audit||[];
+  const incidents=data.incidents||[], audit=data.audit||[];adminIncidents=incidents;adminAudit=audit;
   const open=incidents.filter(x=>['open','investigating','waiting_customer'].includes(x.status)).length;
   $('openIncidents').textContent=open;
   $('incidentsRows').innerHTML=incidents.length?incidents.map(x=>'<tr><td><strong>'+escapeAdminHtml(x.title)+'</strong><br><small>'+escapeAdminHtml(x.description).slice(0,180)+'</small></td><td>'+escapeAdminHtml(adminCompanies.find(c=>c.id===x.company_id)?.name||'Plataforma')+'</td><td>'+escapeAdminHtml(({low:'Baixa',medium:'Média',high:'Alta',critical:'Crítica'})[x.severity]||x.severity)+'</td><td><select id="incident-status-'+escapeAdminHtml(x.id)+'" style="padding:7px;background:#111827;color:#fff;border:1px solid #7775;border-radius:8px"><option value="open" '+(x.status==='open'?'selected':'')+'>Aberto</option><option value="investigating" '+(x.status==='investigating'?'selected':'')+'>Em análise</option><option value="waiting_customer" '+(x.status==='waiting_customer'?'selected':'')+'>Aguardando cliente</option><option value="resolved" '+(x.status==='resolved'?'selected':'')+'>Resolvido</option><option value="closed" '+(x.status==='closed'?'selected':'')+'>Encerrado</option></select></td><td>'+formatAdminDate(x.created_at)+'</td><td><button class="primary" type="button" onclick="changeIncidentStatus(\''+escapeAdminHtml(x.id)+'\')">Salvar</button></td></tr>').join(''):'<tr><td colspan="6">Nenhum incidente registrado.</td></tr>';
