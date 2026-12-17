@@ -402,7 +402,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <link rel="stylesheet" href="css/imperio-cristal.css?v=1">
 <link rel="stylesheet" href="css/kfyra-padrao.css?v=2">
 <link rel="stylesheet" href="css/kfyra-dashboard.css?v=5">
-<link rel="stylesheet" href="css/kfyra-painel-final.css?v=1">
+<link rel="stylesheet" href="css/kfyra-painel-final.css?v=2">
 </head>
 <body>
 <div class="layout">
@@ -418,6 +418,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <button onclick="showPage('ponto',this)">◷ Controle de ponto</button>
 <button onclick="showPage('escalas',this)">▦ Escalas</button>
 <button onclick="showPage('solicitacoes',this)">▣ Solicitações</button>
+<button onclick="showPage('suporte',this)">⚑ Suporte TI / Abrir chamado <span class="menu-badge" id="supportMenuBadge"></span></button>
 <div class="menu-title">GESTÃO</div>
 <button onclick="showPage('relatorios',this)">▥ Relatórios</button>
 <button onclick="showPage('fechamento',this)">▣ Fechamento mensal</button>
@@ -462,6 +463,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
   <button class="imperial-quick-card" onclick="showPage('ponto',document.querySelector('.menu button[onclick*=\'ponto\']'))"><span class="quick-icon">◷</span><strong>Jornada e ponto</strong><small>Marcações e horas excedentes</small><b>Explorar módulo ↗</b></button>
   <button class="imperial-quick-card" onclick="showPage('escalas',document.querySelector('.menu button[onclick*=\'escalas\']'))"><span class="quick-icon">▦</span><strong>Escalas</strong><small>Horários, ciclos e folgas</small><b>Explorar módulo ↗</b></button>
   <button class="imperial-quick-card" onclick="showPage('solicitacoes',document.querySelector('.menu button[onclick*=\'solicitacoes\']'))"><span class="quick-icon">✉</span><strong>Solicitações</strong><small>Decisões e acompanhamentos</small><b>Explorar módulo ↗</b></button>
+  <button class="imperial-quick-card" onclick="showPage('suporte',document.querySelector('.menu button[onclick*=\'suporte\']'))"><span class="quick-icon">⚑</span><strong>Suporte TI</strong><small>Problema no sistema? Abra um chamado com print do erro</small><b>Abrir chamado ↗</b></button>
 </div>
 <div class="imperial-pedro imperial-thalita">
   <div class="imperial-pedro-photo"><img src="assets/thalita.jpeg?v=2" alt="Thalita, KFYRA IA" loading="eager"></div>
@@ -671,6 +673,49 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 </div>
 </section>
 
+
+<section id="page-suporte" class="hidden">
+<div class="panel support-hero">
+<div class="panel-header"><div><span class="dept-kicker">SUPORTE TI · CENTRAL DE COMANDOS KFYRA</span><h3>Teve algum problema no sistema? Abra um chamado aqui.</h3><p class="page-description">Conte o que aconteceu e, se tiver, anexe o print do erro. O chamado vai direto para a fila da Central de Comandos, onde a IA do fundador lê, orienta e acompanha a resolução. Você acompanha o status e a resposta nesta mesma aba.</p></div><button class="btn btn-secondary" onclick="loadSupportTickets()">↻ Atualizar</button></div>
+<div class="inline-note">Este é o canal de <strong>suporte técnico da plataforma</strong>. Pedidos de colaborador (atestado, correção de ponto, folga) continuam em <strong>Solicitações</strong> — são filas diferentes, para nada se perder.</div>
+<div id="supportMessage" class="message"></div>
+<form id="supportForm" onsubmit="return submitSupportTicket(event)">
+<div class="support-form-grid">
+<div class="field"><label for="supportTitle">Título do problema *</label><input id="supportTitle" required minlength="3" maxlength="180" placeholder="Ex.: Não consigo registrar o ponto da equipe"></div>
+<div class="field"><label for="supportCategory">Categoria *</label><select id="supportCategory" required>
+<option value="technical">Erro no sistema / tela não funciona</option>
+<option value="access">Acesso / login / senha</option>
+<option value="timekeeping">Registro de ponto</option>
+<option value="billing">Pagamento / licença / plano</option>
+<option value="security">Segurança / permissão</option>
+<option value="other">Outro problema</option>
+</select></div>
+<div class="field"><label for="supportPriority">Prioridade *</label><select id="supportPriority" required>
+<option value="low">Baixa — dúvida ou ajuste sem urgência</option>
+<option value="medium" selected>Média — atrapalha, mas dá para trabalhar</option>
+<option value="high">Alta — bloqueia uma parte da operação</option>
+<option value="critical">Urgente — ninguém consegue trabalhar</option>
+</select></div>
+<div class="field"><label for="supportAttachment">Print do erro (opcional)</label><input id="supportAttachment" type="file" accept="image/jpeg,image/png,image/webp"><div class="hint">Imagem JPG, PNG ou WebP de até 5 MB. Não envie foto de documento, senha ou dado bancário.</div></div>
+</div>
+<div class="field"><label for="supportDescription">Descreva o problema *</label><textarea id="supportDescription" required minlength="10" maxlength="10000" rows="5" placeholder="O que você estava fazendo, o que aconteceu, qual mensagem apareceu, quando começou e quem foi afetado. Quanto mais detalhe, mais rápido a Central resolve."></textarea></div>
+<div class="form-actions"><button type="submit" class="btn" id="supportSubmit">⚑ Enviar chamado para a Central</button></div>
+</form>
+<div id="supportFirstResponse" class="support-first-response hidden" aria-live="polite"></div>
+</div>
+<div class="cards support-cards">
+<div class="card"><div class="card-label">Chamados abertos</div><div class="card-number" id="supportOpenCount">—</div><div class="card-note">Aguardando a Central</div></div>
+<div class="card"><div class="card-label">Em análise</div><div class="card-number" id="supportAnalyzingCount">—</div><div class="card-note">Central investigando</div></div>
+<div class="card"><div class="card-label">Aguardando você</div><div class="card-number" id="supportWaitingCount">—</div><div class="card-note">Precisa da sua resposta</div></div>
+<div class="card"><div class="card-label">Resolvidos</div><div class="card-number" id="supportResolvedCount">—</div><div class="card-note">Resolvidos ou encerrados</div></div>
+</div>
+<div class="panel">
+<div class="panel-header"><div><h3>Meus chamados / chamados da empresa</h3><p class="page-description">Status e resposta da Central de Comandos, atualizados aqui.</p></div>
+<div class="field" style="min-width:210px"><label for="supportStatusFilter">Filtrar por status</label><select id="supportStatusFilter" onchange="renderSupportTickets()"><option value="all">Todos</option><option value="open">Abertos</option><option value="investigating">Em análise</option><option value="waiting_customer">Aguardando você</option><option value="resolved">Resolvidos</option><option value="closed">Encerrados</option></select></div></div>
+<div id="supportTicketsList" class="support-tickets"><div class="empty">Carregando chamados...</div></div>
+</div>
+</section>
+
 <section id="page-ponto" class="hidden">
 <div class="panel">
 <div class="panel-header"><div><h3>Controle de ponto e horas excedentes</h3><p class="page-description">Acompanhe as horas excedentes identificadas e decida se serão pagas ou creditadas no banco de horas.</p></div><div class="actions"><button class="btn" onclick="recalculateAttendance()">↻ Recalcular jornadas</button><button class="btn btn-secondary" onclick="loadOvertime()">Atualizar dados</button></div></div>
@@ -853,6 +898,7 @@ let currentEmployee=null,currentDepartment=null,departmentScopeId=null;
 let liveRefreshTimer=null,liveLoading=false;
 let employeesData=[],departmentsData=[],schedulesData=[],scheduleDaysData=[],assignmentsData=[];
 let requestsData=[],selectedRequest=null;
+let supportTicketsData=[];
 let overtimeData=[],timeBankData=[];
 let privateEmployeesData={};
 let editingEmployeeId=null,editingDepartmentId=null,editingScheduleId=null;
@@ -990,7 +1036,7 @@ const assistantChatInfo={
  pedro:{name:'Pedro',photo:'assets/pedro.webp',welcome:'Olá! Eu sou o Pedro, assistente principal da empresa. Posso consultar de verdade: relatório dos funcionários, ponto de um colaborador, pendências, escalas e o resumo da operação — e abrir o módulo certo para você. Pergunte do seu jeito: por exemplo, “o ponto dele está ok?”'},
  thalita:{name:'Thalita',photo:'assets/thalita.jpeg?v=3',welcome:'Olá! Eu sou a Thalita, inteligência central da KFYRA. Tenho a mesma autonomia do Pedro e da Camilly: consulto relatório dos funcionários, ponto, pendências, escalas e gestão dentro das suas permissões, explico o que encontrei e abro o módulo certo. Como posso ajudar?'}
 };
-const assistantModulePages={inicio:'Visão geral',live:'KFYRA LIVE',colaboradores:'Colaboradores',departamentos:'Departamentos',ponto:'Controle de ponto',escalas:'Escalas',solicitacoes:'Solicitações',relatorios:'Relatórios',fechamento:'Fechamento mensal',departamento:'Meu departamento',pedro:'Pedro',thalita:'Thalita'};
+const assistantModulePages={inicio:'Visão geral',live:'KFYRA LIVE',colaboradores:'Colaboradores',departamentos:'Departamentos',ponto:'Controle de ponto',escalas:'Escalas',solicitacoes:'Solicitações',suporte:'Suporte TI / Abrir chamado',relatorios:'Relatórios',fechamento:'Fechamento mensal',departamento:'Meu departamento',pedro:'Pedro',thalita:'Thalita'};
 function assistantChatKey(key){
  return 'kfyra-chat-'+key+'-'+(currentCompany?.id||'empresa')+'-'+(currentUser?.id||'usuario');
 }
@@ -1289,6 +1335,7 @@ function assistantModuleFromText(text){
   [/colaborador|funcionario|equipe|cadastro/,'colaboradores'],
   [/controle de ponto|ponto|jornada|marcac/,'ponto'],
   [/escala|folga|turno/,'escalas'],
+  [/suporte|chamado|ticket|problema no sistema|erro no sistema/,'suporte'],
   [/solicita|pedido|atestado/,'solicitacoes'],
   [/departamento|setor/,'departamentos'],
   [/fechamento|espelho|competencia/,'fechamento'],
@@ -1333,6 +1380,8 @@ async function assistantChatReply(key,rawText){
   return reply('navegacao',result);
  }
 
+ if(/suporte|chamado|ticket|problema no sistema|erro no sistema|tela (travou|nao abre)|nao funciona/.test(text))
+  return reply('suporte',{text:'Isso é com o Suporte TI: abra um chamado com o título do problema, a descrição e o print do erro. Ele vai direto para a Central de Comandos e a resposta volta na mesma aba — não misture com as Solicitações do RH.',actions:[{label:'Abrir chamado no Suporte TI',page:'suporte'}]});
  const asksPoint=/ponto|marcac|bateu|bateu o ponto|entrada|saida|jornada|trabalhou|atraso|atrasado|faltou|falta|presente|chegou/.test(text)
   ||(/esta ok|ta ok|esta certo|ta certo|confer/.test(text)&&['ponto','funcionarios','gestao'].includes(ctx.intent));
  if(asksPoint){
@@ -3022,6 +3071,104 @@ async function loadKfyraLive(manual=false){
 function startKfyraLiveRefresh(){if(liveRefreshTimer)clearInterval(liveRefreshTimer);loadKfyraLive();liveRefreshTimer=setInterval(()=>{if(!$('page-live').classList.contains('hidden'))loadKfyraLive()},30000)}
 function stopKfyraLiveRefresh(){if(liveRefreshTimer){clearInterval(liveRefreshTimer);liveRefreshTimer=null}}
 
+
+// SUPORTE TI / CHAMADOS PARA A CENTRAL DE COMANDOS
+// Fila separada das Solicitações de RH: aqui é problema técnico da plataforma,
+// registrado em platform_incidents (mesma fila que a Central de Comandos lê).
+const SUPPORT_CATEGORY_LABELS={technical:'Erro no sistema',access:'Acesso / login',timekeeping:'Registro de ponto',billing:'Pagamento / licença',security:'Segurança / permissão',other:'Outro'};
+const SUPPORT_PRIORITY_LABELS={low:'Baixa',medium:'Média',high:'Alta',critical:'Urgente'};
+const SUPPORT_STATUS_LABELS={open:'Aberto — aguardando a Central',investigating:'Em análise na Central',waiting_customer:'Aguardando sua resposta',resolved:'Resolvido',closed:'Encerrado'};
+function supportGuidance(category){
+ const map={
+  access:'Confira se o e-mail digitado é o mesmo do cadastro e tente “esqueci minha senha” na tela de login. Nunca compartilhe sua senha no chamado — a Central nunca pede senha.',
+  timekeeping:'Anote o nome do colaborador, o horário exato da tentativa e a mensagem exibida. Não apague nem reedite marcações enquanto a Central investiga: o registro original é a prova do que aconteceu.',
+  billing:'Informe o plano e a data da cobrança ou do bloqueio. Não anexe comprovante com dados bancários completos; a Central confirma a assinatura pelo cadastro da empresa.',
+  security:'Se suspeitar de acesso indevido, troque a senha da conta afetada agora e descreva no chamado quem acessou, quando e o que foi visto. A Central trata como prioridade.',
+  technical:'Se puder, feche e reabra a página uma vez e anote se o erro continua, em qual tela e com qual usuário. O print da mensagem de erro acelera muito o diagnóstico.',
+  other:'Descreva o passo a passo até o problema aparecer. A Central lê, classifica e responde por aqui.'
+ };
+ return map[category]||map.other;
+}
+function supportTicketCard(t){
+ const att=t.metadata&&t.metadata.attachment;
+ return '<article class="support-ticket status-'+escapeHTML(t.status||'open')+'">'
+  +'<div class="support-ticket-head"><div><strong>'+escapeHTML(t.title)+'</strong><small>'+escapeHTML(SUPPORT_CATEGORY_LABELS[t.category]||t.category||'Suporte')+' · Prioridade '+escapeHTML(SUPPORT_PRIORITY_LABELS[t.severity]||t.severity||'Média')+' · aberto em '+escapeHTML(formatDateTime(t.created_at))+'</small></div>'
+  +'<span class="support-status-pill">'+escapeHTML(SUPPORT_STATUS_LABELS[t.status]||t.status||'Aberto')+'</span></div>'
+  +'<p>'+escapeHTML(t.description).replace(/\n/g,'<br>')+'</p>'
+  +(att&&att.path?'<p class="hint">📎 Print anexado: '+escapeHTML(att.name||'imagem')+' <button type="button" class="btn btn-secondary support-attach-btn" onclick="openSupportAttachment(\''+escapeHTML(att.bucket||'')+'\',\''+escapeHTML(att.path)+'\')">Ver print</button></p>':'')
+  +(t.resolution?'<div class="support-resolution"><strong>Resposta da Central de Comandos</strong><p>'+escapeHTML(t.resolution).replace(/\n/g,'<br>')+'</p></div>':'<p class="hint">A Central ainda não respondeu este chamado. A resposta aparece aqui, sem você precisar cobrar por fora.</p>')
+  +'</article>';
+}
+function renderSupportTickets(){
+ const list=$('supportTicketsList');if(!list)return;
+ const filter=$('supportStatusFilter')?.value||'all';
+ const count=st=>supportTicketsData.filter(t=>t.status===st).length;
+ if($('supportOpenCount'))$('supportOpenCount').textContent=count('open');
+ if($('supportAnalyzingCount'))$('supportAnalyzingCount').textContent=count('investigating');
+ if($('supportWaitingCount'))$('supportWaitingCount').textContent=count('waiting_customer');
+ if($('supportResolvedCount'))$('supportResolvedCount').textContent=count('resolved')+count('closed');
+ const badge=$('supportMenuBadge');const openTotal=count('open')+count('investigating')+count('waiting_customer');
+ if(badge){badge.textContent=openTotal?String(openTotal):'';badge.style.display=openTotal?'':'none'}
+ const visible=filter==='all'?supportTicketsData:supportTicketsData.filter(t=>t.status===filter);
+ list.innerHTML=visible.length?visible.map(supportTicketCard).join(''):'<div class="empty">Nenhum chamado '+(filter==='all'?'aberto ainda. Quando algo der errado no sistema, abra o primeiro chamado no formulário acima.':'com esse status.')+'</div>';
+}
+async function loadSupportTickets(){
+ if(!currentCompany||!currentUser)return;
+ const {data,error}=await supabaseClient.from('platform_incidents')
+  .select('id,company_id,title,description,category,severity,status,source,reported_by,resolution,metadata,created_at,updated_at,resolved_at')
+  .eq('company_id',currentCompany.id).order('created_at',{ascending:false}).limit(50);
+ if(error){showBox('supportMessage','Não foi possível carregar os chamados: '+(error.message||error),'error');return}
+ supportTicketsData=data||[];renderSupportTickets();
+}
+async function openSupportAttachment(bucket,path){
+ try{
+  const {data,error}=await supabaseClient.storage.from(bucket).createSignedUrl(path,300);
+  if(error||!data?.signedUrl)throw new Error(error?.message||'link temporário indisponível');
+  window.open(data.signedUrl,'_blank','noopener');
+ }catch(err){showBox('supportMessage','Não foi possível abrir o print: '+(err.message||err),'error')}
+}
+async function uploadSupportAttachment(file){
+ if(!file)return null;
+ if(!ALLOWED_PHOTO_TYPES.includes(file.type))throw new Error('O print precisa ser imagem JPG, PNG ou WebP.');
+ if(file.size>5*1024*1024)throw new Error('O print passa de 5 MB. Envie uma imagem menor.');
+ const safeName=String(file.name||'print').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-80);
+ const path=currentCompany.id+'/support/'+currentUser.id+'/'+Date.now()+'-'+safeName;
+ // Bucket próprio de suporte quando existir; senão o bucket de documentos já usado pela plataforma.
+ for(const bucket of ['support-attachments',BUCKET_COMPROVANTES]){
+  const {error}=await supabaseClient.storage.from(bucket).upload(path,file,{contentType:file.type,upsert:false});
+  if(!error)return {bucket,path,name:file.name,type:file.type,size:file.size};
+ }
+ return null;
+}
+async function submitSupportTicket(event){
+ event.preventDefault();
+ if(!currentCompany||!currentUser){showBox('supportMessage','Sua sessão ainda está carregando. Aguarde um instante e tente de novo.','error');return false}
+ const button=$('supportSubmit');button.disabled=true;button.textContent='Enviando para a Central...';
+ const title=$('supportTitle').value.trim(),description=$('supportDescription').value.trim();
+ const category=$('supportCategory').value,priority=$('supportPriority').value;
+ const file=$('supportAttachment').files?.[0]||null;
+ try{
+  let attachment=null,attachmentWarning='';
+  if(file){attachment=await uploadSupportAttachment(file);if(!attachment)attachmentWarning=' O print não pôde ser anexado agora (armazenamento indisponível), mas o chamado foi registrado sem ele.';}
+  const payload={
+   company_id:currentCompany.id,title,description,category,severity:priority,
+   status:'open',source:'company_dashboard',reported_by:currentUser.id,
+   metadata:{channel:'suporte_ti',priority_label:SUPPORT_PRIORITY_LABELS[priority]||priority,category_label:SUPPORT_CATEGORY_LABELS[category]||category,requester_role:currentRole||null,company_name:currentCompany.name||null,attachment}
+  };
+  const {data,error}=await supabaseClient.from('platform_incidents').insert(payload)
+   .select('id,company_id,title,description,category,severity,status,source,reported_by,resolution,metadata,created_at,updated_at,resolved_at').single();
+  if(error)throw error;
+  supportTicketsData=[data,...supportTicketsData.filter(t=>t.id!==data.id)];renderSupportTickets();
+  $('supportForm').reset();$('supportPriority').value='medium';
+  showBox('supportMessage','Chamado enviado para a Central de Comandos. Acompanhe o status e a resposta logo abaixo.'+attachmentWarning,'success');
+  const first=$('supportFirstResponse');
+  if(first){first.classList.remove('hidden');first.innerHTML='<strong>Primeira orientação da Central</strong><p>'+escapeHTML(supportGuidance(category))+'</p><p class="hint">Isso não encerra o chamado: ele segue aberto na fila até a Central analisar e responder aqui.</p>';}
+ }catch(err){
+  showBox('supportMessage','Não foi possível enviar o chamado: '+(err.message||err)+' Seus dados continuam no formulário — tente novamente.','error');
+ }finally{button.disabled=false;button.textContent='⚑ Enviar chamado para a Central'}
+ return false;
+}
+
 // NAVEGAÇÃO / SESSÃO
 async function showPage(page,button){
  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('page-'+page)?.classList.remove('hidden');
@@ -3034,6 +3181,7 @@ async function showPage(page,button){
   ponto:['Controle de ponto','Registro e acompanhamento de jornada e horas excedentes.'],
   escalas:['Escalas','Modelos fixos e cíclicos e atribuição aos colaboradores.'],
   solicitacoes:['Solicitações','Análise e acompanhamento das solicitações dos colaboradores.'],
+  suporte:['Suporte TI / Abrir chamado','Problema no sistema? Abra um chamado com print do erro para a Central de Comandos.'],
   relatorios:['Relatórios','Indicadores e informações gerenciais.'],
    fechamento:['Fechamento mensal','Conferência e preparação do fechamento da competência.'],
   disciplinar:['KFYRA Disciplinar','Gestão disciplinar empresarial.'],
@@ -3051,6 +3199,7 @@ async function showPage(page,button){
    await loadMonthlyClosingReview();
   }
   if(page==='departamentos')await loadDepartments();
+ if(page==='suporte')await loadSupportTickets();
  if(page==='pedro'||page==='thalita'){await loadAssistantAlerts();renderAssistantChat(page);setTimeout(()=>$(page+'ChatInput')?.focus(),60)}
  if(page==='departamento'){renderDepartmentHome();await loadAssistantAlerts()}
  if(page==='colaboradores'){updateDepartmentOptions();updateScheduleOptions()}

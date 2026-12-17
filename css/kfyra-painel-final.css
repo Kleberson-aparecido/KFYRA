@@ -63,3 +63,20 @@ table{color:#eeeaff!important}th{color:var(--kf-gold)!important;letter-spacing:.
 .assistant-chat-suggestions button{background:rgba(167,139,250,.13)!important;color:#ede9fe!important;border:1px solid var(--kf-line)!important;border-radius:999px!important;padding:10px 15px!important;margin:4px!important}
 @media(max-width:1000px){.imperial-quick-grid,.cards{grid-template-columns:repeat(2,1fr)}.kf-chart{grid-template-columns:1fr}}
 @media(max-width:760px){.layout{display:block!important;padding:12px!important}.sidebar{position:static;height:auto;margin-bottom:14px}.menu{display:grid;grid-template-columns:1fr 1fr;gap:6px}.menu-title{grid-column:1/-1}.imperial-quick-grid,.cards{grid-template-columns:1fr}.imperial-welcome{padding:28px!important}.topbar{display:block!important}.user-box{margin-top:14px}.assistant-chat-form{flex-direction:column}.kf-donut{width:220px;height:220px}}
+
+/* Suporte TI / chamados para a Central */
+.support-form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:16px 0}
+.support-cards{margin:16px 0}
+.support-first-response{margin-top:16px;background:linear-gradient(120deg,rgba(124,58,237,.22),rgba(215,184,117,.1));border:1px solid rgba(215,184,117,.45);border-radius:20px;padding:18px 20px;color:#fff;line-height:1.65}
+.support-tickets{display:grid;gap:14px;margin-top:14px}
+.support-ticket{background:rgba(255,255,255,.045);border:1px solid var(--kf-line);border-radius:20px;padding:18px 20px;color:#eeeaff;line-height:1.6}
+.support-ticket-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.support-ticket-head strong{font-size:17px;color:#fff}
+.support-ticket-head small{display:block;color:var(--kf-muted);margin-top:4px}
+.support-status-pill{background:rgba(167,139,250,.16);border:1px solid var(--kf-line);color:#ede9fe;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;white-space:nowrap}
+.support-ticket.status-resolved .support-status-pill,.support-ticket.status-closed .support-status-pill{background:rgba(52,211,153,.16);color:#a7f3d0}
+.support-ticket.status-waiting_customer .support-status-pill{background:rgba(215,184,117,.18);color:#fde68a}
+.support-resolution{margin-top:12px;background:rgba(124,58,237,.16);border:1px solid rgba(167,139,250,.4);border-radius:16px;padding:14px 16px}
+.support-resolution strong{color:var(--kf-gold)}
+.support-attach-btn{padding:7px 14px!important;margin-left:8px}
+@media(max-width:760px){.support-form-grid{grid-template-columns:1fr}}
