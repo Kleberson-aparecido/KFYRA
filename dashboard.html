@@ -401,7 +401,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <link rel="stylesheet" href="css/prisma-vivo.css?v=2">
 <link rel="stylesheet" href="css/imperio-cristal.css?v=1">
 <link rel="stylesheet" href="css/kfyra-padrao.css?v=2">
-<link rel="stylesheet" href="css/kfyra-dashboard.css?v=1">
+<link rel="stylesheet" href="css/kfyra-dashboard.css?v=3">
 </head>
 <body>
 <div class="layout">
@@ -422,7 +422,10 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <button onclick="showPage('fechamento',this)">▣ Fechamento mensal</button>
 <button onclick="showPage('disciplinar',this)">⚖ Disciplinar</button>
 <button onclick="showPage('configuracoes',this)">⚙ Configurações</button>
-<button onclick="showPage('ajuda',this)">✧ KFYRA AI</button>
+<div class="menu-title">INTELIGÊNCIA KFYRA</div>
+<button onclick="showPage('pedro',this)">✦ Pedro <span class="menu-badge" id="pedroMenuBadge"></span></button>
+<button onclick="showPage('thalita',this)">✧ Thalita <span class="menu-badge" id="thalitaMenuBadge"></span></button>
+<button onclick="showPage('departamento',this)">⌂ Meu departamento</button>
 </div>
 <div class="sidebar-bottom"><button onclick="logout()">↪ Sair da plataforma</button></div>
 </aside>
@@ -475,6 +478,15 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <div class="card"><div class="card-label">Ativos</div><div class="card-number" id="activeEmployees">—</div><div class="card-note">Colaboradores ativos</div></div>
 <div class="card"><div class="card-label">Departamentos</div><div class="card-number" id="totalDepartments">—</div><div class="card-note">Estrutura organizacional</div></div>
 <div class="card"><div class="card-label">Plano</div><div class="card-number" style="font-size:19px" id="planIndicator">—</div><div class="card-note">Plano da empresa</div></div>
+</div>
+<div class="exec-pulse">
+ <div class="exec-pulse-head"><div><span class="dept-kicker">PULSO EXECUTIVO</span><h3>A empresa em uma leitura</h3></div><button class="btn btn-secondary" onclick="showPage('live',document.querySelector('.menu button[onclick*=live]'))">Abrir KFYRA LIVE ↗</button></div>
+ <div class="exec-bars">
+  <div class="exec-bar-row"><span>Colaboradores ativos</span><div class="exec-track"><i id="execBarActive"></i></div><strong id="execValActive">—</strong></div>
+  <div class="exec-bar-row"><span>Departamentos</span><div class="exec-track gold"><i id="execBarDept"></i></div><strong id="execValDept">—</strong></div>
+  <div class="exec-bar-row"><span>Pendências no seu escopo</span><div class="exec-track warn"><i id="execBarPending"></i></div><strong id="execValPending">—</strong></div>
+ </div>
+ <p class="hint">Leitura com dados reais cadastrados e pendências do departamento autorizado. Sem números inventados.</p>
 </div>
 <div class="panel"><div class="panel-header"><h3>Bem-vindo à KFYRA</h3></div><p style="font-size:13px;color:#82918a;line-height:1.8">Sua empresa está conectada ao ambiente KFYRA. Utilize o menu lateral para acessar os módulos de gestão, acompanhar colaboradores e organizar as operações da sua empresa.</p></div>
 </section>
@@ -727,6 +739,50 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 </section>
 <section id="page-disciplinar" class="hidden"><div class="panel"><h3>KFYRA Disciplinar</h3><div class="empty">Módulo disciplinar em desenvolvimento.</div></div></section>
 <section id="page-configuracoes" class="hidden"><div class="panel"><h3>Configurações da empresa</h3><div class="empty">Configurações em desenvolvimento.</div></div></section>
+
+<section id="page-departamento" class="hidden">
+ <div class="dept-hero">
+  <div><span class="dept-kicker">ÁREA DO DEPARTAMENTO</span><h2 id="deptHomeTitle">Meu departamento</h2><p id="deptHomeSubtitle">Carregando seu vínculo...</p></div>
+  <div class="dept-hero-badge" id="deptHomeBadge">KFYRA</div>
+ </div>
+ <div id="deptHomeContent"></div>
+</section>
+
+<section id="page-pedro" class="hidden">
+ <div class="assistant-workspace">
+  <div class="assistant-head">
+   <div class="assistant-photo"><img src="assets/pedro.webp" alt="Foto de perfil do Pedro" loading="eager"></div>
+   <div class="assistant-copy"><span class="assistant-overline">INTELIGÊNCIA KFYRA · ASSISTENTE PRINCIPAL DA EMPRESA</span><h2>Pedro</h2><p>Central de pendências e solicitações do seu departamento autorizado.</p></div>
+   <span class="assistant-status"><i></i> Trabalhando</span>
+  </div>
+  <div class="assistant-grid">
+   <div class="panel"><div class="panel-header"><h3>Pendências para você</h3><strong id="pedroPendingCount">—</strong></div><div id="pedroAlerts" class="assistant-alerts"><div class="empty">Carregando pendências...</div></div></div>
+   <div class="panel"><h3 style="margin-bottom:12px">Acesso rápido</h3><div class="assistant-actions">
+    <button class="btn" onclick="showPage('solicitacoes',document.querySelector('.menu button[onclick*=solicitacoes]'))">Solicitações</button>
+    <button class="btn btn-secondary" onclick="showPage('departamento',document.querySelector('.menu button[onclick*=departamento]'))">Meu departamento</button>
+    <button class="btn btn-secondary" onclick="showPage('live',document.querySelector('.menu button[onclick*=live]'))">KFYRA LIVE</button>
+    <button class="btn btn-secondary" onclick="loadAssistantAlerts()">↻ Atualizar avisos</button>
+   </div><p class="hint" style="margin-top:14px">O Pedro mostra somente pendências do departamento autorizado para o seu perfil. Administrador da empresa vê a visão geral.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="page-thalita" class="hidden">
+ <div class="assistant-workspace">
+  <div class="assistant-head">
+   <div class="assistant-photo"><img src="assets/thalita.jpeg?v=3" alt="Foto de perfil da Thalita" loading="eager"></div>
+   <div class="assistant-copy"><span class="assistant-overline">INTELIGÊNCIA KFYRA · NÚCLEO CENTRAL</span><h2>Thalita</h2><p>Inteligência central que conecta os assistentes e orienta a gestão.</p></div>
+   <span class="assistant-status"><i></i> Trabalhando</span>
+  </div>
+  <div class="assistant-grid">
+   <div class="panel"><div class="panel-header"><h3>Avisos da Thalita</h3><strong id="thalitaPendingCount">—</strong></div><div id="thalitaAlerts" class="assistant-alerts"><div class="empty">Carregando avisos...</div></div></div>
+   <div class="panel"><h3 style="margin-bottom:12px">Como ela ajuda</h3><p class="hint" style="line-height:1.8">Orientação sobre módulos, apoio à gestão e ao RH e integração com o Pedro — sempre respeitando as permissões do seu perfil e o departamento autorizado.</p><div class="assistant-actions" style="margin-top:14px">
+    <button class="btn" onclick="showPage('pedro',document.querySelector('.menu button[onclick*=pedro]'))">Ir para o Pedro</button>
+    <button class="btn btn-secondary" onclick="showPage('departamento',document.querySelector('.menu button[onclick*=departamento]'))">Meu departamento</button>
+   </div></div>
+  </div>
+ </div>
+</section>
 <section id="page-ajuda" class="hidden">
  <div class="thalita-workspace">
   <div class="thalita-workspace-head">
@@ -760,6 +816,7 @@ const MAX_PHOTO_SIZE=2*1024*1024;
 const ALLOWED_PHOTO_TYPES=['image/jpeg','image/png','image/webp'];
 
 let currentUser=null,currentCompany=null,currentRole=null;
+let currentEmployee=null,currentDepartment=null,departmentScopeId=null;
 let liveRefreshTimer=null,liveLoading=false;
 let employeesData=[],departmentsData=[],schedulesData=[],scheduleDaysData=[],assignmentsData=[];
 let requestsData=[],selectedRequest=null;
@@ -782,6 +839,110 @@ function showOvertimeMessage(m,t){showBox('overtimeMessage',m,t)}
 function formatDate(value){if(!value)return '—';const d=new Date(value+'T00:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('pt-BR')}
 function formatDateTime(value){if(!value)return '—';const d=new Date(value);return Number.isNaN(d.getTime())?'—':d.toLocaleString('pt-BR')}
 function onlyDigits(value){return String(value||'').replace(/\D/g,'')}
+
+
+// DEPARTAMENTO / INTELIGÊNCIA KFYRA
+function normalizeDeptName(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+function isCompanyAdmin(){return currentRole==='admin_empresa'}
+function resolveCurrentEmployee(){
+ currentEmployee=employeesData.find(e=>e.user_id&&e.user_id===currentUser.id)
+  ||employeesData.find(e=>String(e.email||'').toLowerCase()===String(currentUser.email||'').toLowerCase())
+  ||null;
+ currentDepartment=currentEmployee?.department_id?departmentsData.find(d=>d.id===currentEmployee.department_id)||null:null;
+ // Admin vê a empresa toda. Demais perfis com departamento ficam restritos a ele.
+ // RH sem departamento vinculado mantém a visão autorizada do papel.
+ departmentScopeId=(!isCompanyAdmin()&&currentDepartment)?currentDepartment.id:null;
+ return currentEmployee;
+}
+function requestInScope(request){
+ if(!departmentScopeId)return true;
+ const emp=employeesData.find(e=>e.id===request.employee_id);
+ return !!emp&&emp.department_id===departmentScopeId;
+}
+function scopeRequests(list){return (list||[]).filter(requestInScope)}
+function deptKind(){
+ const n=normalizeDeptName(currentDepartment?.nome||(currentRole==='rh'?'rh':''));
+ if(/(^|\b)(rh|recursos humanos|gestao de pessoas|pessoas)(\b|$)/.test(n))return 'rh';
+ if(/financ|contabil|fiscal|tesouraria/.test(n))return 'financeiro';
+ if(/comercial|vendas/.test(n))return 'comercial';
+ if(/operac|logist|producao|estoque/.test(n))return 'operacoes';
+ return 'geral';
+}
+function renderDepartmentHome(){
+ const title=$('deptHomeTitle'),sub=$('deptHomeSubtitle'),badge=$('deptHomeBadge'),host=$('deptHomeContent');
+ if(!host)return;
+ if(isCompanyAdmin()&&!currentDepartment){
+  title.textContent='Visão geral da empresa';sub.textContent='Perfil administrador: acesso à empresa toda.';badge.textContent='ADMINISTRADOR';
+  host.innerHTML='<div class="panel"><h3>Você está na visão geral</h3><p class="hint" style="margin-top:10px;line-height:1.8">Como administrador, você acompanha todos os departamentos. O Pedro e a Thalita avisam as pendências da empresa na aba Inteligência KFYRA.</p><div class="assistant-actions" style="margin-top:16px"><button class="btn" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[onclick*=pedro]\'))">Abrir o Pedro</button><button class="btn btn-secondary" onclick="showPage(\'inicio\',document.querySelector(\'.menu button[onclick*=inicio]\'))">Visão geral</button></div></div>';
+  return;
+ }
+ if(!currentDepartment){
+  title.textContent='Departamento não vinculado';sub.textContent='Seu usuário ainda não está ligado a um departamento.';badge.textContent='REGULARIZAR VÍNCULO';
+  host.innerHTML='<div class="panel"><h3>Peça a regularização do seu vínculo</h3><p class="hint" style="margin-top:10px;line-height:1.8">Para cair direto na área do seu departamento e receber só os avisos dele, o RH ou administrador precisa vincular seu cadastro de colaborador a um departamento. Nenhum dado de outro departamento foi liberado.</p></div>';
+  return;
+ }
+ const kind=deptKind(),name=currentDepartment.nome||'Meu departamento';
+ const team=employeesData.filter(e=>e.department_id===currentDepartment.id);
+ title.textContent=name;sub.textContent='Você entrou direto na área do seu departamento.';badge.textContent=name.toUpperCase();
+ const links={
+  rh:[['colaboradores','Colaboradores'],['solicitacoes','Solicitações'],['ponto','Controle de ponto'],['escalas','Escalas']],
+  financeiro:[['relatorios','Relatórios'],['fechamento','Fechamento mensal'],['solicitacoes','Solicitações'],['live','KFYRA LIVE']],
+  comercial:[['live','KFYRA LIVE'],['solicitacoes','Solicitações'],['colaboradores','Equipe'],['relatorios','Relatórios']],
+  operacoes:[['live','KFYRA LIVE'],['escalas','Escalas'],['ponto','Controle de ponto'],['solicitacoes','Solicitações']],
+  geral:[['live','KFYRA LIVE'],['solicitacoes','Solicitações'],['escalas','Escalas'],['colaboradores','Equipe']]
+ }[kind];
+ host.innerHTML='<div class="cards"><div class="card"><div class="card-label">Departamento</div><div class="card-number" style="font-size:22px">'+escapeHTML(name)+'</div><div class="card-note">Área autorizada do seu perfil</div></div>'
+  +'<div class="card"><div class="card-label">Pessoas no departamento</div><div class="card-number">'+team.length+'</div><div class="card-note">Colaboradores cadastrados</div></div>'
+  +'<div class="card"><div class="card-label">Solicitações pendentes</div><div class="card-number" id="deptPendingCount">—</div><div class="card-note">Somente deste departamento</div></div></div>'
+  +'<div class="panel"><div class="panel-header"><h3>Acesso rápido — '+escapeHTML(name)+'</h3></div><div class="assistant-actions">'
+  +links.map(l=>'<button class="btn btn-secondary" onclick="showPage(\''+l[0]+'\',document.querySelector(\'.menu button[onclick*='+l[0]+']\'))">'+l[1]+'</button>').join('')
+  +'<button class="btn" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[onclick*=pedro]\'))">Avisos do Pedro</button></div>'
+  +(kind==='financeiro'?'<p class="hint" style="margin-top:14px">O módulo Financeiro integrado está em construção; por enquanto use Relatórios e Fechamento mensal. Nada foi inventado aqui.</p>':'')
+  +'</div>';
+}
+async function loadAssistantAlerts(){
+ const hosts=[$('pedroAlerts'),$('thalitaAlerts')].filter(Boolean);
+ if(!currentCompany)return;
+ if(!canViewRequests()){
+  hosts.forEach(h=>h.innerHTML='<div class="empty">Seu perfil não recebe solicitações de outros colaboradores. Suas próprias pendências ficam no Meu Ponto.</div>');
+  ['pedroPendingCount','thalitaPendingCount','deptPendingCount'].forEach(id=>{if($(id))$(id).textContent='0'});
+  ['pedroMenuBadge','thalitaMenuBadge'].forEach(id=>{if($(id))$(id).textContent=''});renderExecutivePulse(0);
+  return;
+ }
+ const {data,error}=await supabaseClient.from('employee_requests')
+  .select('id,employee_id,request_type,requested_date,status,created_at')
+  .eq('company_id',currentCompany.id).eq('status','pending')
+  .order('created_at',{ascending:false}).limit(50);
+ if(error){hosts.forEach(h=>h.innerHTML='<div class="empty">Não foi possível carregar os avisos agora.</div>');return}
+ const pending=scopeRequests(data||[]);
+ const scopeLabel=departmentScopeId?(currentDepartment?.nome||'seu departamento'):'empresa toda';
+ const html=pending.length?pending.map(r=>{
+   const emp=employeesData.find(e=>e.id===r.employee_id);
+   return '<button type="button" class="assistant-alert" onclick="openAssistantRequest(\''+r.id+'\')"><strong>'+escapeHTML(requestTypeLabels[r.request_type]||r.request_type)+'</strong><span>'+escapeHTML(emp?.full_name||'Colaborador')+' · '+escapeHTML(scopeLabel)+' · enviada em '+formatDateTime(r.created_at)+'</span><b>Analisar →</b></button>';
+  }).join(''):'<div class="empty">Nenhuma pendência em '+escapeHTML(scopeLabel)+' agora. Tudo em dia por aqui.</div>';
+ hosts.forEach(h=>h.innerHTML=html);
+ ['pedroPendingCount','thalitaPendingCount','deptPendingCount'].forEach(id=>{if($(id))$(id).textContent=pending.length});
+ ['pedroMenuBadge','thalitaMenuBadge'].forEach(id=>{if($(id))$(id).textContent=pending.length?String(pending.length):''});renderExecutivePulse(pending.length);
+}
+async function openAssistantRequest(id){
+ await showPage('solicitacoes',document.querySelector('.menu button[onclick*=solicitacoes]'));
+ await showRequestDetails(id);
+}
+function renderExecutivePulse(pending){
+ const total=employeesData.length,active=employeesData.filter(e=>e.status==='active').length,dept=departmentsData.length;
+ const set=(bar,val,pct,text)=>{if($(bar))$(bar).style.width=Math.max(4,Math.min(100,pct))+'%';if($(val))$(val).textContent=text};
+ set('execBarActive','execValActive',total?active/total*100:0,active+' / '+total);
+ set('execBarDept','execValDept',dept*12,dept);
+ if(typeof pending==='number')set('execBarPending','execValPending',pending*14,pending);
+}
+async function routeAfterLogin(){
+ resolveCurrentEmployee();
+ renderDepartmentHome();renderExecutivePulse();
+ loadAssistantAlerts();
+ if(isCompanyAdmin())return; // visão geral
+ const btn=document.querySelector('.menu button[onclick*=departamento]');
+ await showPage('departamento',btn);
+}
 
 // INICIALIZAÇÃO
 async function initializeDashboard(){
@@ -817,6 +978,7 @@ async function initializeDashboard(){
  await loadDepartments();
  await loadSchedules();
  await loadEmployees();
+ await routeAfterLogin();
 }
 
 // DADOS PRIVADOS DOS COLABORADORES
@@ -1680,7 +1842,7 @@ async function loadRequests(){
  $('requestsTable').innerHTML='<tr><td colspan="6" class="empty">Carregando solicitações...</td></tr>';
  const {data,error}=await supabaseClient.from('employee_requests').select('id,company_id,employee_id,user_id,request_type,description,requested_date,requested_start_time,requested_end_time,document_path,status,decision_reason,decided_by,decided_at,created_at,updated_at').eq('company_id',currentCompany.id).order('created_at',{ascending:false});
  if(error){$('requestsTable').innerHTML=`<tr><td colspan="6" class="empty">Erro ao carregar solicitações: ${escapeHTML(error.message)}</td></tr>`;showRequestMessage('Não foi possível carregar as solicitações: '+error.message,'error');return}
- requestsData=data||[];updateRequestCounters();renderRequests();
+ requestsData=scopeRequests(data||[]);updateRequestCounters();renderRequests();loadAssistantAlerts();
  if(selectedRequest){const updated=requestsData.find(r=>r.id===selectedRequest.id);if(updated){selectedRequest=updated;await showRequestDetails(updated.id)}else closeRequestDetails()}
 }
 function updateRequestCounters(){
@@ -2364,7 +2526,7 @@ async function loadKfyraLive(manual=false){
   const counts={present:0,break:0,pause:0,finished:0,late:0,noEntry:0};
   rows.forEach(row=>{if(row.state==='present')counts.present++;if(row.state==='break')counts.break++;if(row.state==='pause')counts.pause++;if(row.state==='finished')counts.finished++;if(row.late)counts.late++;if(row.noEntry)counts.noEntry++});
   renderKfyraLive(rows,counts,canManage()?(results[1].data||[]).length:null,canManage()?(results[2].data||[]).length:null);
-  renderLiveAttention(rows,canViewRequests()?(results[3].data||[]):[],canManage()?(results[2].data||[]):[],canManage()?(results[1].data||[]):[]);
+  renderLiveAttention(rows,canViewRequests()?scopeRequests(results[3].data||[]):[],canManage()?(results[2].data||[]):[],canManage()?(results[1].data||[]):[]);
   $('liveUpdated').textContent='Atualizado às '+now.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' • atualização automática a cada 30 segundos';$('liveMessage').className='message';
  }catch(error){$('liveMessage').className='message error';$('liveMessage').textContent=error.message||String(error);$('liveUpdated').textContent='Não foi possível atualizar os indicadores.'}
  finally{liveLoading=false;if(manual&&button){button.disabled=false;button.textContent='↻ Atualizar agora'}}
@@ -2388,7 +2550,10 @@ async function showPage(page,button){
    fechamento:['Fechamento mensal','Conferência e preparação do fechamento da competência.'],
   disciplinar:['KFYRA Disciplinar','Gestão disciplinar empresarial.'],
   configuracoes:['Configurações','Configurações da empresa.'],
-  ajuda:['KFYRA AI','Inteligência para sua gestão.']
+  ajuda:['KFYRA AI','Inteligência para sua gestão.'],
+  pedro:['Pedro','Assistente principal da empresa — pendências do seu departamento.'],
+  thalita:['Thalita','Inteligência central da KFYRA.'],
+  departamento:['Meu departamento','Área do seu departamento autorizado.']
  };
  $('pageTitle').textContent=titles[page][0];$('pageSubtitle').textContent=titles[page][1];$('companyBanner').classList.toggle('hidden',page!=='inicio');
  if(page==='live')startKfyraLiveRefresh();else stopKfyraLiveRefresh();
@@ -2398,6 +2563,8 @@ async function showPage(page,button){
    await loadMonthlyClosingReview();
   }
   if(page==='departamentos')await loadDepartments();
+ if(page==='pedro'||page==='thalita')await loadAssistantAlerts();
+ if(page==='departamento'){renderDepartmentHome();await loadAssistantAlerts()}
  if(page==='colaboradores'){updateDepartmentOptions();updateScheduleOptions()}
  if(page==='escalas'){await loadSchedules();await loadEmployees()}
  if(page==='solicitacoes'){
