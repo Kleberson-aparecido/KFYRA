@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Acesse sua conta KFYRA.">
 <title>Entrar | KFYRA</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -630,8 +632,8 @@ document.getElementById("esqueciSenha").addEventListener("click", async function
 
         const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
 
-            /* ENDEREÇO ATUALIZADO PARA KFYRA */
-            redirectTo: window.location.origin + "/KFYRA/login.html"
+            /* Redirect relativo: funciona em GitHub Pages, Vercel e domínio próprio */
+            redirectTo: new URL("login.html", window.location.href).href
 
         });
 

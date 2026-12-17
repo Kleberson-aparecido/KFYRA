@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cadastre sua empresa na KFYRA e comece a organizar pessoas, jornada e operação.">
 <title>Cadastro Empresarial | KFYRA</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -367,8 +369,8 @@ form.addEventListener("submit", async function(event) {
                     billing_cycle: cicloAssinatura
                 },
 
-                /* ENDEREÇO ATUALIZADO PARA KFYRA */
-                emailRedirectTo: window.location.origin + "/KFYRA/login.html"
+                /* Redirect relativo: funciona em GitHub Pages, Vercel e domínio próprio */
+                emailRedirectTo: new URL("login.html", window.location.href).href
             }
         });
 
