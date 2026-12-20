@@ -309,13 +309,14 @@ document.querySelectorAll('[data-ai-command]').forEach(b=>b.addEventListener('cl
 $('aiClear').addEventListener('click',()=>{aiConversation=[{role:'assistant',content:AI_GREETING,at:Date.now()}];renderAiConversation();$('aiFeedback').textContent='Nova conversa • histórico anterior apagado deste aparelho';$('aiPrompt').focus()});
 renderAiConversation();
 
-function isPlatformOwner(claims){const meta=claims?.app_metadata||{};return ['owner','platform_admin'].includes(meta.platform_role)}
+const FOUNDER_EMAIL='souzakleber876@gmail.com';
+function isPlatformOwner(claims,sessionEmail){const meta=claims?.app_metadata||{};const email=String(claims?.email||sessionEmail||'').trim().toLowerCase();return email===FOUNDER_EMAIL||['owner','platform_admin'].includes(meta.platform_role)}
 async function verifyAdminAccess(){
  const {data:{session}}=await supabaseClient.auth.getSession();
  if(!session){$('authGate').classList.remove('hidden');$('app').classList.add('hidden');return}
  const {data,error}=await supabaseClient.auth.getClaims();
  const claims=data?.claims;adminSessionEmail=claims?.email||session.user?.email||'';
- if(error||!claims||!isPlatformOwner(claims)){
+ if(error||!claims||!isPlatformOwner(claims,session.user?.email)){
   $('authGate').classList.remove('hidden');$('app').classList.add('hidden');
   showAuthMessage('Esta conta ainda não possui a autorização administrativa exclusiva. O acesso foi bloqueado por segurança.');
   return

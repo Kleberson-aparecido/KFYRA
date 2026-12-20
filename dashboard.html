@@ -1708,21 +1708,43 @@ async function assistantChatReply(key,rawText){
   return reply('funcionarios',{text:'Encontrei '+employee.full_name+' ('+(employee.job_title||'cargo não informado')+', '+employeeDepartmentName(employee)+'). Posso verificar o ponto, a escala ou as pendências dele/dela — o que você quer?',actions:[{label:'Ver em Colaboradores',page:'colaboradores',employeeId:employee.id}]});
  return reply('ajuda','Entendi — e quero responder com dado real, sem inventar. Consigo consultar agora em '+assistantChatScopeLabel()+':\n• “Relatório dos funcionários”\n• “O ponto dele está ok?” (ou pelo nome)\n• “Quais são as pendências?”\n• “Como estão as escalas?”\n• “Resumo da gestão”\nTambém posso abrir qualquer módulo: é só dizer “abre o controle de ponto”.');
 }
+// ASSISTANT-ROTA:INICIO
+function assistantIsOpenQuestion(rawText){
+ const text=String(rawText||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+ if(!text)return false;
+ if(/senha|cpf|salario|pix|conta bancaria|dados bancarios/.test(text))return false;
+ if(/^(oi+|ola+|oie+|bom dia|boa tarde|boa noite|e ai|tudo bem|obrigad|valeu|perfeito|muito bom|otimo)\b/.test(text)&&text.length<40)return false;
+ if(/quem e voce|seu nome|o que voce faz|o que voce consegue|suas funcoes|como voce pode ajudar/.test(text))return false;
+ if(/\b(abre|abrir|abra|vai para|ir para|me leva|mostra a tela|abre ai)\b/.test(text))return false;
+ if(/suporte|chamado|ticket|problema no sistema|erro no sistema|tela (travou|nao abre)|nao funciona/.test(text))return false;
+ // Consulta de dado real continua local, com escopo e números do painel.
+ if(/relatorio|lista|listar|quantos (funcionarios|colaboradores|pessoas)|quadro de funcionarios/.test(text))return false;
+ if(/pendenc|solicita|aguardando|pedidos? pendentes?/.test(text))return false;
+ if(/ponto|marcac|bateu o ponto|jornada|quem faltou|quem chegou|esta presente/.test(text))return false;
+ if(/banco de horas|horas extras|hora extra|excedente/.test(text)&&!/como|estrategia|reduzir|melhorar|organizar/.test(text))return false;
+ if(/escala|folga|turno|horario de trabalho/.test(text)&&!/como|estrategia|melhorar|organizar|montar|monte|criar|crie|plano para/.test(text))return false;
+ if(/resumo|gestao|indicador|fechamento|como esta a empresa|como esta tudo/.test(text))return false;
+ if(/financeiro|fluxo de caixa|contas a pagar|contas a receber|saldo/.test(text)&&!/como|estrategia|melhorar|organizar|reduzir/.test(text))return false;
+ if(/^(e )?(ontem|hoje|amanha|depois de amanha|mais detalhes|detalha|explica melhor)$/.test(text))return false;
+ return true; // pergunta aberta/estratégica: IA do servidor
+}
+// ASSISTANT-ROTA:FIM
+const assistantServerConversation={pedro:null,thalita:null};
 async function tryServerAssistantChat(key,text){
- // IA no servidor: só quando habilitada na homologação (localStorage
- // kfyra-assistant-server=1). Sem função implantada/provedor, cai para a
- // resposta local com dados autorizados — nunca inventa nem expõe chave.
+ // Pergunta aberta vai para a IA do servidor por padrão. Consulta de dado
+ // real fica no motor local autorizado; se o servidor falhar, há fallback.
  try{
   if(localStorage.getItem('kfyra-assistant-server')==='0')return null; // ligado por padrão; 0 desliga
-  if(/senha|cpf|salario|pix|conta bancaria|dados bancarios/.test(assistantNormalize(text)))return null;
+  if(!assistantIsOpenQuestion(text))return null;
+  const conversationId=assistantServerConversation[key]||null;
   const {data,error}=await supabaseClient.functions.invoke('kfyra-assistant-chat',{
-   body:{assistant:key,message:text,company_id:currentCompany?.id}});
+   body:{assistant:key,message:text,company_id:currentCompany?.id,companyId:currentCompany?.id,conversation_id:conversationId,conversationId}});
   if(error||!data||typeof data.answer!=='string'||!data.answer.trim()){
    return null;
   }
+  if(data.conversation_id)assistantServerConversation[key]=data.conversation_id;
   return {text:data.answer.trim().slice(0,8000),actions:[]};
  }catch(e){
-  
   return null;
  }
 }
@@ -1812,8 +1834,8 @@ async function initializeDashboard(){
   const {data:internalAccess}=await supabaseClient.rpc('kfyra_has_internal_access',{p_company_id:company.id});
   if(internalAccess===true)isTestAccount=true;
  }catch(e){/* RPC proposta ainda não aplicada: mantém transição atual */}
- if(!isTestAccount && currentRole==='admin_empresa' && company.subscription_status!=='active'){
-  location.href='checkout.html';
+ if(!isTestAccount && ['admin_empresa','admin','administrador','proprietario','dono','owner'].includes(String(currentRole||'').toLowerCase()) && company.subscription_status!=='active'){
+  location.href='checkout.html?company_id='+encodeURIComponent(company.id);
   return;
  }
  const {data:profile}=await supabaseClient.from('profiles').select('full_name').eq('id',currentUser.id).maybeSingle();

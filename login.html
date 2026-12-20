@@ -225,7 +225,7 @@ loginForm.addEventListener("submit", async function(event) {
 
             if (membershipError) throw membershipError;
 
-            const adminMemberships = (memberships || []).filter(item => item.role === "admin_empresa");
+            const adminMemberships = (memberships || []).filter(item => ["admin_empresa","admin","administrador","proprietario","dono","owner"].includes(String(item.role || "").toLowerCase()));
             window.__kfyraMemberships = memberships || [];
             // Cargo/departamento do colaborador também direcionam: quem é do
             // financeiro/contabilidade/RH/supervisão entra no painel, direto
@@ -252,17 +252,17 @@ loginForm.addEventListener("submit", async function(event) {
                 window.__kfyraPanelArea = false;
             }
 
-            if (adminMemberships.length === 1) {
-                const { data: company, error: companyError } = await supabaseClient
+            if (adminMemberships.length) {
+                const { data: companies, error: companyError } = await supabaseClient
                     .from("companies")
-                    .select("subscription_status")
-                    .eq("id", adminMemberships[0].company_id)
-                    .single();
+                    .select("id, subscription_status")
+                    .in("id", adminMemberships.map(item => item.company_id));
 
                 if (companyError) throw companyError;
 
-                if (company.subscription_status !== "active") {
-                    window.location.href = "checkout.html";
+                const pendingCompany = (companies || []).find(company => company.subscription_status !== "active");
+                if (pendingCompany) {
+                    window.location.href = "checkout.html?company_id=" + encodeURIComponent(pendingCompany.id);
                     return;
                 }
             }
