@@ -30,3 +30,6 @@ resposta e status voltam para a empresa na mesma aba Suporte TI.
 2. IA no servidor com segredo fora do navegador + histórico com RLS.
 3. Financeiro no servidor após `finance_entries` validada.
 4. Asaas sandbox E2E (webhook, idempotência, ativação/cancelamento).
+
+## Conselheira autônoma (fundador ausente)
+Ao abrir a Central e a cada 5 minutos com ela aberta, a Conselheira trabalha a fila: resolve dúvidas operacionais conhecidas, responde chamados seguros pedindo os detalhes certos (status aguardando empresa) e escalona para o fundador — sem resolver sozinha — jurídico/trabalhista, financeiro, segurança/RLS/permissões e alteração/exclusão de marcação ou documento. Liga/desliga em Configurações. Limite honesto: com o navegador fechado, a fila só anda quando a Central abre; autonomia 24h no servidor exige Edge Function agendada (cron) com service role fora do navegador — pendência de homologação, não aplicar sem validação.

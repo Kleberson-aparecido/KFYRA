@@ -1,0 +1,11 @@
+import assert from 'node:assert';import fs from 'node:fs';import {createRequire} from 'node:module';
+const {classify,decide}=createRequire(import.meta.url)('../js/conselheira-autonoma.js');
+assert.equal(classify({title:'Como cadastrar colaborador?',description:'dúvida',category:'other',severity:'low'}).action,'resolve');
+assert.equal(classify({title:'Erro na tela',description:'não carrega',category:'technical',severity:'medium'}).action,'respond');
+for(const x of [{title:'Reembolso',description:'cobrança duplicada',category:'other',severity:'low'},{title:'Processo',description:'ação trabalhista',category:'other',severity:'low'},{title:'Permissão',description:'vazamento de dados',category:'security',severity:'low'},{title:'Apagar marcação',description:'excluir ponto',category:'timekeeping',severity:'low'}])assert.equal(classify(x).action,'escalate',x.title);
+assert.equal(decide({status:'open',title:'Como cadastrar colaborador?',description:'',category:'other',severity:'low'},'Empresa X','guia').status,'resolved');
+assert.equal(decide({status:'open',title:'Reembolso',description:'',category:'billing',severity:'low'},'Empresa X','guia').status,'investigating');
+assert.equal(decide({status:'open',resolution:'[Conselheira autônoma] já',title:'x',description:'y'},'E','g'),null);
+const admin=fs.readFileSync('admin.html','utf8');
+for(const t of ['conselheira-autonoma.js','autopilotRun','adminSettingsAutopilot','runConselheiraAutonoma','CONSELHEIRA AUTÔNOMA'])assert(admin.includes(t),t);
+console.log('conselheira-autonoma ok');

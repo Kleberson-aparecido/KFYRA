@@ -155,6 +155,7 @@ body{color:#e8eaff;background:radial-gradient(ellipse at 78% 0%,rgba(93,78,190,.
      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button class="primary" type="submit" id="incidentSubmit">Registrar incidente</button><span id="incidentFeedback" role="status" style="font-size:13px;color:#b8b5d5"></span></div>
     </form>
    </div>
+   <div class="panel" style="margin-bottom:18px"><div class="panel-head"><h3>✧ Conselheira autônoma — fundador ausente</h3><span id="autopilotState">ATIVA</span></div><div style="padding:18px;display:grid;gap:10px"><p style="margin:0;font-size:14px;color:#d8d5f2">Ela trabalha a fila sozinha: responde chamados operacionais, resolve dúvidas conhecidas, cobra SLA e muda status. Só escalona para você o sensível: jurídico/trabalhista, financeiro, segurança/RLS e alteração de marcação/documento.</p><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="primary" type="button" id="autopilotRun">Rodar agora na fila</button><span id="autopilotFeedback" role="status" style="font-size:13px;color:#b8b5d5"></span></div></div></div>
    <div id="incidentsSummary" class="cards-3" style="margin-bottom:18px"></div>
    <div class="panel" style="margin-bottom:18px"><div class="panel-head"><h3>Filtrar a fila</h3><span>BUSCA · STATUS · GRAVIDADE · ORIGEM</span></div>
    <div style="padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
@@ -179,7 +180,7 @@ body{color:#e8eaff;background:radial-gradient(ellipse at 78% 0%,rgba(93,78,190,.
 <button type="button" data-ai-command="Últimas ações da auditoria">▤ Auditoria</button>
 <button type="button" data-ai-command="Abre incidentes">→ Abrir incidentes</button>
 </div>
-<form id="aiChatForm" class="command-input"><input id="aiPrompt" type="text" maxlength="6000" autocomplete="off" placeholder="Diga o que precisamos investigar..." required><button id="aiSend" type="submit">Enviar ↗</button></form><div class="ai-meta"><div id="aiFeedback" class="ai-feedback" role="status">Conselheira pronta • dados autorizados desta Central</div><button type="button" id="aiClear" class="ai-clear">Nova conversa</button></div><div class="lock-note">MODO CONSELHEIRA ATIVO • Ela analisa, recomenda e navega pela Central com você, mas não executa alterações sensíveis. Responde com os dados administrativos autorizados já carregados; quando o servidor de IA estiver indisponível, ela continua respondendo localmente, sem chave no navegador. Regras trabalhistas, documentos, marcações e trilhas de auditoria permanecem protegidos. Qualquer proposta sensível exige validação técnica/jurídica e sua aprovação expressa.</div></div><div class="panel"><div class="panel-head"><h3>O que ela faz por você</h3><span>AGORA</span></div><div class="module"><h3>01 • Ler a operação</h3><p>Resumo da plataforma, empresas, licenças, colaboradores, incidentes e auditoria com os dados reais carregados.</p></div><div class="module" style="margin-top:10px"><h3>02 • Apontar riscos</h3><p>Prioridades do momento: incidentes abertos, licenças inativas e o que exige sua decisão primeiro.</p></div><div class="module" style="margin-top:10px"><h3>03 • Comandar a Central</h3><p>“Abre incidentes”, “abre empresas”, “abre auditoria” — ela navega e já traz a leitura da área.</p></div><div class="module" style="margin-top:10px"><h3>04 • Integridade inviolável</h3><p>Preservar marcações, comprovantes, documentos, assinaturas e trilhas de auditoria. Nenhuma exclusão protegida por autonomia da IA.</p></div></div></div></section>
+<form id="aiChatForm" class="command-input"><input id="aiPrompt" type="text" maxlength="6000" autocomplete="off" placeholder="Diga o que precisamos investigar..." required><button id="aiSend" type="submit">Enviar ↗</button></form><div class="ai-meta"><div id="aiFeedback" class="ai-feedback" role="status">Conselheira pronta • dados autorizados desta Central</div><button type="button" id="aiClear" class="ai-clear">Nova conversa</button></div><div class="lock-note">MODO CONSELHEIRA AUTÔNOMA ATIVO • Com você ou na sua ausência, ela resolve chamados operacionais seguros, responde empresas e cuida da fila/SLA; só escalona para sua aprovação o sensível (jurídico, financeiro, segurança/RLS, marcações e documentos). Responde com os dados administrativos autorizados já carregados; quando o servidor de IA estiver indisponível, ela continua respondendo localmente, sem chave no navegador. Regras trabalhistas, documentos, marcações e trilhas de auditoria permanecem protegidos. Qualquer proposta sensível exige validação técnica/jurídica e sua aprovação expressa.</div></div><div class="panel"><div class="panel-head"><h3>O que ela faz por você</h3><span>AGORA</span></div><div class="module"><h3>01 • Ler a operação</h3><p>Resumo da plataforma, empresas, licenças, colaboradores, incidentes e auditoria com os dados reais carregados.</p></div><div class="module" style="margin-top:10px"><h3>02 • Apontar riscos</h3><p>Prioridades do momento: incidentes abertos, licenças inativas e o que exige sua decisão primeiro.</p></div><div class="module" style="margin-top:10px"><h3>03 • Comandar a Central</h3><p>“Abre incidentes”, “abre empresas”, “abre auditoria” — ela navega e já traz a leitura da área.</p></div><div class="module" style="margin-top:10px"><h3>04 • Integridade inviolável</h3><p>Preservar marcações, comprovantes, documentos, assinaturas e trilhas de auditoria. Nenhuma exclusão protegida por autonomia da IA.</p></div></div></div></section>
   <section id="page-settings" class="section"><div class="page-head"><div><div class="eyebrow">CONTROLE DO FUNDADOR</div><h1>Configurações</h1><p>Sua conta, a identidade das IAs, quem pode o quê e as preferências desta Central.</p></div></div>
   <div class="cards-3">
    <article class="module"><div class="module-icon">♙</div><h3>Identidade do fundador</h3><p id="settingsFounder">Sessão administrativa exclusiva do fundador.</p><span class="status-label">Acesso restrito ativo</span></article>
@@ -189,6 +190,7 @@ body{color:#e8eaff;background:radial-gradient(ellipse at 78% 0%,rgba(93,78,190,.
   <div class="panel" style="margin-top:18px"><div class="panel-head"><h3>Preferências desta Central</h3><span>NESTE APARELHO</span></div>
   <form id="adminSettingsForm" style="padding:18px;display:grid;gap:12px;max-width:640px">
    <label style="display:grid;gap:6px">Nome de exibição do fundador<input id="adminSettingsName" maxlength="80" placeholder="Fundador KFYRA" style="padding:12px;border-radius:10px;border:1px solid #7775;background:#111827;color:#fff"></label>
+   <label style="display:flex;gap:8px;align-items:center"><input id="adminSettingsAutopilot" type="checkbox"> Conselheira autônoma resolve a fila na minha ausência (só escalona o sensível)</label>
    <label style="display:flex;gap:8px;align-items:center"><input id="adminSettingsAlertIncidents" type="checkbox"> Destacar incidentes abertos ao abrir a Central</label>
    <label style="display:flex;gap:8px;align-items:center"><input id="adminSettingsAlertLicenses" type="checkbox"> Destacar empresas sem licença ativa</label>
    <label style="display:grid;gap:6px">SLA de primeira resposta aos chamados (horas)<input id="adminSettingsSlaHours" type="number" min="1" max="168" value="24" style="padding:12px;border-radius:10px;border:1px solid #7775;background:#111827;color:#fff"></label>
@@ -197,6 +199,7 @@ body{color:#e8eaff;background:radial-gradient(ellipse at 78% 0%,rgba(93,78,190,.
   </form></div></section>
  </main>
 </div>
+<script src="js/conselheira-autonoma.js"></script>
 <script>
 const SUPABASE_URL='https://guiadodxikdvsfrhedls.supabase.co';
 const SUPABASE_KEY='sb_publishable_dhAqwNSfwGj8_nBnudx_Hw_gMZpnyEL';
@@ -405,7 +408,7 @@ async function loadAdminOperations(){
   $('incidentsRows').innerHTML=incidents.length?incidents.map(x=>{const att=x.metadata&&x.metadata.attachment;const ageH=x.created_at?Math.max(0,(Date.now()-new Date(x.created_at))/36e5):0;const slaH=Number(loadAdminSettings().slaHours)||24;const overdue=['open','investigating'].includes(x.status)&&ageH>slaH;return '<tr data-status="'+escapeAdminHtml(x.status)+'" data-severity="'+escapeAdminHtml(x.severity)+'" data-source="'+escapeAdminHtml(x.source||'central')+'"'+(overdue?' style="outline:2px solid #f59e0b"':'')+'><td style="min-width:260px">'+(overdue?'<small style="color:#fbbf24;font-weight:700">⚠ SLA vencido há '+Math.floor(ageH-slaH)+'h · aberto há '+Math.floor(ageH)+'h</small><br>':'<small>Aberto há '+Math.floor(ageH)+'h</small><br>')+'<strong>'+escapeAdminHtml(x.title)+'</strong><br><small>'+escapeAdminHtml(incidentSourceLabel(x))+' · '+escapeAdminHtml(INCIDENT_CATEGORY_LABELS[x.category]||x.category||'Suporte')+'</small><br><small>'+escapeAdminHtml(x.description)+'</small>'+(att&&att.path?'<br><button class="primary" type="button" style="margin-top:8px" onclick="openIncidentAttachment(\''+escapeAdminHtml(att.bucket||'')+'\',\''+escapeAdminHtml(att.path)+'\')">📎 Ver print do erro</button>':'')+'<label style="display:grid;gap:6px;margin-top:10px">Resposta da Central para a empresa<textarea id="incident-resolution-'+escapeAdminHtml(x.id)+'" rows="4" maxlength="10000" placeholder="Escreva a resposta ou toque em Conselheira responder..." style="padding:10px;border-radius:10px;border:1px solid #7775;background:#111827;color:#fff;resize:vertical">'+escapeAdminHtml(x.resolution||'')+'</textarea></label></td><td>'+escapeAdminHtml(adminCompanies.find(c=>c.id===x.company_id)?.name||'Plataforma')+'</td><td>'+escapeAdminHtml(({low:'Baixa',medium:'Média',high:'Alta',critical:'Urgente'})[x.severity]||x.severity)+'</td><td><select id="incident-status-'+escapeAdminHtml(x.id)+'" style="padding:7px;background:#111827;color:#fff;border:1px solid #7775;border-radius:8px"><option value="open" '+(x.status==='open'?'selected':'')+'>Aberto</option><option value="investigating" '+(x.status==='investigating'?'selected':'')+'>Em análise</option><option value="waiting_customer" '+(x.status==='waiting_customer'?'selected':'')+'>Aguardando cliente</option><option value="resolved" '+(x.status==='resolved'?'selected':'')+'>Resolvido</option><option value="closed" '+(x.status==='closed'?'selected':'')+'>Encerrado</option></select></td><td>'+formatAdminDate(x.created_at)+'</td><td><div style="display:grid;gap:8px"><button class="primary" type="button" onclick="draftIncidentReply(\''+escapeAdminHtml(x.id)+'\')">✧ Conselheira responder</button><button class="primary" type="button" onclick="changeIncidentStatus(\''+escapeAdminHtml(x.id)+'\')">Salvar resposta e status</button></div></td></tr>'}).join(''):'<tr><td colspan="6">Nenhum chamado ou incidente registrado.</td></tr>';
   $('incidentsLoading').classList.add('hidden');$('incidentsTableWrap').classList.remove('hidden');
   $('auditRows').innerHTML=audit.length?audit.map(x=>'<tr><td>'+formatAdminDate(x.created_at)+'</td><td>'+escapeAdminHtml(x.actor_role)+'</td><td>'+escapeAdminHtml(x.action)+'</td><td>'+escapeAdminHtml(x.target_type)+' '+escapeAdminHtml(x.target_id||'')+'</td><td>'+escapeAdminHtml(x.result)+'</td><td>'+escapeAdminHtml(x.reason||'—')+'</td></tr>').join(''):'<tr><td colspan="6">Nenhuma ação administrativa registrada ainda.</td></tr>';
-  $('auditLoading').classList.add('hidden');$('auditTableWrap').classList.remove('hidden');renderAdminSections();renderCentralOps();
+  $('auditLoading').classList.add('hidden');$('auditTableWrap').classList.remove('hidden');renderAdminSections();renderCentralOps();runConselheiraAutonoma(false);
  }catch(err){
   $('incidentsLoading').innerHTML='<b>Não foi possível carregar a operação</b>'+escapeAdminHtml(err.message||'Falha de conexão');
   $('auditLoading').innerHTML='<b>Não foi possível carregar a auditoria</b>'+escapeAdminHtml(err.message||'Falha de conexão');
@@ -421,6 +424,31 @@ $('incidentForm').addEventListener('submit',async e=>{
  }catch(err){$('incidentFeedback').textContent=err.message||'Não foi possível registrar o incidente.';}
  finally{button.disabled=false;button.textContent='Registrar incidente';}
 });
+
+let autopilotRunning=false;
+async function runConselheiraAutonoma(manual){
+ if(autopilotRunning||!window.KfyraConselheira)return;
+ const cfg=loadAdminSettings();const state=$('autopilotState');
+ if(cfg.autopilot===false){if(state)state.textContent='DESLIGADA NAS CONFIGURAÇÕES';if(manual&&$('autopilotFeedback'))$('autopilotFeedback').textContent='Ligue em Configurações para ela trabalhar sozinha.';return;}
+ if(state)state.textContent='ATIVA • TRABALHANDO A FILA';
+ autopilotRunning=true;let done={resolvido:0,'respondido, aguardando empresa':0,'escalonado ao fundador':0};
+ try{
+  for(const x of adminIncidents){
+   const company=adminCompanies.find(c=>c.id===x.company_id)?.name||'sua empresa';
+   const d=KfyraConselheira.decide(x,company,incidentGuidance(x));if(!d)continue;
+   const patch={status:d.status,resolution:d.resolution,updated_at:new Date().toISOString()};
+   if(d.status==='resolved')patch.resolved_at=new Date().toISOString();
+   const direct=await supabaseClient.from('platform_incidents').update(patch).eq('id',x.id).select('id');
+   if(direct.error||!direct.data?.length){const {error}=await supabaseClient.functions.invoke('admin-operations',{body:{action:'update_incident',id:x.id,status:d.status,resolution:d.resolution}});if(error)continue;}
+   done[d.kind]=(done[d.kind]||0)+1;
+  }
+  const total=Object.values(done).reduce((a,b)=>a+b,0);
+  if($('autopilotFeedback'))$('autopilotFeedback').textContent=total?('Ela cuidou de '+total+' chamado(s): '+done.resolvido+' resolvido(s), '+done['respondido, aguardando empresa']+' respondido(s), '+done['escalonado ao fundador']+' escalonado(s) para você.'):'Fila em dia: nada novo para ela resolver agora.';
+  if(total)await loadAdminOperations();
+ }finally{autopilotRunning=false;}
+}
+document.addEventListener('click',e=>{if(e.target?.id==='autopilotRun')runConselheiraAutonoma(true);});
+setInterval(()=>{if(adminIncidents.length)loadAdminOperations().then(()=>runConselheiraAutonoma(false));},5*60*1000);
 async function changeIncidentStatus(id){
  const status=$('incident-status-'+id)?.value;if(!status)return;
  const resolution=($('incident-resolution-'+id)?.value||'').trim()||null;
@@ -471,13 +499,14 @@ function renderAdminSections(){
  if($('settingsFounder'))$('settingsFounder').textContent=adminSessionEmail?('Conta principal: '+adminSessionEmail+'. Recuperação de acesso pelo fluxo seguro de login; nunca compartilhe a senha.'):'Sessão administrativa exclusiva do fundador.';
  const cfg=loadAdminSettings();
  if($('adminSettingsName'))$('adminSettingsName').value=cfg.name||'';
+ if($('adminSettingsAutopilot'))$('adminSettingsAutopilot').checked=cfg.autopilot!==false;
  if($('adminSettingsAlertIncidents'))$('adminSettingsAlertIncidents').checked=cfg.alertIncidents!==false;
  if($('adminSettingsAlertLicenses'))$('adminSettingsAlertLicenses').checked=cfg.alertLicenses!==false;
  if($('adminSettingsSlaHours'))$('adminSettingsSlaHours').value=cfg.slaHours||24;
 }
 document.addEventListener('submit',e=>{
  if(e.target?.id!=='adminSettingsForm')return;e.preventDefault();
- const cfg={name:$('adminSettingsName').value.trim(),alertIncidents:$('adminSettingsAlertIncidents').checked,alertLicenses:$('adminSettingsAlertLicenses').checked,slaHours:Math.min(168,Math.max(1,Number($('adminSettingsSlaHours')?.value)||24))};
+ const cfg={autopilot:$('adminSettingsAutopilot')?.checked!==false,name:$('adminSettingsName').value.trim(),alertIncidents:$('adminSettingsAlertIncidents').checked,alertLicenses:$('adminSettingsAlertLicenses').checked,slaHours:Math.min(168,Math.max(1,Number($('adminSettingsSlaHours')?.value)||24))};
  try{localStorage.setItem(ADMIN_SETTINGS_KEY,JSON.stringify(cfg))}catch(err){}
  if($('adminSettingsFeedback'))$('adminSettingsFeedback').textContent='Preferências salvas neste aparelho.';
 });
