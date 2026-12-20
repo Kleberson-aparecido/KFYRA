@@ -2083,7 +2083,7 @@ async function tentarCamillyServidor(texto){
  try{
   if(localStorage.getItem("kfyra-assistant-server")!=="1")return null;
   if(sessionStorage.getItem("kfyra-assistant-server-off")==="1")return null;
-  if(/senha|cpf|salario|pix|conta bancaria|dados bancarios/.test(camillyNormalizar(texto)))return null;
+  if(/senha|cpf|salario|holerite|contracheque|pix|conta bancaria|dados bancarios|financeir|contas a pagar|contas a receber|fluxo de caixa|centro de custo|tesouraria|contabilidade/.test(camillyNormalizar(texto)))return null;
   const {data,error}=await supabaseClient.functions.invoke("kfyra-assistant-chat",{
    body:{assistant:"camilly",message:texto,company_id:colaboradorAtual?.company_id}});
   if(error||!data||typeof data.answer!=="string"||!data.answer.trim()){
@@ -2099,6 +2099,11 @@ async function responderCamilly(texto){
 const t=camillyNormalizar(texto);
 if(!usuarioAtual||!colaboradorAtual)return "Sua sessão não está ativa. Entre novamente no Meu Ponto para eu consultar seus dados. 💚";
 if(!t)return "Pode me contar o que você gostaria de saber? Estou aqui para ajudar. 💚";
+// Camilly é só a assistente dos colaboradores no Meu Ponto: nada de
+// financeiro da empresa, salário ou dados bancários por aqui.
+if(/senha|cpf|salario|holerite|contracheque|pix|conta bancaria|dados bancarios|financeir|contas a pagar|contas a receber|fluxo de caixa|centro de custo|tesouraria|contabilidade|nota fiscal/.test(t)){
+return "Eu sou sua assistente do Meu Ponto 💚 — cuido do seu ponto, escala, folgas, solicitações, espelhos e banco de horas. Salário e financeiro da empresa não passam por mim: procure o RH ou o financeiro pelos canais oficiais da empresa e não envie senha, CPF ou dados bancários no chat.";
+}
 if(/\b(abre|abrir|abra|vai para|ir para|me leva)\b/.test(t)){
 const abas=[[/calendario|escala/,"calendario","Calendário"],[/espelho/,"espelho","Espelho de Ponto"],[/solicita|pedido/,"solicitacoes","Solicitações"],[/notifica|aviso/,"notificacoes","Notificações"],[/perfil/,"perfil","Meu Perfil"],[/ponto|jornada|registro/,"ponto","Registro de Jornada"]];
 for(const [padrao,aba,nome] of abas){if(padrao.test(t)){setTimeout(()=>ativarAba(aba),900);return "Abrindo "+nome+" para você. 💚"}}

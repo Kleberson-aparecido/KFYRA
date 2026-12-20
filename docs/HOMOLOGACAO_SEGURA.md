@@ -8,8 +8,9 @@ preflight → backup → ambiente de teste → A×B/perfis → produção → co
   `guiadodxikdvsfrhedls` e guardar a saída (sem dados pessoais/segredos).
 - Rodar o preflight anônimo (status HTTP, sem ler linhas):
   `SUPABASE_URL=... SUPABASE_PUBLISHABLE_KEY=... node scripts/preflight-anonimo.mjs`
-  Hoje o esperado é falhar em `companies`, `employees`,
-  `company_memberships` e `platform_incidents` (risco nº 1 conhecido).
+  Na conferência corrigida de 2026-12-17 as tabelas principais responderam
+  401 para anônimo; repetir o preflight a cada homologação, porque policy
+  nova pode reabrir leitura. Isso não homologa RLS autenticada.
 
 ## 2. Backup antes de qualquer migration
 - Backup lógico do banco (Supabase: Database → Backups / `pg_dump` com
@@ -36,7 +37,11 @@ preflight → backup → ambiente de teste → A×B/perfis → produção → co
 - IA: implantar `kfyra-assistant-chat` só no teste, segredo do provedor
   apenas no servidor, `verify_jwt` ligado; no front, habilitar com
   `localStorage.setItem('kfyra-assistant-server','1')` e conferir o
-  fallback local desligando a função.
+  fallback local desligando a função. Matriz obrigatória de assistentes:
+  Camilly somente o próprio colaborador no Meu Ponto (escopo self forçado) (financeiro, salário e dados
+  bancários negados no servidor, antes de histórico/provedor);
+  Pedro/Thalita somente perfis do painel da empresa; conselheira somente
+  administrador. Contagens de solicitações/chamados no escopo do login.
 - Financeiro: criar/baixar/exportar lançamento no servidor; rascunho local
   antigo só migra com confirmação do usuário.
 - Checkout: Asaas **sandbox** de ponta a ponta (assinatura, fatura,

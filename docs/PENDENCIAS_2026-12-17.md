@@ -95,3 +95,17 @@ Consulta anônima com a chave publishable ao projeto oficial
   `finance_entries` com RLS validada.
 - Checkout: escape de nome/código do plano, validação de valor e trava
   anti-duplo-envio durante a criação da cobrança. Nenhuma cobrança gerada.
+
+## Continuação — público dos assistentes (mesmo dia, sem tocar produção)
+- Servidor da IA agora amarra assistente × perfil: **Camilly somente
+  o próprio colaborador no Meu Ponto, sem financeiro** (tema financeiro/sensível é
+  negado antes de histórico e provedor); Pedro/Thalita somente painel da
+  empresa; conselheira somente administrador.
+- Contagens do contexto da IA nascem no escopo: colaborador só as próprias
+  solicitações/chamados, setor só o departamento (financeiro/contabilidade
+  sem atestado/correção de ponto), empresa toda só administrador/RH.
+- Camilly na tela responde o limite com clareza e orienta RH/financeiro
+  pelos canais oficiais; Meu Ponto não carrega o módulo financeiro.
+- Continua pendente: implantar a função só em homologação com segredo do
+  servidor, backup + ambiente de teste + A×B/perfis com JWTs reais,
+  financeiro no servidor após RLS validada e Asaas sandbox ponta a ponta.

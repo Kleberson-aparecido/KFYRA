@@ -1,7 +1,10 @@
 // Núcleo puro da IA no servidor. Rodar: node tests/assistant-core.test.mjs
 import assert from 'node:assert/strict';
 import {
+  assistantAllowedForProfile,
   buildSystemPrompt,
+  containsFinanceRequest,
+  containsSensitiveRequest,
   canSeeFinance,
   canSeePointDetail,
   profileFrom,
@@ -32,6 +35,29 @@ assert.equal(canSeePointDetail('financeiro'), false);
 assert.equal(canSeePointDetail('rh'), true);
 assert.equal(canSeeFinance('rh'), false);
 assert.equal(canSeeFinance('contabilidade'), true);
+
+// Público de cada assistente: Camilly só colaborador no Meu Ponto, sem
+// financeiro; Pedro/Thalita só painel da empresa; conselheira só admin.
+assert.equal(assistantAllowedForProfile('camilly', 'colaborador'), true);
+for (const profile of ['admin', 'rh', 'financeiro', 'contabilidade', 'supervisor', 'gerente']) {
+  assert.equal(assistantAllowedForProfile('camilly', profile), false, profile);
+}
+assert.equal(assistantAllowedForProfile('pedro', 'financeiro'), true);
+assert.equal(assistantAllowedForProfile('thalita', 'rh'), true);
+assert.equal(assistantAllowedForProfile('pedro', 'colaborador'), false);
+assert.equal(assistantAllowedForProfile('thalita', 'colaborador'), false);
+assert.equal(assistantAllowedForProfile('conselheira', 'admin'), true);
+assert.equal(assistantAllowedForProfile('conselheira', 'rh'), false);
+assert.equal(containsFinanceRequest('quais contas a pagar vencem hoje?'), true);
+assert.equal(containsFinanceRequest('meu ponto de hoje está ok?'), false);
+assert.equal(containsSensitiveRequest('meu salário caiu?'), true);
+assert.equal(containsSensitiveRequest('qual minha próxima folga?'), false);
+const camillyPrompt = buildSystemPrompt('camilly', {
+  profile: 'colaborador', departmentId: null, employeesInScope: 1,
+  pendingRequestsInScope: 0, openSupportTickets: 0,
+});
+assert.match(camillyPrompt, /somente o colaborador no Meu Ponto/);
+assert.match(camillyPrompt, /Não trate de financeiro/);
 
 const prompt = buildSystemPrompt('conselheira', {
   profile: 'financeiro',

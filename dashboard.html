@@ -756,7 +756,7 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 </div>
 </section>
 
-<section id="page-relatorios" class="hidden"><div class="panel"><h3>Relatórios</h3><div class="empty">Módulo de relatórios em desenvolvimento.</div></div></section>
+<section id="page-relatorios" class="hidden"><div class="panel"><h3>Relatórios</h3><div class="empty">Carregando relatórios do seu escopo...</div></div></section>
 
 <section id="page-financeiro" class="hidden"><div class="panel"><h3>Financeiro</h3>
 <p class="hint" style="line-height:1.8">Contas a pagar e a receber, fluxo de caixa e centros de custo. Quando a tabela financeira com RLS estiver aplicada no servidor, os lançamentos são da empresa; até lá, ficam como <strong>rascunho local neste aparelho</strong> — o modo atual aparece abaixo, sem fingir sincronização e sem inventar valor.</p>
@@ -801,8 +801,40 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
   <div id="closingPendingDetails" class="inline-note">A conferência ainda não foi executada.</div>
  </div>
 </section>
-<section id="page-disciplinar" class="hidden"><div class="panel"><h3>KFYRA Disciplinar</h3><div class="empty">Módulo disciplinar em desenvolvimento.</div></div></section>
-<section id="page-configuracoes" class="hidden"><div class="panel"><h3>Configurações da empresa</h3><div class="empty">Configurações em desenvolvimento.</div></div></section>
+<section id="page-disciplinar" class="hidden"><div class="panel"><h3>KFYRA Disciplinar</h3>
+<p class="hint" style="line-height:1.8">Registre advertências e orientações com fato, data e situação. Enquanto a tabela disciplinar com RLS não for validada no servidor, os registros ficam como <strong>rascunho local neste aparelho</strong> — sem fingir sincronização. Nada aqui altera ponto, documento ou assinatura.</p>
+<div id="disciplinarySummary" style="margin:14px 0"></div>
+<form id="disciplinaryForm" style="display:grid;gap:10px;max-width:720px">
+<label>Colaborador <select id="disciplinaryEmployee" required></select></label>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+<label>Tipo <select id="disciplinaryType"><option value="orientacao">Orientação registrada</option><option value="advertencia_verbal">Advertência verbal</option><option value="advertencia_escrita">Advertência escrita</option><option value="suspensao">Suspensão</option></select></label>
+<label>Data do fato <input id="disciplinaryDate" type="date" required></label>
+<label>Situação <select id="disciplinaryStatus"><option value="rascunho">Rascunho</option><option value="aguardando_assinatura">Aguardando assinatura</option><option value="aplicada">Aplicada</option><option value="arquivada">Arquivada</option></select></label>
+</div>
+<label>Motivo <input id="disciplinaryReason" required maxlength="160" placeholder="Ex.: atrasos repetidos, falta sem justificativa, descumprimento de escala"></label>
+<label>Descrição do fato <textarea id="disciplinaryDescription" required maxlength="3000" rows="4" placeholder="Descreva o fato com data, horário e evidência. Sem opinião, só o que aconteceu."></textarea></label>
+<div><button class="btn" type="submit">Registrar</button> <button class="btn btn-secondary" type="button" onclick="exportDisciplinaryCsv()">Exportar CSV</button></div>
+</form>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:18px;max-width:900px">
+<label>Buscar <input id="disciplinarySearch" type="search" placeholder="Nome, motivo ou fato" oninput="renderDisciplinary()"></label>
+<label>Tipo <select id="disciplinaryFilterType" onchange="renderDisciplinary()"><option value="">Todos</option><option value="orientacao">Orientação</option><option value="advertencia_verbal">Advertência verbal</option><option value="advertencia_escrita">Advertência escrita</option><option value="suspensao">Suspensão</option></select></label>
+<label>Situação <select id="disciplinaryFilterStatus" onchange="renderDisciplinary()"><option value="">Todas</option><option value="rascunho">Rascunho</option><option value="aguardando_assinatura">Aguardando assinatura</option><option value="aplicada">Aplicada</option><option value="arquivada">Arquivada</option></select></label>
+</div><div id="disciplinaryList" style="margin-top:16px"></div></div></section>
+<section id="page-configuracoes" class="hidden"><div class="panel"><h3>Configurações da empresa</h3>
+<p class="hint" style="line-height:1.8">Dados reais da empresa e preferências de operação. As preferências abaixo ficam salvas <strong>neste aparelho</strong> até a tabela de configurações com RLS ser validada no servidor — o que é do servidor aparece como servidor, sem fingir sincronização.</p>
+<div id="companySettingsSummary" style="margin:14px 0"></div>
+<form id="companySettingsForm" style="display:grid;gap:10px;max-width:640px">
+<label>Nome de exibição no painel <input id="settingsDisplayName" maxlength="120" placeholder="Como o nome da empresa aparece no painel"></label>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+<label>Fuso horário <select id="settingsTimezone"><option value="America/Sao_Paulo">America/Sao_Paulo</option><option value="America/Manaus">America/Manaus</option><option value="America/Fortaleza">America/Fortaleza</option><option value="America/Belem">America/Belem</option><option value="America/Campo_Grande">America/Campo_Grande</option><option value="America/Rio_Branco">America/Rio_Branco</option></select></label>
+<label>Tolerância de atraso (min) <input id="settingsLateTolerance" type="number" min="0" max="120" step="1"></label>
+<label>Dia de fechamento do mês <input id="settingsClosingDay" type="number" min="1" max="28" step="1"></label>
+</div>
+<label style="display:flex;gap:8px;align-items:center"><input id="settingsNotifyPending" type="checkbox"> Destacar pendências ao abrir o painel</label>
+<div><button class="btn" type="submit">Salvar preferências</button> <button class="btn btn-secondary" type="button" onclick="resetCompanySettings()">Restaurar padrão</button></div>
+<p id="companySettingsFeedback" class="hint" role="status"></p>
+</form></div>
+<div class="panel"><h3>Quem acessa o quê</h3><div id="companySettingsAccess"></div></div></section>
 
 <section id="page-departamento" class="hidden">
  <div class="dept-hero">
@@ -1104,8 +1136,8 @@ function renderDepartmentHome(){
   +links.map(l=>'<button class="btn btn-secondary" onclick="showPage(\''+l[0]+'\',document.querySelector(\'.menu button[data-page='+l[0]+']\'))">'+l[1]+'</button>').join('')
   +(currentProfile==='colaborador'?'<a class="btn" href="ponto.html" style="text-decoration:none">Abrir Meu Ponto (Camilly)</a>':'')
   +'<button class="btn" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[data-page=pedro]\'))">Avisos do Pedro</button></div>'
-  +(currentProfile==='financeiro'?'<p class="hint" style="margin-top:14px">Área do Financeiro: sem controle de ponto, sem atestados e sem módulos de outros setores. O módulo Financeiro integrado (contas a pagar/receber e fluxo de caixa) está em construção — nada foi inventado aqui.</p>':'')
-  +(currentProfile==='contabilidade'?'<p class="hint" style="margin-top:14px">Área da Contabilidade: sem controle de ponto e sem documentos médicos. Relatórios contábeis completos estão em construção — nada foi inventado aqui.</p>':'')
+  +(currentProfile==='financeiro'?'<p class="hint" style="margin-top:14px">Área do Financeiro: sem controle de ponto, sem atestados e sem módulos de outros setores. Use a aba Financeiro para contas a pagar/receber, fluxo de caixa e centros de custo.</p>':'')
+  +(currentProfile==='contabilidade'?'<p class="hint" style="margin-top:14px">Área da Contabilidade: sem controle de ponto e sem documentos médicos. Use Relatórios e Financeiro para a leitura contábil do seu escopo.</p>':'')
   +'</div>';
  loadDepartmentHomeData();
 }
@@ -3485,11 +3517,99 @@ function renderReports(){
   +'<div class="card"><div class="card-label">Solicitações pendentes</div><div class="card-number">'+(pending?pending.length:'—')+'</div><div class="card-note">Somente do seu escopo</div></div>'
   +(currentPermissions.scope==='company'?'<div class="card"><div class="card-label">Departamentos</div><div class="card-number">'+departmentsData.length+'</div><div class="card-note">Estrutura da empresa</div></div>':'')
   +'</div>'
-  +((currentProfile==='financeiro'||currentProfile==='contabilidade')?'<p class="hint" style="margin-top:12px">Relatórios financeiros/contábeis completos (contas a pagar/receber, fluxo de caixa, centros de custo) estão em construção. Ponto, faltas e atestados não fazem parte desta área — são do RH/administrador.</p>':'')
+  +((currentProfile==='financeiro'||currentProfile==='contabilidade')?'<p class="hint" style="margin-top:12px">Contas a pagar/receber, fluxo de caixa e centros de custo ficam na aba Financeiro. Ponto, faltas e atestados não fazem parte desta área — são do RH/administrador.</p>':'')
   +'<div class="assistant-actions" style="margin-top:14px"><button class="btn btn-secondary" onclick="showPage(\'departamento\',document.querySelector(\'.menu button[data-page=departamento]\'))">Minha área</button><button class="btn" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[data-page=pedro]\'))">Pedir leitura ao Pedro</button></div>';
 }
 
 // NAVEGAÇÃO / SESSÃO
+
+
+// DISCIPLINAR E CONFIGURACOES:INICIO
+// Rascunho local por empresa/usuário até as tabelas com RLS serem validadas
+// no servidor. O modo é sempre exibido — nunca fingir sincronização.
+const DISCIPLINARY_TYPE_LABELS={orientacao:'Orientação registrada',advertencia_verbal:'Advertência verbal',advertencia_escrita:'Advertência escrita',suspensao:'Suspensão'};
+const DISCIPLINARY_STATUS_LABELS={rascunho:'Rascunho',aguardando_assinatura:'Aguardando assinatura',aplicada:'Aplicada',arquivada:'Arquivada'};
+function disciplinaryStorageKey(){return 'kfyra-disciplinar:'+(currentCompany?.id||'sem-empresa')+':'+(currentUser?.id||'sem-usuario')}
+function loadDisciplinaryEntries(){try{const v=JSON.parse(localStorage.getItem(disciplinaryStorageKey())||'[]');return Array.isArray(v)?v:[]}catch{return[]}}
+function saveDisciplinaryEntries(entries){localStorage.setItem(disciplinaryStorageKey(),JSON.stringify(entries.slice(0,500)))}
+function disciplinarySummaryData(entries){
+ const sum={total:entries.length,rascunho:0,aguardando_assinatura:0,aplicada:0,arquivada:0,porColaborador:{}};
+ for(const e of entries){if(sum[e.status]!==undefined)sum[e.status]++;const nome=e.employeeName||'Sem nome';sum.porColaborador[nome]=(sum.porColaborador[nome]||0)+1}
+ return sum;
+}
+async function renderDisciplinary(){
+ if(!canAccessPage('disciplinar'))return;
+ if(!employeesData.length)await loadEmployees();
+ const select=$('disciplinaryEmployee');
+ if(select){const atual=select.value;const equipe=scopedEmployees().filter(e=>e.status==='active');
+  select.innerHTML=equipe.length?equipe.map(e=>'<option value="'+escapeHTML(e.id)+'">'+escapeHTML(e.full_name||'Colaborador')+(e.job_title?' · '+escapeHTML(e.job_title):'')+'</option>').join(''):'<option value="">Nenhum colaborador ativo no seu escopo</option>';
+  if(atual)select.value=atual;}
+ if($('disciplinaryDate')&&!$('disciplinaryDate').value)$('disciplinaryDate').value=localDateInSaoPaulo(new Date());
+ const entries=loadDisciplinaryEntries().map((e,i)=>({e,i})).sort((a,b)=>String(b.e.date).localeCompare(String(a.e.date)));
+ const sum=disciplinarySummaryData(entries.map(x=>x.e));
+ if($('disciplinarySummary'))$('disciplinarySummary').innerHTML='<strong>'+sum.total+' registro(s)</strong> · '+sum.aguardando_assinatura+' aguardando assinatura · '+sum.aplicada+' aplicada(s) · '+sum.rascunho+' rascunho(s)'+(sum.total?'<br><span class="hint">Por colaborador: '+Object.entries(sum.porColaborador).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n,c])=>escapeHTML(n)+': '+c).join(' · ')+'</span>':'');
+ const q=String($('disciplinarySearch')?.value||'').trim().toLowerCase(),ft=$('disciplinaryFilterType')?.value||'',fs=$('disciplinaryFilterStatus')?.value||'';
+ const visible=entries.filter(({e})=>(!ft||e.type===ft)&&(!fs||e.status===fs)&&(!q||(String(e.employeeName||'')+' '+String(e.reason||'')+' '+String(e.description||'')).toLowerCase().includes(q)));
+ if($('disciplinaryList'))$('disciplinaryList').innerHTML=visible.length?visible.map(({e,i})=>'<div class="panel" style="margin:8px 0"><strong>'+escapeHTML(DISCIPLINARY_TYPE_LABELS[e.type]||e.type)+' · '+escapeHTML(e.employeeName||'Colaborador')+'</strong> · '+escapeHTML(DISCIPLINARY_STATUS_LABELS[e.status]||e.status)+'<br><span class="hint">Fato em '+formatDate(e.date)+' · '+escapeHTML(e.reason||'')+'</span><br>'+escapeHTML(e.description||'')+'<br><label style="display:inline-grid;gap:4px;margin-top:8px">Situação <select onchange="changeDisciplinaryStatus('+i+',this.value)">'+Object.entries(DISCIPLINARY_STATUS_LABELS).map(([v,l])=>'<option value="'+v+'"'+(e.status===v?' selected':'')+'>'+l+'</option>').join('')+'</select></label> <button class="btn btn-secondary" type="button" onclick="printDisciplinaryTerm('+i+')">Imprimir termo</button> <button class="btn btn-secondary" type="button" onclick="removeDisciplinaryEntry('+i+')">Remover rascunho</button></div>').join(''):'<div class="empty">'+(entries.length?'Nenhum registro com esses filtros.':'Nenhum registro disciplinar ainda. Registre o primeiro acima.')+'</div>';
+}
+function changeDisciplinaryStatus(index,status){const entries=loadDisciplinaryEntries();if(!entries[index])return;entries[index]={...entries[index],status,updatedAt:new Date().toISOString()};saveDisciplinaryEntries(entries);renderDisciplinary()}
+function removeDisciplinaryEntry(index){const entries=loadDisciplinaryEntries();if(!entries[index])return;entries.splice(index,1);saveDisciplinaryEntries(entries);renderDisciplinary()}
+function printDisciplinaryTerm(index){
+ const e=loadDisciplinaryEntries()[index];if(!e)return;
+ const w=window.open('','_blank');if(!w){alert('Permita janelas pop-up para imprimir o termo.');return}
+ w.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Termo disciplinar KFYRA</title><style>body{font-family:Arial,sans-serif;margin:48px;color:#111;line-height:1.7}h1{font-size:20px}.assinaturas{display:flex;gap:48px;margin-top:72px}.assinaturas div{flex:1;border-top:1px solid #111;padding-top:8px}</style></head><body>'
+ +'<h1>'+escapeHTML(DISCIPLINARY_TYPE_LABELS[e.type]||'Registro disciplinar')+'</h1>'
+ +'<p><strong>Empresa:</strong> '+escapeHTML(currentCompany?.name||'—')+'<br><strong>Colaborador:</strong> '+escapeHTML(e.employeeName||'—')+'<br><strong>Data do fato:</strong> '+formatDate(e.date)+'<br><strong>Motivo:</strong> '+escapeHTML(e.reason||'—')+'</p>'
+ +'<p>'+escapeHTML(e.description||'').replace(/\n/g,'<br>')+'</p>'
+ +'<p>Registro gerado pelo KFYRA em '+new Date().toLocaleString('pt-BR')+'. Situação: '+escapeHTML(DISCIPLINARY_STATUS_LABELS[e.status]||e.status)+'.</p>'
+ +'<div class="assinaturas"><div>Empresa / RH</div><div>Colaborador</div></div>'
+ +'<script>window.print()<\/script></body></html>');
+ w.document.close();
+}
+function exportDisciplinaryCsv(){
+ const entries=loadDisciplinaryEntries();const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const csv=['colaborador;tipo;data_fato;motivo;situacao;descricao',...entries.map(e=>[e.employeeName||'',DISCIPLINARY_TYPE_LABELS[e.type]||e.type,e.date||'',e.reason||'',DISCIPLINARY_STATUS_LABELS[e.status]||e.status,e.description||''].map(cell).join(';'))].join('\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='kfyra-disciplinar.csv';a.click();URL.revokeObjectURL(url);
+}
+function companySettingsKey(){return 'kfyra-configuracoes:'+(currentCompany?.id||'sem-empresa')+':'+(currentUser?.id||'sem-usuario')}
+function loadCompanySettings(){try{return JSON.parse(localStorage.getItem(companySettingsKey())||'{}')||{}}catch{return{}}}
+function renderCompanySettings(){
+ if(!canAccessPage('configuracoes'))return;
+ const cfg=loadCompanySettings();
+ const planos={'700':'Até 700 colaboradores','1400':'Até 1.400 colaboradores','enterprise':'Enterprise'};
+ if($('companySettingsSummary'))$('companySettingsSummary').innerHTML='<strong>'+escapeHTML(currentCompany?.name||'Empresa')+'</strong> · '+(planos[currentCompany?.plan_code]||'Plano contratado')+' · assinatura '+escapeHTML(currentCompany?.subscription_status||'não informada')+'<br><span class="hint">'+employeesData.filter(e=>e.status==='active').length+' colaborador(es) ativo(s) · '+departmentsData.length+' departamento(s) · seu perfil: '+escapeHTML(PROFILE_LABELS[currentProfile]||currentRole||'—')+'</span>';
+ if($('settingsDisplayName'))$('settingsDisplayName').value=cfg.displayName||currentCompany?.name||'';
+ if($('settingsTimezone'))$('settingsTimezone').value=cfg.timezone||'America/Sao_Paulo';
+ if($('settingsLateTolerance'))$('settingsLateTolerance').value=cfg.lateTolerance??10;
+ if($('settingsClosingDay'))$('settingsClosingDay').value=cfg.closingDay??1;
+ if($('settingsNotifyPending'))$('settingsNotifyPending').checked=cfg.notifyPending!==false;
+ if($('companySettingsAccess'))$('companySettingsAccess').innerHTML='<p class="hint" style="line-height:1.9">'
+  +'Administrador da empresa: tudo, incluindo Financeiro, Disciplinar e Configurações.<br>'
+  +'RH: pessoas, ponto, escalas, solicitações, fechamento e Disciplinar — sem Financeiro.<br>'
+  +'Financeiro / Contabilidade: só o departamento deles e o Financeiro — sem ponto nem atestados.<br>'
+  +'Supervisor / Gerente: equipe do departamento autorizado.<br>'
+  +'Colaborador: Meu Ponto e as próprias solicitações, com a Camilly só para colaboradores.</p>';
+}
+function resetCompanySettings(){try{localStorage.removeItem(companySettingsKey())}catch(e){}renderCompanySettings();if($('companySettingsFeedback'))$('companySettingsFeedback').textContent='Preferências restauradas para o padrão neste aparelho.'}
+document.addEventListener('submit',event=>{
+ if(event.target?.id==='disciplinaryForm'){
+  event.preventDefault();if(!canAccessPage('disciplinar'))return;
+  const emp=employeesData.find(e=>String(e.id)===String($('disciplinaryEmployee').value));
+  const entry={employeeId:$('disciplinaryEmployee').value,employeeName:emp?.full_name||'',type:$('disciplinaryType').value,date:$('disciplinaryDate').value,status:$('disciplinaryStatus').value,reason:$('disciplinaryReason').value.trim(),description:$('disciplinaryDescription').value.trim(),createdAt:new Date().toISOString()};
+  if(!entry.employeeId||!entry.date||!entry.reason||!entry.description)return;
+  const entries=loadDisciplinaryEntries();entries.push(entry);saveDisciplinaryEntries(entries);
+  event.target.reset();renderDisciplinary();return;
+ }
+ if(event.target?.id==='companySettingsForm'){
+  event.preventDefault();if(!canAccessPage('configuracoes'))return;
+  const cfg={displayName:$('settingsDisplayName').value.trim(),timezone:$('settingsTimezone').value,lateTolerance:Number($('settingsLateTolerance').value),closingDay:Number($('settingsClosingDay').value),notifyPending:$('settingsNotifyPending').checked};
+  try{localStorage.setItem(companySettingsKey(),JSON.stringify(cfg))}catch(e){}
+  if(cfg.displayName&&$('companyName'))$('companyName').textContent=cfg.displayName;
+  if($('companySettingsFeedback'))$('companySettingsFeedback').textContent='Preferências salvas neste aparelho.';
+ }
+});
+// DISCIPLINAR E CONFIGURACOES:FIM
 
 // FINANCEIRO:INICIO
 // Servidor quando finance_entries existir com RLS validada; senão rascunho
@@ -3678,7 +3798,7 @@ async function showPage(page,button){
   if(page!==home)return showPage(home,document.querySelector('.menu button[data-page="'+home+'"]'));
  }
  if(history.replaceState)history.replaceState(null,'','#'+page);
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('page-'+page)?.classList.remove('hidden');if(page==='financeiro')renderFinance();
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('page-'+page)?.classList.remove('hidden');if(page==='financeiro')renderFinance();if(page==='disciplinar')renderDisciplinary();if(page==='configuracoes')renderCompanySettings();
  document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');
  const titles={
   inicio:['Visão geral','Acompanhe os indicadores da sua empresa.'],
