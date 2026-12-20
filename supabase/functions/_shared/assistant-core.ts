@@ -35,8 +35,9 @@ export function validateAssistantRequest(input: unknown):
   if (!input || typeof input !== "object") return { ok: false, error: "invalid_body" };
   const body = input as Record<string, unknown>;
   const assistant = String(body.assistant || "").toLowerCase() as AssistantKey;
-  const companyId = String(body.company_id || "");
-  const conversationId = body.conversation_id == null ? null : String(body.conversation_id);
+  const companyId = String(body.company_id || body.companyId || "");
+  const rawConversationId = body.conversation_id ?? body.conversationId;
+  const conversationId = rawConversationId == null ? null : String(rawConversationId);
   const message = String(body.message || "").trim();
   if (!ASSISTANTS.includes(assistant)) return { ok: false, error: "invalid_assistant" };
   if (!UUID.test(companyId)) return { ok: false, error: "invalid_company" };

@@ -69,7 +69,7 @@ button.primary:disabled{opacity:.65}
 <div id="checkout" class="layout" hidden>
 <section class="card">
 <h2>1. Plano e periodicidade</h2>
-<div class="company"><strong id="companyName">Sua empresa</strong><small id="companyStatus">Assinatura pendente</small></div>
+<div class="company"><strong id="companyName">Sua empresa</strong><small id="companyStatus">Assinatura pendente</small><label id="companySelectWrap" hidden style="display:block;margin-top:12px;font-size:12px;font-weight:800">Empresa vinculada<select id="companySelect" style="display:block;width:100%;margin-top:6px;padding:11px;border-radius:10px;border:1px solid #d9d4f5;background:#fff;color:#20213e"></select></label></div>
 <div class="switch" id="cycleSwitch"><button type="button" data-cycle="monthly" class="active">Mensal</button><button type="button" data-cycle="annual">Anual · 15% OFF</button></div>
 <div class="plans" id="plans"></div>
 </section>
@@ -88,7 +88,7 @@ button.primary:disabled{opacity:.65}
 const SUPABASE_URL="https://guiadodxikdvsfrhedls.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_dhAqwNSfwGj8_nBnudx_Hw_gMZpnyEL";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let currentUser=null,company=null,plans=[],cycle="monthly",existingSubscription=false,checkoutSubmitting=false;
+let currentUser=null,company=null,companies=[],plans=[],cycle="monthly",existingSubscription=false,checkoutSubmitting=false;
 const $=id=>document.getElementById(id);
 const money=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 function message(text,type="info"){const el=$("message");el.textContent=text;el.className="message "+type;}
@@ -117,23 +117,71 @@ function escapeCheckoutHtml(value){
 function isCustomerPlan(plan){
  return !/test|teste|sandbox/i.test(String(plan.plan_code||"")+" "+String(plan.name||""));
 }
+function isCheckoutAdminRole(role){
+ return ["admin_empresa","admin","administrador","proprietario","dono","owner"].includes(String(role||"").toLowerCase());
+}
+function planPrice(plan,billingCycle){
+ if(!plan)return NaN;
+ const monthly=Number(plan.monthly_price),annual=Number(plan.annual_price);
+ return billingCycle==="annual"?(Number.isFinite(annual)&&annual>0?annual:monthly*12*0.85):monthly;
+}
+function linkedPlanForCompany(companyData,catalog){
+ if(!companyData||!Array.isArray(catalog))return null;
+ const code=String(companyData.plan_code??"");
+ return catalog.find(plan=>String(plan.plan_code)===code)
+  ||catalog.find(plan=>Number(plan.max_employees)===Number(code)&&Number(code)>0)
+  ||null;
+}
 // CHECKOUT-SEGURO:FIM
 function render(){
- const chosen=selectedPlan()||String(company.plan_code||"");
+ const linked=linkedPlanForCompany(company,plans);
+ const current=plans.find(p=>String(p.plan_code)===String(selectedPlan()));
+ const chosen=String((current||linked||plans[0])?.plan_code||"");
  $("plans").innerHTML=plans.map(p=>{
-  const code=String(p.plan_code),price=Number(cycle==="annual"?p.annual_price:p.monthly_price);
+  const code=String(p.plan_code),price=planPrice(p,cycle);
   const limit=Number(p.max_employees ?? p.plan_code);const employeeText=Number.isFinite(limit)&&limit>0?(limit===1?'1 colaborador':limit.toLocaleString('pt-BR')+' colaboradores'):'limite personalizado';
   return '<label class="plan"><input type="radio" name="plan" value="'+escapeCheckoutHtml(code)+'" '+(code===chosen?'checked':'')+'><span class="plan-name">'+escapeCheckoutHtml(p.name)+'</span><span class="plan-desc">Para até '+employeeText+'</span><span class="price">'+money(price)+'</span><span class="sub">'+(cycle==="annual"?"por ano · 15% de desconto":"por mês")+'</span></label>';
  }).join("");
  updateSummary();
 }
 function updateSummary(){
- const p=plans.find(x=>String(x.plan_code)===String(selectedPlan()));
- if(!p)return;
- const price=Number(cycle==="annual"?p.annual_price:p.monthly_price);
- $("total").textContent=money(price);
+ const p=plans.find(x=>String(x.plan_code)===String(selectedPlan()))||linkedPlanForCompany(company,plans)||plans[0];
+ if(!p||!company)return;
+ const price=planPrice(p,cycle);
+ $("total").textContent=Number.isFinite(price)&&price>0?money(price):"—";
  const limit=Number(p.max_employees);const limitText=Number.isFinite(limit)&&limit>0?(limit===1?"1 colaborador":limit.toLocaleString("pt-BR")+" colaboradores"):"limite personalizado";
- $("billingDescription").textContent=(cycle==="annual"?"Cobrança anual. Equivalente a "+money(price/12)+" por mês, com 15% de desconto.":"Cobrança mensal recorrente.")+" Plano para até "+limitText+".";
+ $("companyName").textContent=company.name||"Sua empresa";
+ $("companyStatus").textContent="Empresa vinculada · assinatura "+(company.subscription_status||"pendente")+" · plano "+p.name+" · "+money(price)+(cycle==="annual"?"/ano":"/mês");
+ $("billingDescription").textContent=company.name+" · plano "+p.name+" · "+(cycle==="annual"?"cobrança anual, equivalente a "+money(price/12)+" por mês, com 15% de desconto.":"cobrança mensal recorrente.")+" Plano para até "+limitText+".";
+}
+async function applyCompany(selected,{initial=false}={}){
+ company=selected;
+ let internalAccess=String(currentUser.email||"").toLowerCase()==="souzakleber876@gmail.com";
+ try{
+  const {data:grant}=await supabaseClient.rpc("kfyra_has_internal_access",{p_company_id:company.id});
+  if(grant===true)internalAccess=true;
+ }catch(e){/* RPC ausente: mantém a regra do fundador */}
+ if(initial&&(internalAccess||company.subscription_status==="active")){window.location.replace("dashboard.html");return false;}
+ existingSubscription=Boolean(company.asaas_subscription_id&&["pending","overdue"].includes(company.subscription_status));
+ cycle=company.billing_cycle==="annual"?"annual":"monthly";
+ document.querySelectorAll("#cycleSwitch button").forEach(b=>{b.classList.toggle("active",b.dataset.cycle===cycle);b.disabled=existingSubscription;});
+ $("companySelect").value=company.id;
+ $("loading").hidden=true;$("checkout").hidden=false;
+ render();
+ const linked=linkedPlanForCompany(company,plans);
+ const button=$("startPayment");
+ if(internalAccess||company.subscription_status==="active"){
+  button.disabled=true;button.textContent=internalAccess?"Acesso interno liberado":"Assinatura já ativa";
+  message(internalAccess?"Esta empresa tem acesso interno liberado; nenhuma cobrança será criada.":"A assinatura desta empresa já está ativa; nenhuma nova cobrança será criada.","info");
+ }else if(existingSubscription&&!linked){
+  button.disabled=true;button.textContent="Plano vinculado indisponível";
+  message("Encontramos uma assinatura pendente, mas o plano vinculado à empresa não está no catálogo ativo. Fale com o suporte KFYRA antes de pagar.","error");
+ }else{
+  button.disabled=false;button.textContent=existingSubscription?"Continuar para a fatura existente":"Continuar para pagamento";
+  message(existingSubscription?"Encontramos uma assinatura pendente para "+company.name+". Continue para recuperar a cobrança existente, sem criar outra.":(!linked?"O plano salvo da empresa não está no catálogo ativo; selecione um plano e confira o valor antes de continuar.":"Empresa, plano e valor carregados. Confira antes de continuar."),"info");
+ }
+ document.querySelectorAll('#plans input[name="plan"]').forEach(input=>{input.disabled=existingSubscription||internalAccess||company.subscription_status==="active";});
+ return true;
 }
 async function init(){
  try{
@@ -141,40 +189,32 @@ async function init(){
   if(sessionError)throw sessionError;
   if(!session){location.href="login.html?next=checkout";return;}
   currentUser=session.user;
-  const {data:members,error:memberError}=await supabaseClient.from("company_memberships").select("company_id,role").eq("user_id",currentUser.id).eq("role","admin_empresa");
+  const {data:members,error:memberError}=await supabaseClient.from("company_memberships").select("company_id,role").eq("user_id",currentUser.id);
   if(memberError)throw memberError;
-  if(!members?.length){throw new Error("Não encontramos uma empresa vinculada ao seu usuário com permissão de administrador. Entre com o acesso de administrador da empresa.");}
-  if(members.length>1){throw new Error("Seu usuário administra mais de uma empresa. O checkout precisa de uma seleção segura da empresa antes de continuar. Procure o suporte.");}
-  const {data:co,error:coError}=await supabaseClient.from("companies").select("id,name,plan_code,billing_cycle,subscription_status,asaas_subscription_id").eq("id",members[0].company_id).single();
+  const adminMembers=(members||[]).filter(member=>isCheckoutAdminRole(member.role));
+  if(!adminMembers.length){throw new Error("Não encontramos uma empresa vinculada ao seu usuário com permissão de administrador. Entre com o acesso de administrador da empresa.");}
+  const companyIds=[...new Set(adminMembers.map(member=>member.company_id).filter(Boolean))];
+  const {data:linkedCompanies,error:coError}=await supabaseClient.from("companies").select("id,name,plan_code,billing_cycle,subscription_status,asaas_subscription_id").in("id",companyIds);
   if(coError)throw coError;
-  company=co;
-  let internalAccess=String(currentUser.email||"").toLowerCase()==="souzakleber876@gmail.com";
-  try{
-   const {data:grant}=await supabaseClient.rpc("kfyra_has_internal_access",{p_company_id:company.id});
-   if(grant===true)internalAccess=true;
-  }catch(e){/* RPC proposta ainda não aplicada: mantém transição atual */}
-  if(internalAccess){window.location.replace("dashboard.html");return;}
-  if(company.subscription_status==="active"){window.location.replace("dashboard.html");return;}
-  existingSubscription=Boolean(company.asaas_subscription_id && ["pending","overdue"].includes(company.subscription_status));
-  if(existingSubscription)message("Já existe uma assinatura pendente. Ao continuar, vamos recuperar a cobrança existente, sem criar uma nova assinatura.","info");
+  companies=(linkedCompanies||[]).filter(co=>companyIds.includes(co.id));
+  if(!companies.length)throw new Error("A empresa vinculada ao seu usuário não foi encontrada. Fale com o suporte KFYRA.");
   const {data:catalog,error:planError}=await supabaseClient.from("subscription_plans").select("plan_code,name,max_employees,monthly_price,annual_price,is_active").eq("is_active",true).not("monthly_price","is",null).order("monthly_price",{ascending:true});
   if(planError)throw planError;
   plans=(catalog||[]).filter(isCustomerPlan);
   if(!plans.length)throw new Error("Nenhum plano comercial ativo disponível no momento. Fale com o suporte KFYRA.");
-  $("companyName").textContent=company.name;
-  $("companyStatus").textContent="Situação da assinatura: "+(company.subscription_status||"pendente");
-  cycle=company.billing_cycle==="annual"?"annual":"monthly";
-  document.querySelectorAll("#cycleSwitch button").forEach(b=>b.classList.toggle("active",b.dataset.cycle===cycle));
-  $("loading").hidden=true;$("checkout").hidden=false;
-  render();
-  if(existingSubscription){
-   document.querySelectorAll('#plans input[name="plan"]').forEach(input=>{input.disabled=true;});
-   document.querySelectorAll('#cycleSwitch button').forEach(button=>{button.disabled=true;});
-   $("startPayment").textContent="Continuar para a fatura existente";
-   message("Encontramos uma assinatura pendente. Clique em “Continuar para a fatura existente” para recuperar a cobrança. Nenhuma alteração será feita automaticamente ao abrir esta página.", "info");
-  }
+  const requestedId=new URLSearchParams(location.search).get("company_id");
+  const selected=companies.find(co=>co.id===requestedId)
+   ||companies.find(co=>co.subscription_status!=="active")
+   ||companies[0];
+  $("companySelect").innerHTML=companies.map(co=>'<option value="'+escapeCheckoutHtml(co.id)+'">'+escapeCheckoutHtml(co.name||"Empresa")+' · '+escapeCheckoutHtml(co.subscription_status||"pendente")+'</option>').join("");
+  $("companySelectWrap").hidden=companies.length<2;
+  await applyCompany(selected,{initial:true});
  }catch(e){$("loading").textContent=e.message||"Não foi possível carregar o checkout.";message(e.message||"Falha ao carregar o checkout.","error");}
 }
+$("companySelect").addEventListener("change",async e=>{
+ const selected=companies.find(co=>co.id===e.target.value);
+ if(selected)await applyCompany(selected);
+});
 $("cycleSwitch").addEventListener("click",e=>{const b=e.target.closest("button[data-cycle]");if(!b)return;cycle=b.dataset.cycle;document.querySelectorAll("#cycleSwitch button").forEach(x=>x.classList.toggle("active",x===b));render();});
 $("plans").addEventListener("change",updateSummary);
 $("startPayment").addEventListener("click",async()=>{
@@ -183,9 +223,9 @@ $("startPayment").addEventListener("click",async()=>{
  if(!planCode||!paymentMethod){message("Selecione um plano e uma forma de pagamento.","error");return;}
  const p=plans.find(x=>String(x.plan_code)===String(planCode));
  if(!p){message("Plano selecionado não está mais disponível. Recarregue a página.","error");return;}
- const amount=Number(cycle==="annual"?p.annual_price:p.monthly_price);
+ const amount=planPrice(p,cycle);
  if(!Number.isFinite(amount)||amount<=0){message("Valor do plano inválido. Fale com o suporte KFYRA antes de continuar.","error");return;}
- if(!confirm("ATENÇÃO: o KFYRA está em PRODUÇÃO. Confirma iniciar/recuperar a assinatura "+p.name+" por "+money(amount)+(cycle==="annual"?" ao ano?":" por mês?")+"? O pagamento será uma cobrança REAL no Asaas. Só confirme se deseja prosseguir."))return;
+ if(!confirm("ATENÇÃO: o KFYRA está em PRODUÇÃO. Confirma iniciar/recuperar a assinatura de "+company.name+" no plano "+p.name+" por "+money(amount)+(cycle==="annual"?" ao ano?":" por mês?")+"? O pagamento será uma cobrança REAL no Asaas. Só confirme se deseja prosseguir."))return;
  checkoutSubmitting=true;
  const button=$("startPayment");button.disabled=true;button.textContent="Criando cobrança...";
  document.querySelectorAll('#plans input[name="plan"],#cycleSwitch button,input[name="payment"]').forEach(el=>{el.disabled=true;});
