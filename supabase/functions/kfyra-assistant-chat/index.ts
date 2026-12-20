@@ -193,9 +193,9 @@ Deno.serve(async (req) => {
     }
   } catch { historySaved = false; }
 
-  const providerKey = Deno.env.get("AI_PROVIDER_API_KEY");
-  const providerBase = (Deno.env.get("AI_PROVIDER_BASE_URL") || "").replace(/\/$/, "");
-  const providerModel = Deno.env.get("AI_PROVIDER_MODEL") || "";
+  const providerKey = Deno.env.get("AI_PROVIDER_API_KEY") || Deno.env.get("GROQ_API_KEY");
+  const providerBase = (Deno.env.get("AI_PROVIDER_BASE_URL") || "https://api.groq.com/openai/v1").replace(/\/$/, "");
+  const providerModel = Deno.env.get("AI_PROVIDER_MODEL") || "llama-3.3-70b-versatile";
   if (!providerKey || !providerBase || !providerModel) {
     return json({
       error: "assistant_not_configured",

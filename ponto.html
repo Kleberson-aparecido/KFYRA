@@ -2081,17 +2081,16 @@ async function tentarCamillyServidor(texto){
  // local não soube responder. Consulta real de ponto/escala continua local,
  // com dados do próprio colaborador. Sem chave no navegador; fallback local.
  try{
-  if(localStorage.getItem("kfyra-assistant-server")!=="1")return null;
-  if(sessionStorage.getItem("kfyra-assistant-server-off")==="1")return null;
+  if(localStorage.getItem("kfyra-assistant-server")==="0")return null; // ligado por padrão; 0 desliga
   if(/senha|cpf|salario|holerite|contracheque|pix|conta bancaria|dados bancarios|financeir|contas a pagar|contas a receber|fluxo de caixa|centro de custo|tesouraria|contabilidade/.test(camillyNormalizar(texto)))return null;
   const {data,error}=await supabaseClient.functions.invoke("kfyra-assistant-chat",{
    body:{assistant:"camilly",message:texto,company_id:colaboradorAtual?.company_id}});
   if(error||!data||typeof data.answer!=="string"||!data.answer.trim()){
-   sessionStorage.setItem("kfyra-assistant-server-off","1");return null;
+   return null;
   }
   return data.answer.trim().slice(0,8000);
  }catch(e){
-  try{sessionStorage.setItem("kfyra-assistant-server-off","1")}catch(_){}
+  
   return null;
  }
 }
