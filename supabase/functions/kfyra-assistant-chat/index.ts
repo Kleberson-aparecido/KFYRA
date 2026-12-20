@@ -7,7 +7,10 @@
 // AI_PROVIDER_BASE_URL (OpenAI-compatível), AI_PROVIDER_MODEL.
 
 import {
+  assistantAllowedForProfile,
   buildSystemPrompt,
+  containsFinanceRequest,
+  containsSensitiveRequest,
   profileFrom,
   scopeForProfile,
   validateAssistantRequest,
@@ -95,20 +98,69 @@ Deno.serve(async (req) => {
     departmentName = Array.isArray(depts) && depts[0] ? depts[0].nome || "" : "";
   }
 
-  const profile = profileFrom(membership.role, jobTitle, departmentName);
+  const derivedProfile = profileFrom(membership.role, jobTitle, departmentName);
+  // Público de cada assistente é regra do servidor, não só da tela.
+  // Camilly atende somente o próprio colaborador no Meu Ponto: exige vínculo
+  // de colaborador e força escopo "self" mesmo para quem trabalha no
+  // financeiro/RH/gestão — ela nunca vira assistente financeira nem vê
+  // terceiros. Conselheira somente administrador; Pedro/Thalita somente
+  // perfis do painel da empresa.
+  const profile = input.assistant === "camilly" ? "colaborador" : derivedProfile;
   const scope = scopeForProfile(profile);
+  const assistantAllowed = input.assistant === "camilly"
+    ? Boolean(employee)
+    : assistantAllowedForProfile(input.assistant, derivedProfile);
+  if (!assistantAllowed) {
+    return json({ error: "assistant_profile_denied", profile: derivedProfile }, 403);
+  }
+  if (containsSensitiveRequest(input.message) ||
+      (input.assistant === "camilly" && containsFinanceRequest(input.message))) {
+    return json({
+      error: "topic_not_allowed",
+      message: input.assistant === "camilly"
+        ? "A Camilly atende somente o Meu Ponto do colaborador. Para salário ou financeiro, procure RH/financeiro pelos canais oficiais, sem enviar dados sensíveis no chat."
+        : "Não trate senha, CPF, salário ou dados bancários neste chat.",
+      profile,
+    }, 422);
+  }
   const deptFilter = scope === "department"
     ? `&department_id=eq.${departmentId || "00000000-0000-4000-8000-000000000000"}`
     : "";
+  // Contagens já nascem no escopo autorizado (defesa em profundidade além
+  // da RLS): colaborador só as próprias solicitações/chamados; setor só os
+  // colaboradores do departamento; financeiro/contabilidade sem atestado
+  // nem correção de ponto; empresa toda só administrador/RH.
+  let pendingPath =
+    `/rest/v1/employee_requests?select=id&company_id=eq.${input.companyId}&status=eq.pending`;
+  if (scope === "self") {
+    pendingPath += `&employee_id=eq.${employee?.id || "00000000-0000-4000-8000-000000000000"}`;
+  } else if (scope === "department") {
+    const idsRes = departmentId
+      ? await rest(supabaseUrl, anonKey, jwt,
+          `/rest/v1/employees?select=id&company_id=eq.${input.companyId}&department_id=eq.${departmentId}&limit=1000`)
+      : null;
+    const idsRows = idsRes?.ok ? await idsRes.json().catch(() => []) : [];
+    const ids = Array.isArray(idsRows)
+      ? idsRows.map((row: { id?: string }) => row.id).filter(Boolean)
+      : [];
+    pendingPath = ids.length
+      ? `${pendingPath}&employee_id=in.(${ids.join(",")})`
+      : "";
+    if ((profile === "financeiro" || profile === "contabilidade") && pendingPath) {
+      pendingPath += "&request_type=not.in.(medical_certificate,time_correction)";
+    }
+  }
+  const supportPath =
+    `/rest/v1/platform_incidents?select=id&company_id=eq.${input.companyId}` +
+    "&status=in.(open,investigating,waiting_customer)" +
+    (profile === "admin" || profile === "rh" ? "" : `&reported_by=eq.${user.id}`);
   const [employeesInScope, pendingRequestsInScope, openSupportTickets] = await Promise.all([
     scope === "self"
       ? Promise.resolve(employee ? 1 : 0)
       : countRows(supabaseUrl, anonKey, jwt,
           `/rest/v1/employees?select=id&company_id=eq.${input.companyId}${deptFilter}`),
-    countRows(supabaseUrl, anonKey, jwt,
-      `/rest/v1/employee_requests?select=id&company_id=eq.${input.companyId}&status=eq.pending`),
-    countRows(supabaseUrl, anonKey, jwt,
-      `/rest/v1/platform_incidents?select=id&company_id=eq.${input.companyId}&status=in.(open,investigating,waiting_customer)`),
+    pendingPath ? countRows(supabaseUrl, anonKey, jwt, pendingPath) : Promise.resolve(0),
+    countRows(supabaseUrl, anonKey, jwt, supportPath),
   ]);
   const context: AuthorizedContext = {
     profile, departmentId, employeesInScope, pendingRequestsInScope, openSupportTickets,

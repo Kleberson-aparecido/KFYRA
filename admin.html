@@ -136,9 +136,11 @@ body{color:#e8eaff;background:radial-gradient(ellipse at 78% 0%,rgba(93,78,190,.
    <div class="footer-note">KFYRA • CENTRAL DE COMANDO • AMBIENTE PRIVADO DO FUNDADOR</div>
   </section>
   <section id="page-companies" class="section"><div class="page-head"><div><div class="eyebrow">GESTÃO DA PLATAFORMA</div><h1>Empresas clientes</h1><p>Visão global de contas, cadastros, situação e suporte por empresa.</p></div></div><div class="panel"><div class="panel-head"><h3>Cadastro de empresas</h3><span>DADOS REAIS • A CONECTAR</span></div><div id="companiesLoading" class="empty-state"><b>Consultando base administrativa</b>Carregando empresas diretamente do Supabase com autorização de fundador.</div><div id="companiesTable" class="table-wrap hidden"><table><thead><tr><th>EMPRESA</th><th>CNPJ</th><th>PLANO</th><th>STATUS</th><th>COLABORADORES</th><th>CADASTRO</th></tr></thead><tbody id="companiesRows"></tbody></table></div></div></section>
-  <section id="page-licenses" class="section"><div class="page-head"><div><div class="eyebrow">RECEITA E ASSINATURAS</div><h1>Licenças e planos</h1><p>Controle de planos, vencimentos, pagamentos, ativações e suspensões.</p></div></div><div class="cards-3"><article class="module"><div class="module-icon">◇</div><h3>Assinaturas</h3><p>Plano contratado, ciclo, status, início e renovação de cada empresa.</p><span class="status-label">Integração pendente</span></article><article class="module"><div class="module-icon">▤</div><h3>Pagamentos</h3><p>Conciliação, comprovantes, cobranças recusadas e histórico financeiro.</p><span class="status-label">Integração pendente</span></article><article class="module"><div class="module-icon">⌁</div><h3>Ativação de licença</h3><p>Fluxo de análise e liberação com registro de responsável e data.</p><span class="status-label">Integração pendente</span></article></div></section>
-  <section id="page-people" class="section"><div class="page-head"><div><div class="eyebrow">VISÃO MULTIEMPRESA</div><h1>Colaboradores</h1><p>Consulta administrativa de volume, vínculo e distribuição por empresa.</p></div></div><div class="panel"><div class="panel-head"><h3>Base de colaboradores</h3><span>ACESSO RESTRITO</span></div><div id="peopleSummary" class="empty-state"><b>Resumo administrativo</b>Os totais serão carregados da base após a autenticação do fundador. Dados pessoais detalhados permanecem fora desta visão geral.</div></div></section>
-  <section id="page-services" class="section"><div class="page-head"><div><div class="eyebrow">INFRAESTRUTURA</div><h1>Serviços e sistemas</h1><p>Acompanhamento dos componentes que mantêm a KFYRA funcionando.</p></div></div><div class="cards-3"><article class="module"><div class="module-icon">◈</div><h3>Supabase / Banco de dados</h3><p>Disponibilidade, consultas, políticas de acesso, erros e desempenho.</p><span class="status-label">Monitoramento pendente</span></article><article class="module"><div class="module-icon">⌘</div><h3>Autenticação</h3><p>Login, sessões, recuperação de acesso e falhas de autenticação.</p><span class="status-label">Monitoramento pendente</span></article><article class="module"><div class="module-icon">◫</div><h3>Meu Ponto</h3><p>Falhas de marcação, sincronização, calendário e solicitações.</p><span class="status-label">Monitoramento pendente</span></article><article class="module"><div class="module-icon">▣</div><h3>Painel Empresarial</h3><p>Erros de acesso, telas, permissões e operações do RH.</p><span class="status-label">Monitoramento pendente</span></article><article class="module"><div class="module-icon">◇</div><h3>Site Oficial</h3><p>Cadastro, contratação, planos e jornada de novos clientes.</p><span class="status-label">Monitoramento pendente</span></article><article class="module"><div class="module-icon">✧</div><h3>Agentes inteligentes</h3><p>Disponibilidade, execução, limites, falhas e trilha de ações.</p><span class="status-label">Monitoramento pendente</span></article></div></section>
+  <section id="page-licenses" class="section"><div class="page-head"><div><div class="eyebrow">RECEITA E ASSINATURAS</div><h1>Licenças e planos</h1><p>Plano e situação de cada empresa, direto da base administrativa. Pagamento e vencimento só aparecem quando o provedor confirmar — nada inventado.</p></div></div>
+  <div id="licensesSummary" class="cards-3"></div>
+  <div class="panel" style="margin-top:18px"><div class="panel-head"><h3>Assinatura por empresa</h3><span>DADOS REAIS</span></div><div id="licensesTable" class="table-wrap"><table><thead><tr><th>EMPRESA</th><th>PLANO</th><th>SITUAÇÃO</th><th>COLABORADORES</th><th>CADASTRO</th></tr></thead><tbody id="licensesRows"><tr><td colspan="5">Carregando licenças...</td></tr></tbody></table></div></div></section>
+  <section id="page-people" class="section"><div class="page-head"><div><div class="eyebrow">VISÃO MULTIEMPRESA</div><h1>Colaboradores</h1><p>Consulta administrativa de volume, vínculo e distribuição por empresa.</p></div></div><div class="panel"><div class="panel-head"><h3>Base de colaboradores</h3><span>ACESSO RESTRITO</span></div><div id="peopleByCompany"></div><div id="peopleSummary" class="empty-state"><b>Resumo administrativo</b>Os totais serão carregados da base após a autenticação do fundador. Dados pessoais detalhados permanecem fora desta visão geral.</div></div></section>
+  <section id="page-services" class="section"><div class="page-head"><div><div class="eyebrow">INFRAESTRUTURA</div><h1>Serviços e sistemas</h1><p>Estado lido da operação real desta sessão: o que respondeu, o que está em aberto e o que ainda não tem monitoramento — sem fingir saúde.</p></div></div><div id="servicesGrid" class="cards-3"></div></section>
   <section id="page-incidents" class="section">
    <div class="page-head"><div><div class="eyebrow">CENTRAL DE ATENDIMENTO</div><h1>Incidentes e suporte</h1><p>Chamados de Suporte TI abertos pelas empresas no painel chegam nesta fila, com print do erro quando anexado. Responda aqui: status e resposta voltam para a empresa na aba Suporte TI. Sem tocar nos registros de jornada dos clientes.</p></div></div>
    <div class="panel" style="margin-bottom:18px"><div class="panel-head"><h3>Novo incidente</h3><span>REGISTRO ADMINISTRATIVO</span></div>
@@ -169,7 +171,19 @@ body{color:#e8eaff;background:radial-gradient(ellipse at 78% 0%,rgba(93,78,190,.
 <button type="button" data-ai-command="Abre incidentes">→ Abrir incidentes</button>
 </div>
 <form id="aiChatForm" class="command-input"><input id="aiPrompt" type="text" maxlength="6000" autocomplete="off" placeholder="Diga o que precisamos investigar..." required><button id="aiSend" type="submit">Enviar ↗</button></form><div class="ai-meta"><div id="aiFeedback" class="ai-feedback" role="status">Conselheira pronta • dados autorizados desta Central</div><button type="button" id="aiClear" class="ai-clear">Nova conversa</button></div><div class="lock-note">MODO CONSELHEIRA ATIVO • Ela analisa, recomenda e navega pela Central com você, mas não executa alterações sensíveis. Responde com os dados administrativos autorizados já carregados; quando o servidor de IA estiver indisponível, ela continua respondendo localmente, sem chave no navegador. Regras trabalhistas, documentos, marcações e trilhas de auditoria permanecem protegidos. Qualquer proposta sensível exige validação técnica/jurídica e sua aprovação expressa.</div></div><div class="panel"><div class="panel-head"><h3>O que ela faz por você</h3><span>AGORA</span></div><div class="module"><h3>01 • Ler a operação</h3><p>Resumo da plataforma, empresas, licenças, colaboradores, incidentes e auditoria com os dados reais carregados.</p></div><div class="module" style="margin-top:10px"><h3>02 • Apontar riscos</h3><p>Prioridades do momento: incidentes abertos, licenças inativas e o que exige sua decisão primeiro.</p></div><div class="module" style="margin-top:10px"><h3>03 • Comandar a Central</h3><p>“Abre incidentes”, “abre empresas”, “abre auditoria” — ela navega e já traz a leitura da área.</p></div><div class="module" style="margin-top:10px"><h3>04 • Integridade inviolável</h3><p>Preservar marcações, comprovantes, documentos, assinaturas e trilhas de auditoria. Nenhuma exclusão protegida por autonomia da IA.</p></div></div></div></section>
-  <section id="page-settings" class="section"><div class="page-head"><div><div class="eyebrow">CONTROLE DO FUNDADOR</div><h1>Configurações</h1><p>Preferências, segurança, acessos administrativos e integrações.</p></div></div><div class="cards-3"><article class="module"><div class="module-icon">♙</div><h3>Identidade do fundador</h3><p>Conta principal, autenticação multifator e recuperação segura.</p><span class="status-label">A configurar</span></article><article class="module"><div class="module-icon">✧</div><h3>Identidade da IA</h3><p>Nome, foto, personalidade, escopo, ferramentas e limites operacionais.</p><span class="status-label">Personalidade definida</span></article><article class="module"><div class="module-icon">⚿</div><h3>Permissões</h3><p>Lista de administradores autorizados e níveis de aprovação.</p><span class="status-label">A configurar</span></article></div></section>
+  <section id="page-settings" class="section"><div class="page-head"><div><div class="eyebrow">CONTROLE DO FUNDADOR</div><h1>Configurações</h1><p>Sua conta, a identidade das IAs, quem pode o quê e as preferências desta Central.</p></div></div>
+  <div class="cards-3">
+   <article class="module"><div class="module-icon">♙</div><h3>Identidade do fundador</h3><p id="settingsFounder">Sessão administrativa exclusiva do fundador.</p><span class="status-label">Acesso restrito ativo</span></article>
+   <article class="module"><div class="module-icon">✧</div><h3>Identidade das IAs</h3><p>Thalita: inteligência central. Pedro: pendências do departamento autorizado. Camilly: somente colaboradores no Meu Ponto, sem financeiro da empresa.</p><span class="status-label">Escopos definidos</span></article>
+   <article class="module"><div class="module-icon">⚿</div><h3>Permissões</h3><p>Só a conta com papel de dono da plataforma abre esta Central. Nas empresas: administrador vê tudo; RH sem financeiro; financeiro/contabilidade só o departamento deles; colaborador só o próprio ponto.</p><span class="status-label">Hierarquia ativa</span></article>
+  </div>
+  <div class="panel" style="margin-top:18px"><div class="panel-head"><h3>Preferências desta Central</h3><span>NESTE APARELHO</span></div>
+  <form id="adminSettingsForm" style="padding:18px;display:grid;gap:12px;max-width:640px">
+   <label style="display:grid;gap:6px">Nome de exibição do fundador<input id="adminSettingsName" maxlength="80" placeholder="Fundador KFYRA" style="padding:12px;border-radius:10px;border:1px solid #7775;background:#111827;color:#fff"></label>
+   <label style="display:flex;gap:8px;align-items:center"><input id="adminSettingsAlertIncidents" type="checkbox"> Destacar incidentes abertos ao abrir a Central</label>
+   <label style="display:flex;gap:8px;align-items:center"><input id="adminSettingsAlertLicenses" type="checkbox"> Destacar empresas sem licença ativa</label>
+   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="primary" type="submit">Salvar preferências</button><span id="adminSettingsFeedback" role="status" style="font-size:13px;color:#b8b5d5"></span></div>
+  </form></div></section>
  </main>
 </div>
 <script>
@@ -286,7 +300,7 @@ async function verifyAdminAccess(){
  const {data:{session}}=await supabaseClient.auth.getSession();
  if(!session){$('authGate').classList.remove('hidden');$('app').classList.add('hidden');return}
  const {data,error}=await supabaseClient.auth.getClaims();
- const claims=data?.claims;
+ const claims=data?.claims;adminSessionEmail=claims?.email||session.user?.email||'';
  if(error||!claims||!isPlatformOwner(claims)){
   $('authGate').classList.remove('hidden');$('app').classList.add('hidden');
   showAuthMessage('Esta conta ainda não possui a autorização administrativa exclusiva. O acesso foi bloqueado por segurança.');
@@ -329,7 +343,7 @@ async function loadAdminOverview(){
   $('companiesLoading').classList.add('hidden');
   $('companiesTable').classList.remove('hidden');
   $('peopleSummary').innerHTML='<b>'+data.totals.employees+' colaboradores cadastrados</b>Distribuídos em '+data.totals.companies+' empresas. Esta visão apresenta somente totais; dados pessoais permanecem protegidos.';
-  $('systemStatus').textContent='Supabase conectado • leitura administrativa';
+  $('systemStatus').textContent='Supabase conectado • leitura administrativa';renderAdminSections();
   loadAdminOperations();
  }catch(err){
   $('companiesLoading').innerHTML='<b>Não foi possível carregar os dados</b>'+String(err.message||'Falha de conexão')+'<br>Verifique a sessão e a autorização administrativa.';
@@ -380,7 +394,7 @@ async function loadAdminOperations(){
   $('incidentsRows').innerHTML=incidents.length?incidents.map(x=>{const att=x.metadata&&x.metadata.attachment;return '<tr><td style="min-width:260px"><strong>'+escapeAdminHtml(x.title)+'</strong><br><small>'+escapeAdminHtml(incidentSourceLabel(x))+' · '+escapeAdminHtml(INCIDENT_CATEGORY_LABELS[x.category]||x.category||'Suporte')+'</small><br><small>'+escapeAdminHtml(x.description)+'</small>'+(att&&att.path?'<br><button class="primary" type="button" style="margin-top:8px" onclick="openIncidentAttachment(\''+escapeAdminHtml(att.bucket||'')+'\',\''+escapeAdminHtml(att.path)+'\')">📎 Ver print do erro</button>':'')+'<label style="display:grid;gap:6px;margin-top:10px">Resposta da Central para a empresa<textarea id="incident-resolution-'+escapeAdminHtml(x.id)+'" rows="4" maxlength="10000" placeholder="Escreva a resposta ou toque em Conselheira responder..." style="padding:10px;border-radius:10px;border:1px solid #7775;background:#111827;color:#fff;resize:vertical">'+escapeAdminHtml(x.resolution||'')+'</textarea></label></td><td>'+escapeAdminHtml(adminCompanies.find(c=>c.id===x.company_id)?.name||'Plataforma')+'</td><td>'+escapeAdminHtml(({low:'Baixa',medium:'Média',high:'Alta',critical:'Urgente'})[x.severity]||x.severity)+'</td><td><select id="incident-status-'+escapeAdminHtml(x.id)+'" style="padding:7px;background:#111827;color:#fff;border:1px solid #7775;border-radius:8px"><option value="open" '+(x.status==='open'?'selected':'')+'>Aberto</option><option value="investigating" '+(x.status==='investigating'?'selected':'')+'>Em análise</option><option value="waiting_customer" '+(x.status==='waiting_customer'?'selected':'')+'>Aguardando cliente</option><option value="resolved" '+(x.status==='resolved'?'selected':'')+'>Resolvido</option><option value="closed" '+(x.status==='closed'?'selected':'')+'>Encerrado</option></select></td><td>'+formatAdminDate(x.created_at)+'</td><td><div style="display:grid;gap:8px"><button class="primary" type="button" onclick="draftIncidentReply(\''+escapeAdminHtml(x.id)+'\')">✧ Conselheira responder</button><button class="primary" type="button" onclick="changeIncidentStatus(\''+escapeAdminHtml(x.id)+'\')">Salvar resposta e status</button></div></td></tr>'}).join(''):'<tr><td colspan="6">Nenhum chamado ou incidente registrado.</td></tr>';
   $('incidentsLoading').classList.add('hidden');$('incidentsTableWrap').classList.remove('hidden');
   $('auditRows').innerHTML=audit.length?audit.map(x=>'<tr><td>'+formatAdminDate(x.created_at)+'</td><td>'+escapeAdminHtml(x.actor_role)+'</td><td>'+escapeAdminHtml(x.action)+'</td><td>'+escapeAdminHtml(x.target_type)+' '+escapeAdminHtml(x.target_id||'')+'</td><td>'+escapeAdminHtml(x.result)+'</td><td>'+escapeAdminHtml(x.reason||'—')+'</td></tr>').join(''):'<tr><td colspan="6">Nenhuma ação administrativa registrada ainda.</td></tr>';
-  $('auditLoading').classList.add('hidden');$('auditTableWrap').classList.remove('hidden');
+  $('auditLoading').classList.add('hidden');$('auditTableWrap').classList.remove('hidden');renderAdminSections();
  }catch(err){
   $('incidentsLoading').innerHTML='<b>Não foi possível carregar a operação</b>'+escapeAdminHtml(err.message||'Falha de conexão');
   $('auditLoading').innerHTML='<b>Não foi possível carregar a auditoria</b>'+escapeAdminHtml(err.message||'Falha de conexão');
@@ -413,6 +427,50 @@ async function changeIncidentStatus(id){
   alert('Resposta e status salvos. A empresa acompanha na aba Suporte TI.');
  }catch(err){alert(err.message||'Não foi possível atualizar o chamado.');}
 }
+
+// LICENCAS, SERVICOS E CONFIGURACOES DA CENTRAL:INICIO
+let adminSessionEmail='';
+const ADMIN_SETTINGS_KEY='kfyra-central-configuracoes-v1';
+function loadAdminSettings(){try{return JSON.parse(localStorage.getItem(ADMIN_SETTINGS_KEY)||'{}')||{}}catch(e){return{}}}
+function renderAdminSections(){
+ const esc=escapeAdminHtml;
+ // Licenças: plano/situação reais por empresa.
+ const ativas=adminCompanies.filter(c=>c.subscription_status==='active');
+ const inativas=adminCompanies.filter(c=>c.subscription_status!=='active');
+ const planos={};adminCompanies.forEach(c=>{const p=c.plan_code||'não informado';planos[p]=(planos[p]||0)+1});
+ if($('licensesSummary'))$('licensesSummary').innerHTML=
+  '<article class="module"><div class="module-icon">◇</div><h3>'+ativas.length+' licença(s) ativa(s)</h3><p>de '+adminCompanies.length+' empresa(s) cadastrada(s).</p><span class="status-label">Dados reais</span></article>'
+  +'<article class="module"><div class="module-icon">▤</div><h3>'+inativas.length+' sem licença ativa</h3><p>'+(inativas.length?inativas.slice(0,4).map(c=>esc(c.name)).join(', '):'Nenhuma empresa pendente de ativação.')+'</p><span class="status-label">'+(inativas.length?'Acompanhar':'Em dia')+'</span></article>'
+  +'<article class="module"><div class="module-icon">⌁</div><h3>Planos em uso</h3><p>'+(Object.entries(planos).map(([p,n])=>esc(p)+': '+n).join(' · ')||'Sem empresas carregadas.')+'</p><span class="status-label">Base administrativa</span></article>';
+ if($('licensesRows'))$('licensesRows').innerHTML=adminCompanies.length?adminCompanies.map(c=>'<tr><td><strong>'+esc(c.name)+'</strong></td><td>'+esc(c.plan_code)+'</td><td>'+esc(c.subscription_status||'não informado')+'</td><td>'+esc(c.employee_count)+'</td><td>'+(c.created_at?new Date(c.created_at).toLocaleDateString('pt-BR'):'—')+'</td></tr>').join(''):'<tr><td colspan="5">Nenhuma empresa carregada ainda. Toque em atualizar no topo.</td></tr>';
+ // Colaboradores por empresa (só totais, sem dado pessoal).
+ if($('peopleByCompany'))$('peopleByCompany').innerHTML=adminCompanies.length?'<div class="table-wrap"><table><thead><tr><th>EMPRESA</th><th>COLABORADORES</th><th>PLANO</th></tr></thead><tbody>'+adminCompanies.map(c=>'<tr><td><strong>'+esc(c.name)+'</strong></td><td>'+esc(c.employee_count)+'</td><td>'+esc(c.plan_code)+'</td></tr>').join('')+'</tbody></table></div>':'';
+ // Serviços: estado derivado do que esta sessão realmente leu.
+ const abertos=adminIncidents.filter(x=>['open','investigating','waiting_customer'].includes(x.status)).length;
+ const servicos=[
+  ['◈','Supabase / Banco de dados',adminTotals?'Respondendo: '+adminTotals.companies+' empresa(s), '+adminTotals.employees+' colaborador(es) lidos nesta sessão.':'Ainda sem leitura nesta sessão.',adminTotals?'Conectado':'Aguardando leitura'],
+  ['⌘','Autenticação',adminSessionEmail?'Sessão do fundador ativa ('+adminSessionEmail+').':'Sessão administrativa ativa.', 'Ativa'],
+  ['⚑','Incidentes e suporte',abertos+' chamado(s) em aberto de '+adminIncidents.length+' carregado(s).',abertos?'Acompanhar':'Sem pendência'],
+  ['▤','Auditoria',adminAudit.length+' ação(ões) administrativa(s) na trilha carregada.','Append-only'],
+  ['◇','Licenças',ativas.length+' ativa(s), '+inativas.length+' sem licença ativa.',inativas.length?'Acompanhar':'Em dia'],
+  ['✧','Agentes inteligentes','Thalita, Pedro e Camilly com escopos por perfil; Camilly só colaboradores, sem financeiro.','Escopos definidos']
+ ];
+ if($('servicesGrid'))$('servicesGrid').innerHTML=servicos.map(([i,t,p,st])=>'<article class="module"><div class="module-icon">'+i+'</div><h3>'+esc(t)+'</h3><p>'+esc(p)+'</p><span class="status-label">'+esc(st)+'</span></article>').join('');
+ // Configurações
+ if($('settingsFounder'))$('settingsFounder').textContent=adminSessionEmail?('Conta principal: '+adminSessionEmail+'. Recuperação de acesso pelo fluxo seguro de login; nunca compartilhe a senha.'):'Sessão administrativa exclusiva do fundador.';
+ const cfg=loadAdminSettings();
+ if($('adminSettingsName'))$('adminSettingsName').value=cfg.name||'';
+ if($('adminSettingsAlertIncidents'))$('adminSettingsAlertIncidents').checked=cfg.alertIncidents!==false;
+ if($('adminSettingsAlertLicenses'))$('adminSettingsAlertLicenses').checked=cfg.alertLicenses!==false;
+}
+document.addEventListener('submit',e=>{
+ if(e.target?.id!=='adminSettingsForm')return;e.preventDefault();
+ const cfg={name:$('adminSettingsName').value.trim(),alertIncidents:$('adminSettingsAlertIncidents').checked,alertLicenses:$('adminSettingsAlertLicenses').checked};
+ try{localStorage.setItem(ADMIN_SETTINGS_KEY,JSON.stringify(cfg))}catch(err){}
+ if($('adminSettingsFeedback'))$('adminSettingsFeedback').textContent='Preferências salvas neste aparelho.';
+});
+// LICENCAS, SERVICOS E CONFIGURACOES DA CENTRAL:FIM
+
 function openPage(page){
  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
  document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
