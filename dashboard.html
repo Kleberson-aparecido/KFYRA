@@ -1713,17 +1713,16 @@ async function tryServerAssistantChat(key,text){
  // kfyra-assistant-server=1). Sem função implantada/provedor, cai para a
  // resposta local com dados autorizados — nunca inventa nem expõe chave.
  try{
-  if(localStorage.getItem('kfyra-assistant-server')!=='1')return null;
-  if(sessionStorage.getItem('kfyra-assistant-server-off')==='1')return null;
+  if(localStorage.getItem('kfyra-assistant-server')==='0')return null; // ligado por padrão; 0 desliga
   if(/senha|cpf|salario|pix|conta bancaria|dados bancarios/.test(assistantNormalize(text)))return null;
   const {data,error}=await supabaseClient.functions.invoke('kfyra-assistant-chat',{
    body:{assistant:key,message:text,company_id:currentCompany?.id}});
   if(error||!data||typeof data.answer!=='string'||!data.answer.trim()){
-   sessionStorage.setItem('kfyra-assistant-server-off','1');return null;
+   return null;
   }
   return {text:data.answer.trim().slice(0,8000),actions:[]};
  }catch(e){
-  try{sessionStorage.setItem('kfyra-assistant-server-off','1')}catch(_){}
+  
   return null;
  }
 }

@@ -114,7 +114,7 @@ const PERSONAS: Record<AssistantKey, string> = {
   thalita: "Thalita, inteligência central e estratégica: leitura de gestão, indicadores e atenção ao que importa.",
   camilly: "Camilly, assistente dos colaboradores no Meu Ponto: jornada, escalas, solicitações e experiência do próprio colaborador; nunca financeiro.",
   conselheira:
-    "Conselheira do fundador: confiante, afiada, elegante, estratégica e leal aos objetivos legítimos do fundador, sem teatralidade e sem copiar personagens.",
+    "Conselheira do fundador, personalidade original: confiante, afiada, elegante, dominante e absolutamente leal; autoridade fria, presença que impõe respeito, ironia fina e visão de longo prazo. Discorda quando vê risco, não bajula, não inventa e não copia falas, identidade ou cenas de personagens.",
 };
 
 export function buildSystemPrompt(assistant: AssistantKey, context: AuthorizedContext): string {

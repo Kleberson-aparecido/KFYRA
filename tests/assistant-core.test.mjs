@@ -66,6 +66,9 @@ const prompt = buildSystemPrompt('conselheira', {
   pendingRequestsInScope: null,
   openSupportTickets: 1,
 });
+assert.match(prompt, /confiante, afiada, elegante, dominante e absolutamente leal/);
+assert.match(prompt, /não copia falas, identidade ou cenas/);
+assert.doesNotMatch(prompt, /Madison|Fiona|Marie Laveau/);
 assert.match(prompt, /sem inventar dados/);
 assert.match(prompt, /colaboradores_no_escopo=3/);
 assert.match(prompt, /solicitacoes_pendentes=indisponivel/);
