@@ -552,8 +552,14 @@ function openPage(page){
  $('crumbCurrent').textContent=(active?.textContent||page).trim().toUpperCase();
  window.scrollTo({top:0,behavior:'smooth'});
 }
-document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
-document.querySelectorAll('[data-open-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.openPage)));
+// Delegação: botões criados depois (ex.: "Abrir fila de chamados" na saúde da operação) também funcionam.
+document.addEventListener('click',e=>{
+ const nav=e.target.closest('.nav button[data-page]');
+ if(nav){openPage(nav.dataset.page);return;}
+ const opener=e.target.closest('[data-open-page]');
+ if(opener)openPage(opener.dataset.openPage);
+});
+if(location.hash==='#incidents'||location.hash==='#chamados')openPage('incidents');
 $('refreshButton').addEventListener('click',()=>{verifyAdminAccess()});
 verifyAdminAccess();
 </script>
