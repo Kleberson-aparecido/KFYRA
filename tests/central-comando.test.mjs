@@ -4,3 +4,6 @@ for(const t of ['incidentsSummary','incidentSearch','incidentStatusFilter','inci
 assert(dash.includes("from('platform_incidents')")&&dash.includes('Suporte TI'),'dashboard abre chamado');
 assert(fs.existsSync('docs/CENTRAL_DE_COMANDO.md'));
 console.log('central-comando ok');
+// Fila de chamados abre: delegação cobre botão dinâmico "Abrir fila de chamados"
+for(const t of ["closest('[data-open-page]')","closest('.nav button[data-page]')","#chamados","data-open-page=\"incidents\""])assert(admin.includes(t),'fila abre: '+t);
+console.log('fila-chamados abre ok');
