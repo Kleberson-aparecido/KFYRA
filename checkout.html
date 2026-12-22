@@ -136,7 +136,7 @@ function linkedPlanForCompany(companyData,catalog){
 function render(){
  const linked=linkedPlanForCompany(company,plans);
  const current=plans.find(p=>String(p.plan_code)===String(selectedPlan()));
- const chosen=String((current||linked||plans[0])?.plan_code||"");
+ const _want=new URLSearchParams(location.search).get("plano");const _byWant=plans.find(p=>String(p.plan_code)===String(_want)||String(p.max_employees)===String(_want));const chosen=String((current||_byWant||linked||plans[0])?.plan_code||"");
  $("plans").innerHTML=plans.map(p=>{
   const code=String(p.plan_code),price=planPrice(p,cycle);
   const limit=Number(p.max_employees ?? p.plan_code);const employeeText=Number.isFinite(limit)&&limit>0?(limit===1?'1 colaborador':limit.toLocaleString('pt-BR')+' colaboradores'):'limite personalizado';
@@ -163,7 +163,7 @@ async function applyCompany(selected,{initial=false}={}){
  }catch(e){/* RPC ausente: mantém a regra do fundador */}
  if(initial&&(internalAccess||company.subscription_status==="active")){window.location.replace("dashboard.html");return false;}
  existingSubscription=Boolean(company.asaas_subscription_id&&["pending","overdue"].includes(company.subscription_status));
- cycle=company.billing_cycle==="annual"?"annual":"monthly";
+ const _q=new URLSearchParams(location.search);cycle=(_q.get("ciclo")==="annual"||company.billing_cycle==="annual")?"annual":"monthly";
  document.querySelectorAll("#cycleSwitch button").forEach(b=>{b.classList.toggle("active",b.dataset.cycle===cycle);b.disabled=existingSubscription;});
  $("companySelect").value=company.id;
  $("loading").hidden=true;$("checkout").hidden=false;
@@ -187,7 +187,7 @@ async function init(){
  try{
   const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
   if(sessionError)throw sessionError;
-  if(!session){location.href="login.html?next=checkout";return;}
+  if(!session){const q=new URLSearchParams(location.search);location.href="cadastro.html?plano="+encodeURIComponent(q.get("plano")||"")+"&ciclo="+encodeURIComponent(q.get("ciclo")||"monthly");return;}
   currentUser=session.user;
   const {data:members,error:memberError}=await supabaseClient.from("company_memberships").select("company_id,role").eq("user_id",currentUser.id);
   if(memberError)throw memberError;

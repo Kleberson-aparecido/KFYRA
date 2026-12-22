@@ -5,7 +5,7 @@ const read = f => readFileSync(new URL('../'+f, import.meta.url), 'utf8');
 const dash = read('dashboard.html'), admin = read('admin.html'), checkout = read('checkout.html');
 const core = read('supabase/functions/_shared/assistant-core.ts');
 
-// Pedro/Thalita: pergunta aberta -> servidor; consulta de dado real -> local.
+// Orion/Lyra: pergunta aberta -> servidor; consulta de dado real -> local.
 const a = dash.indexOf('// ASSISTANT-ROTA:INICIO'), b = dash.indexOf('// ASSISTANT-ROTA:FIM');
 assert.ok(a >= 0 && b > a);
 const ctx = {}; vm.createContext(ctx); vm.runInContext(dash.slice(a,b), ctx);

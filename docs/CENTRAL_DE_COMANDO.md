@@ -18,7 +18,7 @@ resposta e status voltam para a empresa na mesma aba Suporte TI.
   o provedor confirmar (nada inventado).
 - **Serviços e sistemas:** estado derivado da sessão real (banco, autenticação,
   chamados, auditoria, licenças, agentes) — sem fingir saúde.
-- **Configurações:** identidade do fundador, escopos das IAs (Camilly só
+- **Configurações:** identidade do fundador, escopos das IAs (Maya só
   colaboradores, sem financeiro), permissões e SLA de primeira resposta.
 - **Auditoria:** trilha append-only com busca e exportação CSV.
 

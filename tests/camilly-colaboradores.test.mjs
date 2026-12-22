@@ -1,4 +1,4 @@
-// Camilly é somente a assistente dos colaboradores no Meu Ponto:
+// Maya é somente a assistente dos colaboradores no Meu Ponto:
 // sem financeiro da empresa e sem dados sensíveis, na tela e no servidor.
 // Rodar: node tests/camilly-colaboradores.test.mjs
 import assert from 'node:assert/strict';
@@ -11,7 +11,7 @@ const ponto = readFileSync(join(root, 'ponto.html'), 'utf8');
 const edge = readFileSync(join(root, 'supabase/functions/kfyra-assistant-chat/index.ts'), 'utf8');
 const dash = readFileSync(join(root, 'dashboard.html'), 'utf8');
 
-// Tela da Camilly: guarda explícita antes de qualquer consulta/servidor.
+// Tela da Maya: guarda explícita antes de qualquer consulta/servidor.
 assert.match(ponto, /assistente dos colaboradores no Meu Ponto/);
 assert.match(ponto, /Salário e financeiro da empresa não passam por mim/);
 assert.match(ponto, /contas a pagar\|contas a receber\|fluxo de caixa/);

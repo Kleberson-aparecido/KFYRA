@@ -184,7 +184,7 @@ body{color:#e8eaff;background:radial-gradient(ellipse at 78% 0%,rgba(93,78,190,.
   <section id="page-settings" class="section"><div class="page-head"><div><div class="eyebrow">CONTROLE DO FUNDADOR</div><h1>Configurações</h1><p>Sua conta, a identidade das IAs, quem pode o quê e as preferências desta Central.</p></div></div>
   <div class="cards-3">
    <article class="module"><div class="module-icon">♙</div><h3>Identidade do fundador</h3><p id="settingsFounder">Sessão administrativa exclusiva do fundador.</p><span class="status-label">Acesso restrito ativo</span></article>
-   <article class="module"><div class="module-icon">✧</div><h3>Identidade das IAs</h3><p>Thalita: inteligência central. Pedro: pendências do departamento autorizado. Camilly: somente colaboradores no Meu Ponto, sem financeiro da empresa.</p><span class="status-label">Escopos definidos</span></article>
+   <article class="module"><div class="module-icon">✧</div><h3>Identidade das IAs</h3><p>Lyra: inteligência central. Orion: pendências do departamento autorizado. Maya: somente colaboradores no Meu Ponto, sem financeiro da empresa.</p><span class="status-label">Escopos definidos</span></article>
    <article class="module"><div class="module-icon">⚿</div><h3>Permissões</h3><p>Só a conta com papel de dono da plataforma abre esta Central. Nas empresas: administrador vê tudo; RH sem financeiro; financeiro/contabilidade só o departamento deles; colaborador só o próprio ponto.</p><span class="status-label">Hierarquia ativa</span></article>
   </div>
   <div class="panel" style="margin-top:18px"><div class="panel-head"><h3>Preferências desta Central</h3><span>NESTE APARELHO</span></div>
@@ -493,7 +493,7 @@ function renderAdminSections(){
   ['⚑','Incidentes e suporte',abertos+' chamado(s) em aberto de '+adminIncidents.length+' carregado(s).',abertos?'Acompanhar':'Sem pendência'],
   ['▤','Auditoria',adminAudit.length+' ação(ões) administrativa(s) na trilha carregada.','Append-only'],
   ['◇','Licenças',ativas.length+' ativa(s), '+inativas.length+' sem licença ativa.',inativas.length?'Acompanhar':'Em dia'],
-  ['✧','Agentes inteligentes','Thalita, Pedro e Camilly com escopos por perfil; Camilly só colaboradores, sem financeiro.','Escopos definidos']
+  ['✧','Agentes inteligentes','Lyra, Orion e Maya com escopos por perfil; Maya só colaboradores, sem financeiro.','Escopos definidos']
  ];
  if($('servicesGrid'))$('servicesGrid').innerHTML=servicos.map(([i,t,p,st])=>'<article class="module"><div class="module-icon">'+i+'</div><h3>'+esc(t)+'</h3><p>'+esc(p)+'</p><span class="status-label">'+esc(st)+'</span></article>').join('');
  // Configurações

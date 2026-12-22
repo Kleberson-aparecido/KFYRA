@@ -46,7 +46,7 @@ Consulta anônima com a chave publishable ao projeto oficial
    concessão, ligar o front na RPC e só então remover o e-mail fixo.
 3. **IA conversacional real**: implantar a Edge Function com `verify_jwt`,
    segredo do provedor só no servidor, aplicar histórico com RLS e ligar
-   Pedro/Thalita/Camilly/conselheira com fallback local.
+   Orion/Lyra/Maya/conselheira com fallback local.
 4. **Financeiro no servidor**: aplicar a tabela após RLS validada; migrar
    rascunhos locais somente com confirmação do usuário.
 5. **Checkout Asaas sandbox**: conta/ambiente de teste, webhook
@@ -54,7 +54,7 @@ Consulta anônima com a chave publishable ao projeto oficial
 6. **Homologação por perfil** com contas reais de cada cargo e duas empresas.
 
 ## Continuação (mesmo dia, sem tocar produção)
-- Chat Pedro/Thalita ligado à Edge Function `kfyra-assistant-chat` atrás de
+- Chat Orion/Lyra ligado à Edge Function `kfyra-assistant-chat` atrás de
   flag de homologação (`kfyra-assistant-server=1`), com fallback automático
   para as respostas locais com dados autorizados e trava para pedidos de
   senha/CPF/salário/dados bancários (nem vão ao servidor).
@@ -87,7 +87,7 @@ Consulta anônima com a chave publishable ao projeto oficial
   isolamento autenticado empresa A×B, perfis/departamentos, INSERT/UPDATE/
   DELETE, RPCs, Storage e Edge Functions continuam exigindo backup,
   ambiente de teste e JWTs reais de cada cargo antes de vender.
-- Camilly (Meu Ponto) ligada à mesma IA do servidor atrás da flag de
+- Maya (Meu Ponto) ligada à mesma IA do servidor atrás da flag de
   homologação, só para perguntas abertas que a resposta local não resolve;
   ponto/escala continuam consultados localmente com dados do colaborador.
 - Financeiro: edição de lançamento, busca/filtros (tipo, situação, mês) e
@@ -97,14 +97,14 @@ Consulta anônima com a chave publishable ao projeto oficial
   anti-duplo-envio durante a criação da cobrança. Nenhuma cobrança gerada.
 
 ## Continuação — público dos assistentes (mesmo dia, sem tocar produção)
-- Servidor da IA agora amarra assistente × perfil: **Camilly somente
+- Servidor da IA agora amarra assistente × perfil: **Maya somente
   o próprio colaborador no Meu Ponto, sem financeiro** (tema financeiro/sensível é
-  negado antes de histórico e provedor); Pedro/Thalita somente painel da
+  negado antes de histórico e provedor); Orion/Lyra somente painel da
   empresa; conselheira somente administrador.
 - Contagens do contexto da IA nascem no escopo: colaborador só as próprias
   solicitações/chamados, setor só o departamento (financeiro/contabilidade
   sem atestado/correção de ponto), empresa toda só administrador/RH.
-- Camilly na tela responde o limite com clareza e orienta RH/financeiro
+- Maya na tela responde o limite com clareza e orienta RH/financeiro
   pelos canais oficiais; Meu Ponto não carrega o módulo financeiro.
 - Continua pendente: implantar a função só em homologação com segredo do
   servidor, backup + ambiente de teste + A×B/perfis com JWTs reais,

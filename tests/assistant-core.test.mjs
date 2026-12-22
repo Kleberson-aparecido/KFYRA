@@ -36,8 +36,8 @@ assert.equal(canSeePointDetail('rh'), true);
 assert.equal(canSeeFinance('rh'), false);
 assert.equal(canSeeFinance('contabilidade'), true);
 
-// Público de cada assistente: Camilly só colaborador no Meu Ponto, sem
-// financeiro; Pedro/Thalita só painel da empresa; conselheira só admin.
+// Público de cada assistente: Maya só colaborador no Meu Ponto, sem
+// financeiro; Orion/Lyra só painel da empresa; conselheira só admin.
 assert.equal(assistantAllowedForProfile('camilly', 'colaborador'), true);
 for (const profile of ['admin', 'rh', 'financeiro', 'contabilidade', 'supervisor', 'gerente']) {
   assert.equal(assistantAllowedForProfile('camilly', profile), false, profile);

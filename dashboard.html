@@ -426,9 +426,10 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <button data-page="disciplinar" onclick="showPage('disciplinar',this)">⚖ Disciplinar</button>
 <button data-page="configuracoes" onclick="showPage('configuracoes',this)">⚙ Configurações</button>
 <div class="menu-title">INTELIGÊNCIA KFYRA</div>
-<button data-page="pedro" onclick="showPage('pedro',this)">✦ Pedro <span class="menu-badge" id="pedroMenuBadge"></span></button>
-<button data-page="thalita" onclick="showPage('thalita',this)">✧ Thalita <span class="menu-badge" id="thalitaMenuBadge"></span></button>
+<button data-page="pedro" onclick="showPage('pedro',this)">✦ Orion <span class="menu-badge" id="pedroMenuBadge"></span></button>
+<button data-page="thalita" onclick="showPage('thalita',this)">✧ Lyra <span class="menu-badge" id="thalitaMenuBadge"></span></button>
 <button data-page="departamento" onclick="showPage('departamento',this)">⌂ Meu departamento</button>
+<button id="centralMenuButton" class="hidden" onclick="location.href='admin.html#chamados'">♛ Central Conselheira</button>
 </div>
 <div class="sidebar-bottom"><button onclick="logout()">↪ Sair da plataforma</button></div>
 </aside>
@@ -467,13 +468,13 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
   <button data-page="suporte" class="imperial-quick-card" onclick="showPage('suporte',document.querySelector('.menu button[onclick*=\'suporte\']'))"><span class="quick-icon">⚑</span><strong>Suporte TI</strong><small>Problema no sistema? Abra um chamado com print do erro</small><b>Abrir chamado ↗</b></button>
 </div>
 <div class="imperial-pedro imperial-thalita">
-  <div class="imperial-pedro-photo"><img src="assets/thalita.jpeg?v=2" alt="Thalita, KFYRA IA" loading="eager"></div>
-  <div class="imperial-pedro-copy"><span class="imperial-eyebrow dark">KFYRA INTELLIGENCE · NÚCLEO CENTRAL</span><h3>Conheça a Thalita</h3><p>A inteligência central da KFYRA, criada para conectar os assistentes e orientar a experiência dentro da plataforma, respeitando as permissões de cada perfil.</p><span class="imperial-pedro-note">Thalita · KFYRA IA</span></div>
+  <div class="imperial-pedro-photo"><img src="assets/lyra.svg?v=11" alt="Lyra, KFYRA IA" loading="eager"></div>
+  <div class="imperial-pedro-copy"><span class="imperial-eyebrow dark">KFYRA INTELLIGENCE · NÚCLEO CENTRAL</span><h3>Conheça a Lyra</h3><p>A inteligência central da KFYRA, criada para conectar os assistentes e orientar a experiência dentro da plataforma, respeitando as permissões de cada perfil.</p><span class="imperial-pedro-note">Lyra · KFYRA IA</span></div>
   <span class="imperial-pedro-star">✦</span>
 </div>
 <div class="imperial-pedro">
-  <div class="imperial-pedro-photo"><img src="assets/pedro.webp" alt="Pedro, assistente da empresa" loading="eager"></div>
-  <div class="imperial-pedro-copy"><span class="imperial-eyebrow dark">ASSISTENTE DA EMPRESA</span><h3>Conheça o Pedro</h3><p>Seu assistente para orientar a navegação e ajudar a compreender os recursos de gestão da KFYRA.</p><span class="imperial-pedro-note">Pedro · Inteligência para sua gestão</span></div>
+  <div class="imperial-pedro-photo"><img src="assets/orion.svg?v=11" alt="Orion, assistente da empresa" loading="eager"></div>
+  <div class="imperial-pedro-copy"><span class="imperial-eyebrow dark">ASSISTENTE DA EMPRESA</span><h3>Conheça o Orion</h3><p>Seu assistente para orientar a navegação e ajudar a compreender os recursos de gestão da KFYRA.</p><span class="imperial-pedro-note">Orion · Inteligência para sua gestão</span></div>
   <span class="imperial-pedro-star">✦</span>
 </div>
 <h2 class="section-title">Indicadores da empresa</h2>
@@ -847,8 +848,8 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <section id="page-pedro" class="hidden">
  <div class="assistant-workspace">
   <div class="assistant-head">
-   <div class="assistant-photo"><img src="assets/pedro.webp" alt="Foto de perfil do Pedro" loading="eager"></div>
-   <div class="assistant-copy"><span class="assistant-overline">INTELIGÊNCIA KFYRA · ASSISTENTE PRINCIPAL DA EMPRESA</span><h2>Pedro</h2><p>Central de pendências e solicitações do seu departamento autorizado.</p></div>
+   <div class="assistant-photo"><img src="assets/orion.svg?v=11" alt="Foto de perfil do Orion" loading="eager"></div>
+   <div class="assistant-copy"><span class="assistant-overline">INTELIGÊNCIA KFYRA · ASSISTENTE PRINCIPAL DA EMPRESA</span><h2>Orion</h2><p>Central de pendências e solicitações do seu departamento autorizado.</p></div>
    <span class="assistant-status"><i></i> Trabalhando</span>
   </div>
   <div class="assistant-grid">
@@ -858,23 +859,23 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
     <button data-page="departamento" class="btn btn-secondary" onclick="showPage('departamento',document.querySelector('.menu button[onclick*=departamento]'))">Meu departamento</button>
     <button data-page="live" class="btn btn-secondary" onclick="showPage('live',document.querySelector('.menu button[onclick*=live]'))">KFYRA LIVE</button>
     <button class="btn btn-secondary" onclick="loadAssistantAlerts()">↻ Atualizar avisos</button>
-   </div><p class="hint" style="margin-top:14px">O Pedro mostra somente pendências do departamento autorizado para o seu perfil. Administrador da empresa vê a visão geral.</p></div>
+   </div><p class="hint" style="margin-top:14px">O Orion mostra somente pendências do departamento autorizado para o seu perfil. Administrador da empresa vê a visão geral.</p></div>
   </div>
-  <div class="panel assistant-chat-panel" aria-label="Chat de atendimento com o Pedro">
-   <div class="panel-header assistant-chat-head"><div><h3>Conversar com o Pedro</h3><p class="assistant-chat-sub">Atendimento operacional · respostas com os dados autorizados do seu escopo</p></div><button type="button" class="btn btn-secondary assistant-chat-clear" onclick="clearAssistantChat('pedro')">Nova conversa</button></div>
-   <div class="assistant-chat-suggestions" aria-label="Perguntas sugeridas para o Pedro">
+  <div class="panel assistant-chat-panel" aria-label="Chat de atendimento com o Orion">
+   <div class="panel-header assistant-chat-head"><div><h3>Conversar com o Orion</h3><p class="assistant-chat-sub">Atendimento operacional · respostas com os dados autorizados do seu escopo</p></div><button type="button" class="btn btn-secondary assistant-chat-clear" onclick="clearAssistantChat('pedro')">Nova conversa</button></div>
+   <div class="assistant-chat-suggestions" aria-label="Perguntas sugeridas para o Orion">
     <button type="button" onclick="askAssistant('pedro','Quais são as pendências do meu departamento?')">Pendências do departamento</button>
     <button type="button" onclick="askAssistant('pedro','Quais solicitações aguardam análise?')">Solicitações aguardando</button>
     <button type="button" onclick="askAssistant('pedro','Como está minha equipe?')">Como está minha equipe?</button>
     <button type="button" onclick="askAssistant('pedro','Relatório dos funcionários')">Relatório dos funcionários</button>
    </div>
-   <div id="pedroChatMessages" class="assistant-chat-messages" role="log" aria-live="polite" aria-label="Histórico da conversa com o Pedro"></div>
+   <div id="pedroChatMessages" class="assistant-chat-messages" role="log" aria-live="polite" aria-label="Histórico da conversa com o Orion"></div>
    <form class="assistant-chat-form" onsubmit="return sendAssistantChat(event,'pedro')">
-    <label class="sr-only" for="pedroChatInput">Digite sua mensagem para o Pedro</label>
-    <textarea id="pedroChatInput" rows="1" maxlength="600" placeholder="Digite sua mensagem para o Pedro..." autocomplete="off" onkeydown="assistantChatKeydown(event,'pedro')"></textarea>
+    <label class="sr-only" for="pedroChatInput">Digite sua mensagem para o Orion</label>
+    <textarea id="pedroChatInput" rows="1" maxlength="600" placeholder="Digite sua mensagem para o Orion..." autocomplete="off" onkeydown="assistantChatKeydown(event,'pedro')"></textarea>
     <button type="submit" class="btn assistant-chat-send" id="pedroChatSend">Enviar</button>
    </form>
-   <p class="hint assistant-chat-note">Enter envia · Shift+Enter quebra a linha · histórico salvo neste aparelho. O Pedro não inventa números: quando não há dado autorizado, ele avisa.</p>
+   <p class="hint assistant-chat-note">Enter envia · Shift+Enter quebra a linha · histórico salvo neste aparelho. O Orion não inventa números: quando não há dado autorizado, ele avisa.</p>
   </div>
  </div>
 </section>
@@ -882,52 +883,52 @@ main section:not(.hidden){animation:pageCrystalEnter .48s cubic-bezier(.2,.75,.2
 <section id="page-thalita" class="hidden">
  <div class="assistant-workspace">
   <div class="assistant-head">
-   <div class="assistant-photo"><img src="assets/thalita.jpeg?v=3" alt="Foto de perfil da Thalita" loading="eager"></div>
-   <div class="assistant-copy"><span class="assistant-overline">INTELIGÊNCIA KFYRA · NÚCLEO CENTRAL</span><h2>Thalita</h2><p>Inteligência central que conecta os assistentes e orienta a gestão.</p></div>
+   <div class="assistant-photo"><img src="assets/lyra.svg?v=11" alt="Foto de perfil da Lyra" loading="eager"></div>
+   <div class="assistant-copy"><span class="assistant-overline">INTELIGÊNCIA KFYRA · NÚCLEO CENTRAL</span><h2>Lyra</h2><p>Inteligência central que conecta os assistentes e orienta a gestão.</p></div>
    <span class="assistant-status"><i></i> Trabalhando</span>
   </div>
   <div class="assistant-grid">
-   <div class="panel"><div class="panel-header"><h3>Avisos da Thalita</h3><strong id="thalitaPendingCount">—</strong></div><div id="thalitaAlerts" class="assistant-alerts"><div class="empty">Carregando avisos...</div></div></div>
-   <div class="panel"><h3 style="margin-bottom:12px">Como ela ajuda</h3><p class="hint" style="line-height:1.8">Orientação sobre módulos, apoio à gestão e ao RH e integração com o Pedro — sempre respeitando as permissões do seu perfil e o departamento autorizado.</p><div class="assistant-actions" style="margin-top:14px">
-    <button data-page="pedro" class="btn" onclick="showPage('pedro',document.querySelector('.menu button[onclick*=pedro]'))">Ir para o Pedro</button>
+   <div class="panel"><div class="panel-header"><h3>Avisos da Lyra</h3><strong id="thalitaPendingCount">—</strong></div><div id="thalitaAlerts" class="assistant-alerts"><div class="empty">Carregando avisos...</div></div></div>
+   <div class="panel"><h3 style="margin-bottom:12px">Como ela ajuda</h3><p class="hint" style="line-height:1.8">Orientação sobre módulos, apoio à gestão e ao RH e integração com o Orion — sempre respeitando as permissões do seu perfil e o departamento autorizado.</p><div class="assistant-actions" style="margin-top:14px">
+    <button data-page="pedro" class="btn" onclick="showPage('pedro',document.querySelector('.menu button[onclick*=pedro]'))">Ir para o Orion</button>
     <button data-page="departamento" class="btn btn-secondary" onclick="showPage('departamento',document.querySelector('.menu button[onclick*=departamento]'))">Meu departamento</button>
    </div></div>
   </div>
-  <div class="panel assistant-chat-panel" aria-label="Chat de atendimento com a Thalita">
-   <div class="panel-header assistant-chat-head"><div><h3>Conversar com a Thalita</h3><p class="assistant-chat-sub">Atendimento estratégico · leitura da gestão dentro das suas permissões</p></div><button type="button" class="btn btn-secondary assistant-chat-clear" onclick="clearAssistantChat('thalita')">Nova conversa</button></div>
-   <div class="assistant-chat-suggestions" aria-label="Perguntas sugeridas para a Thalita">
+  <div class="panel assistant-chat-panel" aria-label="Chat de atendimento com a Lyra">
+   <div class="panel-header assistant-chat-head"><div><h3>Conversar com a Lyra</h3><p class="assistant-chat-sub">Atendimento estratégico · leitura da gestão dentro das suas permissões</p></div><button type="button" class="btn btn-secondary assistant-chat-clear" onclick="clearAssistantChat('thalita')">Nova conversa</button></div>
+   <div class="assistant-chat-suggestions" aria-label="Perguntas sugeridas para a Lyra">
     <button type="button" onclick="askAssistant('thalita','Faça um resumo da gestão para mim')">Resumo da gestão</button>
     <button type="button" onclick="askAssistant('thalita','O que precisa de atenção agora?')">O que precisa de atenção?</button>
     <button type="button" onclick="askAssistant('thalita','O ponto dele está ok?')">O ponto dele está ok?</button>
     <button type="button" onclick="askAssistant('thalita','Relatório dos funcionários')">Relatório dos funcionários</button>
    </div>
-   <div id="thalitaChatMessages" class="assistant-chat-messages" role="log" aria-live="polite" aria-label="Histórico da conversa com a Thalita"></div>
+   <div id="thalitaChatMessages" class="assistant-chat-messages" role="log" aria-live="polite" aria-label="Histórico da conversa com a Lyra"></div>
    <form class="assistant-chat-form" onsubmit="return sendAssistantChat(event,'thalita')">
-    <label class="sr-only" for="thalitaChatInput">Digite sua mensagem para a Thalita</label>
-    <textarea id="thalitaChatInput" rows="1" maxlength="600" placeholder="Digite sua mensagem para a Thalita..." autocomplete="off" onkeydown="assistantChatKeydown(event,'thalita')"></textarea>
+    <label class="sr-only" for="thalitaChatInput">Digite sua mensagem para a Lyra</label>
+    <textarea id="thalitaChatInput" rows="1" maxlength="600" placeholder="Digite sua mensagem para a Lyra..." autocomplete="off" onkeydown="assistantChatKeydown(event,'thalita')"></textarea>
     <button type="submit" class="btn assistant-chat-send" id="thalitaChatSend">Enviar</button>
    </form>
-   <p class="hint assistant-chat-note">Enter envia · Shift+Enter quebra a linha · histórico salvo neste aparelho. A Thalita só usa informações que seu perfil pode consultar.</p>
+   <p class="hint assistant-chat-note">Enter envia · Shift+Enter quebra a linha · histórico salvo neste aparelho. A Lyra só usa informações que seu perfil pode consultar.</p>
   </div>
  </div>
 </section>
 <section id="page-ajuda" class="hidden">
  <div class="thalita-workspace">
   <div class="thalita-workspace-head">
-   <div class="thalita-profile-photo"><img src="assets/thalita.jpeg?v=3" alt="Foto de perfil da Thalita"></div>
-   <div class="thalita-profile-copy"><span class="thalita-overline">KFYRA INTELLIGENCE · NÚCLEO CENTRAL</span><h2>Thalita</h2><p>Inteligência central da KFYRA</p></div>
+   <div class="thalita-profile-photo"><img src="assets/lyra.svg?v=11" alt="Foto de perfil da Lyra"></div>
+   <div class="thalita-profile-copy"><span class="thalita-overline">KFYRA INTELLIGENCE · NÚCLEO CENTRAL</span><h2>Lyra</h2><p>Inteligência central da KFYRA</p></div>
    <span class="thalita-status"><i></i> Perfil oficial</span>
   </div>
   <div class="thalita-welcome-card">
    <span class="thalita-welcome-symbol">✦</span>
-   <div><h3>Olá! Eu sou a Thalita.</h3><p>Estou sendo preparada para conectar os assistentes da KFYRA e ajudar sua empresa a encontrar informações e orientações dentro da plataforma, sempre respeitando as permissões do seu perfil.</p></div>
+   <div><h3>Olá! Eu sou a Lyra.</h3><p>Estou sendo preparada para conectar os assistentes da KFYRA e ajudar sua empresa a encontrar informações e orientações dentro da plataforma, sempre respeitando as permissões do seu perfil.</p></div>
   </div>
   <div class="thalita-capabilities">
    <div><strong>01</strong><span>Orientação sobre os módulos</span></div>
    <div><strong>02</strong><span>Apoio à gestão e ao RH</span></div>
    <div><strong>03</strong><span>Integração com os assistentes</span></div>
   </div>
-  <div class="thalita-notice">A foto e a identidade visual da Thalita já estão apresentadas nesta área. A conversa com IA ainda depende da integração segura com os serviços de inteligência e com as permissões da empresa; nenhum dado empresarial será consultado por esta tela enquanto essa integração não estiver ativa.</div>
+  <div class="thalita-notice">A foto e a identidade visual da Lyra já estão apresentadas nesta área. A conversa com IA ainda depende da integração segura com os serviços de inteligência e com as permissões da empresa; nenhum dado empresarial será consultado por esta tela enquanto essa integração não estiver ativa.</div>
  </div>
 </section>
 </main>
@@ -1042,6 +1043,7 @@ function applyPermissionUI(){
  ['newEmployeeButton','newDepartmentButton','newScheduleButton'].forEach(id=>{if($(id))$(id).classList.toggle('hidden',!canManage())});
  if($('employeePrivateSection'))$('employeePrivateSection').classList.toggle('hidden',!canManage());
  if($('employeeBankSection'))$('employeeBankSection').classList.toggle('hidden',!canManage());
+ const centralBtn=$('centralMenuButton');if(centralBtn)centralBtn.classList.toggle('hidden',String(currentUser?.email||'').toLowerCase()!=='souzakleber876@gmail.com');
  const label=PROFILE_LABELS[currentProfile]||currentRole||'Usuário';
  if($('userRole'))$('userRole').textContent=label+(currentDepartment?.nome?' · '+currentDepartment.nome:'');
 }
@@ -1095,7 +1097,7 @@ function renderDepartmentHome(){
  const profileLabel=PROFILE_LABELS[currentProfile]||'Usuário';
  if(currentProfile==='admin'){
   title.textContent='Visão geral da empresa';sub.textContent='Administrador: acesso a todos os departamentos.';badge.textContent='ADMINISTRADOR';
-  host.innerHTML='<div class="panel"><h3>Você está na visão geral</h3><p class="hint" style="margin-top:10px;line-height:1.8">Como administrador, você acompanha todos os departamentos, o ponto, faltas e atestados. O Pedro e a Thalita avisam as pendências da empresa.</p><div class="assistant-actions" style="margin-top:16px"><button class="btn" onclick="showPage(\'inicio\',document.querySelector(\'.menu button[data-page=inicio]\'))">Visão geral</button><button class="btn btn-secondary" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[data-page=pedro]\'))">Abrir o Pedro</button></div></div>';
+  host.innerHTML='<div class="panel"><h3>Você está na visão geral</h3><p class="hint" style="margin-top:10px;line-height:1.8">Como administrador, você acompanha todos os departamentos, o ponto, faltas e atestados. O Orion e a Lyra avisam as pendências da empresa.</p><div class="assistant-actions" style="margin-top:16px"><button class="btn" onclick="showPage(\'inicio\',document.querySelector(\'.menu button[data-page=inicio]\'))">Visão geral</button><button class="btn btn-secondary" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[data-page=pedro]\'))">Abrir o Orion</button></div></div>';
   return;
  }
  if(currentPermissions.scope==='department'&&!currentDepartment){
@@ -1109,7 +1111,7 @@ function renderDepartmentHome(){
  const active=team.filter(e=>e.status==='active');
  title.textContent=name;
  sub.textContent=isRH?'Você entrou direto na área do RH: ponto, faltas, atestados e solicitações de todos os departamentos.'
-  :currentProfile==='colaborador'?'Sua área pessoal. Seu ponto, escala e solicitações ficam no Meu Ponto, com a Camilly.'
+  :currentProfile==='colaborador'?'Sua área pessoal. Seu ponto, escala e solicitações ficam no Meu Ponto, com a Maya.'
   :'Você entrou direto no seu departamento. Só aparece o que o seu cargo pode ver.';
  badge.textContent=(isRH?'RH':name).toUpperCase();
  const linkSets={
@@ -1134,8 +1136,8 @@ function renderDepartmentHome(){
   +(currentPermissions.canViewTeam||isRH?'<div class="panel"><div class="panel-header"><h3>Colaboradores '+(isRH?'da empresa':'do setor')+'</h3><strong style="font-size:12px">'+team.length+'</strong></div><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Cargo</th><th>Departamento</th><th>Status</th></tr></thead><tbody>'+(teamRows||'<tr><td colspan="4" class="empty">Nenhum colaborador neste escopo.</td></tr>')+'</tbody></table></div></div>':'')
   +'<div class="panel"><div class="panel-header"><h3>Acesso rápido — '+escapeHTML(name)+'</h3></div><div class="assistant-actions">'
   +links.map(l=>'<button class="btn btn-secondary" onclick="showPage(\''+l[0]+'\',document.querySelector(\'.menu button[data-page='+l[0]+']\'))">'+l[1]+'</button>').join('')
-  +(currentProfile==='colaborador'?'<a class="btn" href="ponto.html" style="text-decoration:none">Abrir Meu Ponto (Camilly)</a>':'')
-  +'<button class="btn" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[data-page=pedro]\'))">Avisos do Pedro</button></div>'
+  +(currentProfile==='colaborador'?'<a class="btn" href="ponto.html" style="text-decoration:none">Abrir Meu Ponto (Maya)</a>':'')
+  +'<button class="btn" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[data-page=pedro]\'))">Avisos do Orion</button></div>'
   +(currentProfile==='financeiro'?'<p class="hint" style="margin-top:14px">Área do Financeiro: sem controle de ponto, sem atestados e sem módulos de outros setores. Use a aba Financeiro para contas a pagar/receber, fluxo de caixa e centros de custo.</p>':'')
   +(currentProfile==='contabilidade'?'<p class="hint" style="margin-top:14px">Área da Contabilidade: sem controle de ponto e sem documentos médicos. Use Relatórios e Financeiro para a leitura contábil do seu escopo.</p>':'')
   +'</div>';
@@ -1183,7 +1185,7 @@ function scopedRequestsQuery(select){
   const ids=scopedEmployees().map(e=>e.id);
   q=q.in('employee_id',ids.length?ids:['__sem_colaboradores__']);
  }else if(currentPermissions.scope==='self'){
-  q=q.eq('employee_id',currentEmployee?.id||'__sem_vinculo__');
+  if(!currentEmployee?.id)return[];q=q.eq('employee_id',currentEmployee.id);
  }
  if(currentProfile==='financeiro'||currentProfile==='contabilidade'){
   q=q.not('request_type','in','(medical_certificate,time_correction)');
@@ -1252,10 +1254,10 @@ let assistantPendingData=null,assistantPendingLoaded=false;
 const assistantChatState={pedro:{busy:false,ready:false},thalita:{busy:false,ready:false}};
 const assistantChatContext={pedro:{employeeId:null,intent:null,date:null},thalita:{employeeId:null,intent:null,date:null}};
 const assistantChatInfo={
- pedro:{name:'Pedro',photo:'assets/pedro.webp',welcome:'Olá! Eu sou o Pedro, assistente principal da empresa. Posso consultar de verdade: relatório dos funcionários, ponto de um colaborador, pendências, escalas e o resumo da operação — e abrir o módulo certo para você. Pergunte do seu jeito: por exemplo, “o ponto dele está ok?”'},
- thalita:{name:'Thalita',photo:'assets/thalita.jpeg?v=3',welcome:'Olá! Eu sou a Thalita, inteligência central da KFYRA. Tenho a mesma autonomia do Pedro e da Camilly: consulto relatório dos funcionários, ponto, pendências, escalas e gestão dentro das suas permissões, explico o que encontrei e abro o módulo certo. Como posso ajudar?'}
+ pedro:{name:'Orion',photo:'assets/orion.svg?v=11',welcome:'Olá! Eu sou o Orion, assistente principal da empresa. Posso consultar de verdade: relatório dos funcionários, ponto de um colaborador, pendências, escalas e o resumo da operação — e abrir o módulo certo para você. Pergunte do seu jeito: por exemplo, “o ponto dele está ok?”'},
+ thalita:{name:'Lyra',photo:'assets/lyra.svg?v=11',welcome:'Olá! Eu sou a Lyra, inteligência central da KFYRA. Tenho a mesma autonomia do Orion e da Maya: consulto relatório dos funcionários, ponto, pendências, escalas e gestão dentro das suas permissões, explico o que encontrei e abro o módulo certo. Como posso ajudar?'}
 };
-const assistantModulePages={inicio:'Visão geral',live:'KFYRA LIVE',colaboradores:'Colaboradores',departamentos:'Departamentos',ponto:'Controle de ponto',escalas:'Escalas',solicitacoes:'Solicitações',suporte:'Suporte TI / Abrir chamado',relatorios:'Relatórios',financeiro:'Financeiro',fechamento:'Fechamento mensal',departamento:'Meu departamento',pedro:'Pedro',thalita:'Thalita'};
+const assistantModulePages={inicio:'Visão geral',live:'KFYRA LIVE',colaboradores:'Colaboradores',departamentos:'Departamentos',ponto:'Controle de ponto',escalas:'Escalas',solicitacoes:'Solicitações',suporte:'Suporte TI / Abrir chamado',relatorios:'Relatórios',financeiro:'Financeiro',fechamento:'Fechamento mensal',departamento:'Meu departamento',pedro:'Orion',thalita:'Lyra'};
 function assistantChatKey(key){
  return 'kfyra-chat-'+key+'-'+(currentCompany?.id||'empresa')+'-'+(currentUser?.id||'usuario');
 }
@@ -1287,7 +1289,7 @@ function renderAssistantChat(key){
  host.innerHTML=list.map(m=>{
   const mine=m.role==='user';
   const actions=(!mine&&Array.isArray(m.actions)&&m.actions.length)
-   ?'<span class="assistant-chat-actions">'+m.actions.filter(a=>a&&assistantModulePages[a.page]&&canAccessPage(a.page)).map(a=>'<button type="button" onclick="openAssistantModule(\''+a.page+'\''+(a.employeeId?',\''+String(a.employeeId).replace(/[^a-zA-Z0-9-]/g,'')+'\'':'')+')">'+escapeHTML(a.label||assistantModulePages[a.page])+' →</button>').join('')+'</span>':'';
+   ?'<span class="assistant-chat-actions">'+m.actions.filter(a=>a&&(a.href||(assistantModulePages[a.page]&&canAccessPage(a.page)))).map(a=>a.href?'<button type="button" onclick="location.href=\''+a.href+'\'">'+escapeHTML(a.label)+' →</button>':'<button type="button" onclick="openAssistantModule(\''+a.page+'\''+(a.employeeId?',\''+String(a.employeeId).replace(/[^a-zA-Z0-9-]/g,'')+'\'':'')+')">'+escapeHTML(a.label||assistantModulePages[a.page])+' →</button>').join('')+'</span>':'';
   return '<div class="assistant-chat-row '+(mine?'user':'assistant')+'">'
    +(mine?'':'<img class="assistant-chat-avatar" src="'+info.photo+'" alt="Foto de '+info.name+'">')
    +'<div class="assistant-chat-bubble">'+escapeHTML(m.text)+actions
@@ -1609,6 +1611,12 @@ async function assistantChatReply(key,rawText){
  if(employee)ctx.employeeId=employee.id;
  const reply=(intent,result)=>{ctx.intent=intent;ctx.date=date;return typeof result==='string'?{text:result,actions:[]}:result};
 
+ if(/central|conselheira/.test(text))
+  return reply('central',{text:String(currentUser?.email||'').toLowerCase()==='souzakleber876@gmail.com'?'A Central Conselheira fica no menu lateral, em “Central Conselheira”, exclusiva do fundador. A Maya atende colaboradores no Meu Ponto.':'A Central Conselheira é exclusiva do fundador da plataforma. A Maya atende colaboradores no Meu Ponto.',actions:String(currentUser?.email||'').toLowerCase()==='souzakleber876@gmail.com'?[{label:'Abrir Central Conselheira',href:'admin.html#chamados'}]:[]});
+ if(/nome da empresa|qual (e )?a empresa|empresa.*plano|plano.*empresa|quantos colaboradores ativos|colaboradores ativos/.test(text)){
+  const ativos=scopedEmployees().filter(e=>e.status==='active').length;
+  return reply('empresa','Dados reais agora:\n• Empresa: '+(currentCompany?.name||'não carregada')+'\n• Colaboradores ativos no seu escopo: '+ativos+'\n• Plano: '+($('companyPlan')?.textContent||currentCompany?.plan_code||'não informado')+'\n• Assinatura: '+(currentCompany?.subscription_status||'não informada'));
+ }
  if(/senha|cpf|salario|pix|conta bancaria|dados bancarios/.test(text))
   return reply('seguranca','Por segurança, eu não mostro senha, CPF, salário ou dados bancários pelo chat — nem para administrador. Essas informações só aparecem nas telas autorizadas do painel.');
  if(/^(oi+|ola+|oie+|bom dia|boa tarde|boa noite|e ai|tudo bem)\b/.test(text)&&text.length<30)
@@ -1617,10 +1625,10 @@ async function assistantChatReply(key,rawText){
   return reply('agradecimento','Por nada! Continuo por aqui. Se quiser, peça “relatório dos funcionários”, “o ponto dele está ok?” ou “o que precisa de atenção?”.');
  if(/quem e voce|seu nome|o que voce faz|o que voce consegue|suas funcoes|como voce pode ajudar/.test(text))
   return reply('capacidades',isPedro
-   ?'Eu sou o Pedro, assistente principal da empresa. Consulto dados reais do seu escopo autorizado: relatório dos funcionários, ponto e jornada de cada colaborador, pendências e solicitações, escalas e resumo da operação. Também abro o módulo certo para você. Não aprovo pedidos nem altero marcações.'
-   :'Eu sou a Thalita, inteligência central da KFYRA — com a mesma autonomia do Pedro e da Camilly. Consulto relatório dos funcionários, ponto de cada colaborador, pendências, escalas e a leitura da gestão, sempre dentro das suas permissões, e abro o módulo certo. Não aprovo pedidos nem altero marcações.');
+   ?'Eu sou o Orion, assistente principal da empresa. Consulto dados reais do seu escopo autorizado: relatório dos funcionários, ponto e jornada de cada colaborador, pendências e solicitações, escalas e resumo da operação. Também abro o módulo certo para você. Não aprovo pedidos nem altero marcações.'
+   :'Eu sou a Lyra, inteligência central da KFYRA — com a mesma autonomia do Orion e da Maya. Consulto relatório dos funcionários, ponto de cada colaborador, pendências, escalas e a leitura da gestão, sempre dentro das suas permissões, e abro o módulo certo. Não aprovo pedidos nem altero marcações.');
  if(/\bcamilly\b/.test(text)&&!/ponto|escala|solicita/.test(text))
-  return reply('camilly',{text:'A Camilly atende cada colaborador no Meu Ponto, com os dados pessoais dele: escala, marcações, solicitações, espelho e banco de horas. Aqui no painel da empresa, eu e '+(isPedro?'a Thalita':'o Pedro')+' temos a mesma autonomia, com a visão autorizada do seu perfil.',actions:[{label:isPedro?'Falar com a Thalita':'Falar com o Pedro',page:isPedro?'thalita':'pedro'}]});
+  return reply('camilly',{text:'A Maya atende cada colaborador no Meu Ponto, com os dados pessoais dele: escala, marcações, solicitações, espelho e banco de horas. Aqui no painel da empresa, eu e '+(isPedro?'a Lyra':'o Orion')+' temos a mesma autonomia, com a visão autorizada do seu perfil.',actions:[{label:isPedro?'Falar com a Lyra':'Falar com o Orion',page:isPedro?'thalita':'pedro'}]});
  if(/financeiro|fluxo de caixa|contas a pagar|contas a receber|saldo/.test(text)){
   if(!currentPermissions.canViewFinance)
    return reply('financeiro','Financeiro não faz parte do acesso do seu cargo ('+(PROFILE_LABELS[currentProfile]||currentProfile)+'). Contas a pagar/receber e fluxo de caixa são do administrador, financeiro e contabilidade.');
@@ -1650,7 +1658,7 @@ async function assistantChatReply(key,rawText){
    return reply('ponto','No seu cargo ('+(PROFILE_LABELS[currentProfile]||currentProfile)+') não entra controle de ponto: quem controla ponto, faltas e atestados é o RH ou o administrador da empresa. Eu sigo te ajudando com a equipe e as solicitações do seu setor.');
   if(!canControlPoint()&&!isSelf){
    if(currentPermissions.canViewAbsenceSituation)return reply('ponto',await teamSituationText(date));
-   return reply('ponto','Seu perfil não consulta o ponto de outros colaboradores. Suas próprias marcações ficam no Meu Ponto, com a Camilly. Aqui eu mostro só o que seu perfil pode consultar.');
+   return reply('ponto','Seu perfil não consulta o ponto de outros colaboradores. Suas próprias marcações ficam no Meu Ponto, com a Maya. Aqui eu mostro só o que seu perfil pode consultar.');
   }
   if(employee)return reply('ponto',await employeePointCheckText(employee,date));
   if(ambiguous||/\b(ele|ela|dele|dela)\b/.test(text)){
@@ -1681,7 +1689,7 @@ async function assistantChatReply(key,rawText){
  if(/escala|folga|turno|horario de trabalho/.test(text)){
   const isSelf=employee&&currentEmployee&&String(employee.id)===String(currentEmployee.id);
   if(!currentPermissions.canViewSchedules&&!isSelf)
-   return reply('escalas','Escalas da equipe não fazem parte do acesso do seu cargo ('+(PROFILE_LABELS[currentProfile]||currentProfile)+'). Sua própria escala fica no Meu Ponto, com a Camilly.');
+   return reply('escalas','Escalas da equipe não fazem parte do acesso do seu cargo ('+(PROFILE_LABELS[currentProfile]||currentProfile)+'). Sua própria escala fica no Meu Ponto, com a Maya.');
   return reply('escalas',schedulesSummaryText(employee,date));
  }
  if(/departamento|setor/.test(text)&&!/relatorio|funcionario/.test(text)){
@@ -2579,8 +2587,8 @@ function renderEmployeeScheduleAssignments(){
 async function loadEmployees(){
  if(!currentCompany)return;
  let empQuery=supabaseClient.from('employees').select('id,employee_code,full_name,email,phone,job_title,status,hire_date,created_at,department_id,user_id,employment_type,profile_photo_url').eq('company_id',currentCompany.id);
- if(currentPermissions.scope==='department')empQuery=empQuery.eq('department_id',currentDepartment?.id||'__sem_departamento__');
- else if(currentPermissions.scope==='self')empQuery=empQuery.eq('id',currentEmployee?.id||'__sem_vinculo__');
+ if(currentPermissions.scope==='department'){if(!currentDepartment?.id){employeesData=[];renderEmployees([]);return}empQuery=empQuery.eq('department_id',currentDepartment.id)}
+ else if(currentPermissions.scope==='self'){if(!currentEmployee?.id){employeesData=[];renderEmployees([]);return}empQuery=empQuery.eq('id',currentEmployee.id)}
  const {data,error}=await empQuery.order('created_at',{ascending:false});
  if(error){$('employeesTable').innerHTML=`<tr><td colspan="9" class="empty">Erro ao carregar colaboradores: ${escapeHTML(error.message)}</td></tr>`;return}
  employeesData=data||[];
@@ -3539,7 +3547,7 @@ function renderReports(){
   +(currentPermissions.scope==='company'?'<div class="card"><div class="card-label">Departamentos</div><div class="card-number">'+departmentsData.length+'</div><div class="card-note">Estrutura da empresa</div></div>':'')
   +'</div>'
   +((currentProfile==='financeiro'||currentProfile==='contabilidade')?'<p class="hint" style="margin-top:12px">Contas a pagar/receber, fluxo de caixa e centros de custo ficam na aba Financeiro. Ponto, faltas e atestados não fazem parte desta área — são do RH/administrador.</p>':'')
-  +'<div class="assistant-actions" style="margin-top:14px"><button class="btn btn-secondary" onclick="showPage(\'departamento\',document.querySelector(\'.menu button[data-page=departamento]\'))">Minha área</button><button class="btn" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[data-page=pedro]\'))">Pedir leitura ao Pedro</button></div>';
+  +'<div class="assistant-actions" style="margin-top:14px"><button class="btn btn-secondary" onclick="showPage(\'departamento\',document.querySelector(\'.menu button[data-page=departamento]\'))">Minha área</button><button class="btn" onclick="showPage(\'pedro\',document.querySelector(\'.menu button[data-page=pedro]\'))">Pedir leitura ao Orion</button></div>';
 }
 
 // NAVEGAÇÃO / SESSÃO
@@ -3610,7 +3618,7 @@ function renderCompanySettings(){
   +'RH: pessoas, ponto, escalas, solicitações, fechamento e Disciplinar — sem Financeiro.<br>'
   +'Financeiro / Contabilidade: só o departamento deles e o Financeiro — sem ponto nem atestados.<br>'
   +'Supervisor / Gerente: equipe do departamento autorizado.<br>'
-  +'Colaborador: Meu Ponto e as próprias solicitações, com a Camilly só para colaboradores.</p>';
+  +'Colaborador: Meu Ponto e as próprias solicitações, com a Maya só para colaboradores.</p>';
 }
 function resetCompanySettings(){try{localStorage.removeItem(companySettingsKey())}catch(e){}renderCompanySettings();if($('companySettingsFeedback'))$('companySettingsFeedback').textContent='Preferências restauradas para o padrão neste aparelho.'}
 document.addEventListener('submit',event=>{
@@ -3835,8 +3843,8 @@ async function showPage(page,button){
   disciplinar:['KFYRA Disciplinar','Gestão disciplinar empresarial.'],
   configuracoes:['Configurações','Configurações da empresa.'],
   ajuda:['KFYRA AI','Inteligência para sua gestão.'],
-  pedro:['Pedro','Assistente principal da empresa — pendências do seu departamento.'],
-  thalita:['Thalita','Inteligência central da KFYRA.'],
+  pedro:['Orion','Assistente principal da empresa — pendências do seu departamento.'],
+  thalita:['Lyra','Inteligência central da KFYRA.'],
   departamento:['Meu departamento','Área do seu departamento autorizado.']
  };
  $('pageTitle').textContent=titles[page][0];$('pageSubtitle').textContent=titles[page][1];$('companyBanner').classList.toggle('hidden',page!=='inicio');

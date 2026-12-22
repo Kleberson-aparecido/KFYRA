@@ -299,7 +299,7 @@ body:has(#areaLogada:not(.oculto)) .card{background:linear-gradient(145deg,#f5f8
 .camilly-page-head .camilly-avatar{width:58px;height:58px;flex:0 0 58px;border:2px solid #e3c77f;border-radius:50%;overflow:hidden;background:#e7f0e8;box-shadow:0 0 0 4px rgba(255,255,255,.09),0 5px 16px rgba(0,0,0,.2)}
 .camilly-page-head .camilly-avatar img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 24%;transform:scale(1.12);transform-origin:50% 24%}
 .camilly-page-head h3{margin:0;color:#fff;font-size:17px}
-/* Garante contraste do nome da Camilly contra o cabeçalho verde, mesmo com regras globais do portal */
+/* Garante contraste do nome da Maya contra o cabeçalho verde, mesmo com regras globais do portal */
 #areaLogada .camilly-page-head h3{color:#e4c477!important;opacity:1!important;visibility:visible!important;text-shadow:0 1px 2px rgba(0,0,0,.22)}
 #areaLogada .camilly-page-head p{color:#e4c477!important}
 .camilly-page-head p{margin:3px 0 0;color:#d5e9dc;font-size:11px}
@@ -530,7 +530,7 @@ button,.btn,[type=submit]{background:linear-gradient(115deg,#6555b7,#39356f)!imp
 <button type="button" class="ky-nav-item" id="abaEspelho" data-aba="espelho"><span class="ky-nav-icon" aria-hidden="true">▤</span><span>Espelho</span></button>
 <button type="button" class="ky-nav-item" id="abaSolicitacoes" data-aba="solicitacoes"><span class="ky-nav-icon" aria-hidden="true">⇄</span><span>Solicitações</span></button>
 <button type="button" class="ky-nav-item" id="abaPerfil" data-aba="perfil"><span class="ky-nav-icon" aria-hidden="true">◎</span><span>Perfil</span></button>
-<button type="button" class="ky-nav-item" id="abaCamilly" data-aba="camilly"><span class="ky-nav-icon" aria-hidden="true">✦</span><span>Camilly</span></button>
+<button type="button" class="ky-nav-item" id="abaCamilly" data-aba="camilly"><span class="ky-nav-icon" aria-hidden="true">✦</span><span>Maya</span></button>
 <button type="button" class="ky-nav-item" id="abaNotificacoes" data-aba="notificacoes"><span class="ky-nav-icon" aria-hidden="true">♧</span><span>Notificações</span><span class="ky-nav-badge" id="navNotificacoesBadge" hidden>0</span></button>
 </nav>
 <section id="conteudoPonto">
@@ -638,16 +638,16 @@ button,.btn,[type=submit]{background:linear-gradient(115deg,#6555b7,#39356f)!imp
 </section>
 <section id="conteudoCamilly" class="oculto" hidden aria-hidden="true">
 <div class="painel-ponto camilly-page">
-<div class="camilly-page-head"><span class="camilly-avatar"><img id="camillyAvatar" src="assets/camilly.webp" alt="Camilly" loading="eager"></span><div><h3>Camilly</h3><p>Sua assistente do Meu Ponto • Estou aqui para ajudar 💚</p></div><span class="camilly-online">● Online</span></div>
+<div class="camilly-page-head"><span class="camilly-avatar"><img id="camillyAvatar" src="assets/maya.svg?v=11" alt="Maya" loading="eager"></span><div><h3>Maya</h3><p>Sua assistente do Meu Ponto • Estou aqui para ajudar 💚</p></div><span class="camilly-online">● Online</span></div>
 
-<div id="camillyMessages" class="camilly-page-messages" aria-live="polite"><div class="camilly-msg bot">Oii! 💚 Que bom ter você por aqui! Eu sou a Camilly. 😊 Pode conversar comigo com tranquilidade: vou consultar suas informações do Meu Ponto e explicar tudo do jeito mais claro que eu conseguir. Se eu não souber alguma coisa, vou ser sincera com você, combinado?</div></div>
-<div class="camilly-suggestions" aria-label="Perguntas sugeridas para a Camilly">
+<div id="camillyMessages" class="camilly-page-messages" aria-live="polite"><div class="camilly-msg bot">Oii! 💚 Que bom ter você por aqui! Eu sou a Maya. 😊 Pode conversar comigo com tranquilidade: vou consultar suas informações do Meu Ponto e explicar tudo do jeito mais claro que eu conseguir. Se eu não souber alguma coisa, vou ser sincera com você, combinado?</div></div>
+<div class="camilly-suggestions" aria-label="Perguntas sugeridas para a Maya">
 <button type="button" onclick="perguntarCamilly('Meu ponto de hoje está ok?')">Meu ponto está ok?</button>
 <button type="button" onclick="perguntarCamilly('Qual é minha escala de amanhã?')">Escala de amanhã</button>
 <button type="button" onclick="perguntarCamilly('Quando é minha próxima folga?')">Próxima folga</button>
 <button type="button" onclick="perguntarCamilly('Como estão minhas solicitações?')">Minhas solicitações</button>
 </div>
-<form class="camilly-compose camilly-page-compose" id="camillyForm"><input id="camillyInput" type="text" maxlength="500" placeholder="Escreva sua mensagem..." autocomplete="off" aria-label="Mensagem para Camilly"><button id="camillySend" type="submit" aria-label="Enviar mensagem">➤</button></form>
+<form class="camilly-compose camilly-page-compose" id="camillyForm"><input id="camillyInput" type="text" maxlength="500" placeholder="Escreva sua mensagem..." autocomplete="off" aria-label="Mensagem para Maya"><button id="camillySend" type="submit" aria-label="Enviar mensagem">➤</button></form>
 <p class="camilly-note">Consultas pessoais do Meu Ponto • não realizo aprovações nem alterações.</p>
 </div></section>
 <section id="conteudoNotificacoes" class="oculto" hidden aria-hidden="true"><div class="painel-ponto"><div class="notificacoes-topo"><div><h2>Central de notificações</h2><p>Todas as novidades do seu Meu Ponto em um só lugar.</p></div><span class="camilly-alerts-count" id="notificacoesTotalBadge">0</span></div><div class="notificacoes-filtros"><button type="button" class="secundario" id="notificacoesTodas">Todas</button><button type="button" class="secundario" id="notificacoesNaoLidas">Não lidas</button><button type="button" class="secundario" id="notificacoesMarcarLidas">Marcar todas como lidas</button></div><div class="camilly-alerts" id="camillyAlerts" aria-live="polite"><div class="camilly-alerts-head"><strong>🔔 Avisos para você</strong><span class="camilly-alerts-count" id="camillyAlertsCount">0</span></div><div class="camilly-alerts-list" id="camillyAlertsList"><p class="camilly-alerts-empty">Seus avisos de escala e solicitações aparecerão aqui.</p></div></div></div></section>
@@ -1867,7 +1867,7 @@ document.addEventListener("click",e=>{const id=e.target?.closest?.("button")?.id
 
 /* CAMILLY — assistente do Meu Ponto, consultas pessoais somente leitura */
 const camillyMessages=document.getElementById("camillyMessages");
-fetch("assets/camilly-avatar.webp.b64?v=2").then(r=>{if(!r.ok)throw new Error("Imagem da Camilly indisponível");return r.text()}).then(b64=>{document.getElementById("camillyAvatar").src="data:image/webp;base64,"+b64.trim()}).catch(error=>console.error("Não foi possível carregar a foto da Camilly:",error));
+fetch("assets/camilly-avatar.webp.b64?v=2").then(r=>{if(!r.ok)throw new Error("Imagem da Maya indisponível");return r.text()}).then(b64=>{document.getElementById("camillyAvatar").src="data:image/webp;base64,"+b64.trim()}).catch(error=>console.error("Não foi possível carregar a foto da Maya:",error));
 function camillyHojeSaoPaulo(){
 const partes=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
 const p={};partes.forEach(x=>p[x.type]=x.value);
@@ -2077,7 +2077,7 @@ function camillyEhFollowup(t){
 return /^(e |e o |e a |e os |e as |tambem |e amanha|e hoje|e ontem|e no dia seguinte|no dia seguinte|mais detalhes|me explica|explica melhor|pode detalhar|qual horario|qual o horario|e depois|e antes|sim|nao|pode|quero|isso|certo|entendi|e ai)/.test(t);
 }
 async function tentarCamillyServidor(texto){
- // IA no servidor (homologação): só para perguntas abertas que a Camilly
+ // IA no servidor (homologação): só para perguntas abertas que a Maya
  // local não soube responder. Consulta real de ponto/escala continua local,
  // com dados do próprio colaborador. Sem chave no navegador; fallback local.
  try{
@@ -2098,7 +2098,7 @@ async function responderCamilly(texto){
 const t=camillyNormalizar(texto);
 if(!usuarioAtual||!colaboradorAtual)return "Sua sessão não está ativa. Entre novamente no Meu Ponto para eu consultar seus dados. 💚";
 if(!t)return "Pode me contar o que você gostaria de saber? Estou aqui para ajudar. 💚";
-// Camilly é só a assistente dos colaboradores no Meu Ponto: nada de
+// Maya é só a assistente dos colaboradores no Meu Ponto: nada de
 // financeiro da empresa, salário ou dados bancários por aqui.
 if(/senha|cpf|salario|holerite|contracheque|pix|conta bancaria|dados bancarios|financeir|contas a pagar|contas a receber|fluxo de caixa|centro de custo|tesouraria|contabilidade|nota fiscal/.test(t)){
 return "Eu sou sua assistente do Meu Ponto 💚 — cuido do seu ponto, escala, folgas, solicitações, espelhos e banco de horas. Salário e financeiro da empresa não passam por mim: procure o RH ou o financeiro pelos canais oficiais da empresa e não envie senha, CPF ou dados bancários no chat.";
@@ -2192,13 +2192,13 @@ if(intencao==="horas"){
 const r=await consultarHorasCamilly();camillyContexto={intencao,data:dataChaveLocal(data),ultimaResposta:r};return r;
 }
 }catch(error){
-console.error("Erro na conversa da Camilly:",error);
+console.error("Erro na conversa da Maya:",error);
 return "Tive um probleminha ao consultar essa informação agora. "+(error.message||"Tente novamente em instantes.")+" 💚";
 }
 return "Não consegui concluir essa consulta. Pode me explicar de outro jeito? 💚";
 }
 function adicionarMensagemCamilly(texto,tipo){const el=document.createElement("div");el.className="camilly-msg "+tipo;el.textContent=texto;camillyMessages.appendChild(el);camillyMessages.scrollTop=camillyMessages.scrollHeight;return el}
-function mostrarDigitacaoCamilly(){const el=document.createElement("div");el.className="camilly-msg bot camilly-typing";el.setAttribute("aria-label","Camilly está digitando");el.innerHTML="<span></span><span></span><span></span>";camillyMessages.appendChild(el);camillyMessages.scrollTop=camillyMessages.scrollHeight;return el}
+function mostrarDigitacaoCamilly(){const el=document.createElement("div");el.className="camilly-msg bot camilly-typing";el.setAttribute("aria-label","Maya está digitando");el.innerHTML="<span></span><span></span><span></span>";camillyMessages.appendChild(el);camillyMessages.scrollTop=camillyMessages.scrollHeight;return el}
 function pausaCamilly(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 async function digitarRespostaCamilly(texto){
  const el=adicionarMensagemCamilly("","bot"),passo=Math.max(1,Math.ceil(texto.length/180));
@@ -2215,7 +2215,7 @@ document.getElementById("camillyForm").addEventListener("submit",async function(
   const servidor=await tentarCamillyServidor(texto);if(servidor)resposta=servidor;
  }
  await pausaCamilly(450);digitando.remove();await digitarRespostaCamilly(resposta)}
- catch(error){digitando.remove();adicionarMensagemCamilly("Tive um probleminha por aqui. Pode tentar mais uma vez? 💚","bot");console.error("Erro ao responder Camilly:",error)}
+ catch(error){digitando.remove();adicionarMensagemCamilly("Tive um probleminha por aqui. Pode tentar mais uma vez? 💚","bot");console.error("Erro ao responder Maya:",error)}
  finally{botao.disabled=false;campo.disabled=false;campo.focus()}
 });
 
@@ -2285,7 +2285,7 @@ document.getElementById("mesCalendario").addEventListener("change",()=>sincroniz
 function ativarAba(nome){
 const secoes={ponto:document.getElementById("conteudoPonto"),calendario:document.getElementById("conteudoCalendario"),espelho:document.getElementById("conteudoEspelho"),solicitacoes:document.getElementById("conteudoSolicitacoes"),perfil:document.getElementById("conteudoPerfil"),camilly:document.getElementById("conteudoCamilly"),notificacoes:document.getElementById("conteudoNotificacoes")};
 const botoes={ponto:document.getElementById("abaPonto"),calendario:document.getElementById("abaCalendario"),espelho:document.getElementById("abaEspelho"),solicitacoes:document.getElementById("abaSolicitacoes"),perfil:document.getElementById("abaPerfil"),camilly:document.getElementById("abaCamilly"),notificacoes:document.getElementById("abaNotificacoes")};
-const titulos={ponto:["Registro de Jornada","Acompanhe sua jornada e registre seus horários."],calendario:["Calendário","Consulte sua escala, jornadas previstas e folgas."],espelho:["Espelho de Ponto","Consulte suas marcações e o documento mensal."],solicitacoes:["Solicitações","Envie e acompanhe suas solicitações."],perfil:["Meu Perfil","Consulte seus dados e sua jornada."],camilly:["Camilly","Converse com sua assistente pessoal do Meu Ponto."],notificacoes:["Notificações","Acompanhe avisos e atualizações da sua jornada."]};
+const titulos={ponto:["Registro de Jornada","Acompanhe sua jornada e registre seus horários."],calendario:["Calendário","Consulte sua escala, jornadas previstas e folgas."],espelho:["Espelho de Ponto","Consulte suas marcações e o documento mensal."],solicitacoes:["Solicitações","Envie e acompanhe suas solicitações."],perfil:["Meu Perfil","Consulte seus dados e sua jornada."],camilly:["Maya","Converse com sua assistente pessoal do Meu Ponto."],notificacoes:["Notificações","Acompanhe avisos e atualizações da sua jornada."]};
 if(!Object.prototype.hasOwnProperty.call(secoes,nome))nome="ponto";
 Object.keys(secoes).forEach(chave=>{
 const ativa=chave===nome;

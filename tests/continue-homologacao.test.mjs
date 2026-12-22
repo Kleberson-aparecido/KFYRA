@@ -1,4 +1,4 @@
-// Continuação homologação: preflight sem falso positivo, Camilly IA servidor
+// Continuação homologação: preflight sem falso positivo, Maya IA servidor
 // com fallback, financeiro filtros/grupos/edição e checkout anti-duplo-envio.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

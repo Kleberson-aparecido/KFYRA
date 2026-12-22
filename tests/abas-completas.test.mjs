@@ -29,8 +29,8 @@ assert.match(admin, /id="licensesRows"/);
 assert.match(admin, /id="servicesGrid"/);
 assert.match(admin, /id="adminSettingsForm"/);
 assert.match(admin, /function renderAdminSections/);
-assert.match(admin, /Camilly: somente colaboradores/);
+assert.match(admin, /Maya: somente colaboradores/);
 // Fotos das IAs preservadas.
-assert.match(dash, /assets\/pedro\.webp/);
-assert.match(dash, /assets\/thalita\.jpeg/);
+assert.match(dash, /assets\/orion\.svg/);
+assert.match(dash, /assets\/lyra\.svg/);
 console.log('abas-completas: todos os testes passaram');

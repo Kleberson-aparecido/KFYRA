@@ -97,9 +97,9 @@ footer{border-top:1px solid #241c42;padding:38px 0 26px;background:#0b0817}
 <div class="sec-head"><span class="kicker">Inteligências KFYRA</span><h2>Três inteligências. Um único ecossistema.</h2>
 <p>Assistentes com missão própria, respeitando as permissões de cada perfil — decisões importantes sempre com validação humana.</p></div>
 <div class="ai-grid">
-<article class="ai-card"><img src="assets/thalita.jpeg?v=6" alt="Thalita, inteligência central da KFYRA"><div class="ai-info"><small>01 · NÚCLEO CENTRAL</small><h3>Thalita</h3><div class="role">Inteligência estratégica</div><p>Conecta as especializadas e ajuda cada pessoa a encontrar o caminho certo dentro da plataforma.</p></div></article>
-<article class="ai-card"><img src="assets/camilly.webp?v=1" alt="Camilly, inteligência dos colaboradores"><div class="ai-info"><small>02 · MEU PONTO</small><h3>Camilly</h3><div class="role">Inteligência de pessoas</div><p>Acompanha o colaborador na jornada: registros, calendário, escalas e solicitações ao RH.</p></div></article>
-<article class="ai-card"><img src="assets/pedro.webp?v=1" alt="Pedro, inteligência de gestão"><div class="ai-info"><small>03 · PAINEL DA EMPRESA</small><h3>Pedro</h3><div class="role">Inteligência de gestão</div><p>Apoia RH e gestores na leitura de indicadores, pendências e informações da equipe.</p></div></article>
+<article class="ai-card"><img src="assets/lyra.svg?v=11" alt="Lyra, inteligência central da KFYRA"><div class="ai-info"><small>01 · NÚCLEO CENTRAL</small><h3>Lyra</h3><div class="role">Inteligência estratégica</div><p>Conecta as especializadas e ajuda cada pessoa a encontrar o caminho certo dentro da plataforma.</p></div></article>
+<article class="ai-card"><img src="assets/maya.svg?v=11" alt="Maya, inteligência dos colaboradores"><div class="ai-info"><small>02 · MEU PONTO</small><h3>Maya</h3><div class="role">Inteligência de pessoas</div><p>Acompanha o colaborador na jornada: registros, calendário, escalas e solicitações ao RH.</p></div></article>
+<article class="ai-card"><img src="assets/orion.svg?v=11" alt="Orion, inteligência de gestão"><div class="ai-info"><small>03 · PAINEL DA EMPRESA</small><h3>Orion</h3><div class="role">Inteligência de gestão</div><p>Apoia RH e gestores na leitura de indicadores, pendências e informações da equipe.</p></div></article>
 </div></div></section>
 
 <section id="planos"><div class="wrap">
@@ -144,7 +144,7 @@ function renderCards(){
  const code=p.limit==='custom'?'custom':String(p.limit);
  const action=p.limit==='custom'?'Solicitar proposta':'Escolher plano';
  const features='<ul><li>Controle de ponto e jornada</li><li>Escalas, turnos e folgas</li><li>Banco de horas e relatórios</li><li>Portal Meu Ponto</li><li>Solicitações e aprovações</li><li>Documentos e espelhos de ponto</li><li>Assinaturas eletrônicas</li></ul>';
- return '<article class="plan'+(p.popular?' popular':'')+'" data-limit="'+code+'">'+(p.popular?'<span class="plan-ribbon">MAIS ESCOLHIDO</span>':'')+'<span class="plan-tag">'+limit+' · '+p.segment.toUpperCase()+'</span><h3>KFYRA '+p.name+'</h3>'+priceBlock(p)+'<p class="plan-desc">'+p.desc+'</p>'+features+'<a href="cadastro.html?plano='+code+'&ciclo='+cycle+'" class="btn '+(p.popular?'btn-gold':'btn-outline')+'">'+action+' ↗</a></article>';
+ return '<article class="plan'+(p.popular?' popular':'')+'" data-limit="'+code+'">'+(p.popular?'<span class="plan-ribbon">MAIS ESCOLHIDO</span>':'')+'<span class="plan-tag">'+limit+' · '+p.segment.toUpperCase()+'</span><h3>KFYRA '+p.name+'</h3>'+priceBlock(p)+'<p class="plan-desc">'+p.desc+'</p>'+features+'<a href="checkout.html?plano='+code+'&ciclo='+cycle+'" class="btn '+(p.popular?'btn-gold':'btn-outline')+'">'+action+' ↗</a></article>';
  }).join('');
 }
 function renderRecommendation(){
@@ -152,12 +152,12 @@ function renderRecommendation(){
  const q=Math.max(1,parseInt(input.value,10)||1);
  const p=catalog.find(x=>x.limit!=='custom'&&x.limit>=q);
  if(!p){
- out.innerHTML='<div class="recommendation-copy"><span class="recommendation-kicker">ATENDIMENTO PERSONALIZADO</span><h4>Sua empresa precisa de uma estrutura sob medida.</h4><p>Para mais de 5.000 colaboradores, nossa equipe prepara uma proposta.</p></div><div class="recommendation-price">Sob consulta</div><a class="btn btn-gold" href="cadastro.html?plano=custom&ciclo='+cycle+'">Solicitar proposta ↗</a>';
+ out.innerHTML='<div class="recommendation-copy"><span class="recommendation-kicker">ATENDIMENTO PERSONALIZADO</span><h4>Sua empresa precisa de uma estrutura sob medida.</h4><p>Para mais de 5.000 colaboradores, nossa equipe prepara uma proposta.</p></div><div class="recommendation-price">Sob consulta</div><a class="btn btn-gold" href="checkout.html?plano=custom&ciclo='+cycle+'">Solicitar proposta ↗</a>';
  return;
  }
  const value=cycle==='annual'?money(p.annual)+' / ano':money(p.monthly)+' / mês';
  const detail=cycle==='annual'?' · '+money(p.annual/12)+' por mês, com 15% de desconto':'';
- out.innerHTML='<div class="recommendation-copy"><span class="recommendation-kicker">PLANO RECOMENDADO PARA VOCÊ</span><h4>KFYRA '+p.name+'</h4><p>Até '+p.limit+' colaboradores · '+p.desc+'</p></div><div class="recommendation-price">'+value+'<small>'+detail+'</small></div><a class="btn btn-gold" href="cadastro.html?plano='+p.limit+'&ciclo='+cycle+'">Contratar este plano ↗</a>';
+ out.innerHTML='<div class="recommendation-copy"><span class="recommendation-kicker">PLANO RECOMENDADO PARA VOCÊ</span><h4>KFYRA '+p.name+'</h4><p>Até '+p.limit+' colaboradores · '+p.desc+'</p></div><div class="recommendation-price">'+value+'<small>'+detail+'</small></div><a class="btn btn-gold" href="checkout.html?plano='+p.limit+'&ciclo='+cycle+'">Contratar este plano ↗</a>';
 }
 if(switcher)switcher.addEventListener('click',e=>{const b=e.target.closest('button[data-cycle]');if(!b)return;cycle=b.dataset.cycle;switcher.querySelectorAll('button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});renderCards();renderRecommendation();});
 if(input){input.min='1';input.max='100000';input.addEventListener('input',renderRecommendation);input.addEventListener('blur',()=>{input.value=Math.max(1,parseInt(input.value,10)||1);renderRecommendation();});}

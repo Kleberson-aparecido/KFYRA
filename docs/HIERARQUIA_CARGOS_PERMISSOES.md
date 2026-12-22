@@ -25,25 +25,25 @@ trabalhar no departamento de RH → perfil **RH**. `admin_empresa` →
 |---|---|---|---|---|---|---|
 | Administrador | Visão geral | Empresa toda | Controla | Detalhe + documento | Todas, decide | Tudo |
 | RH | Central de RH | Empresa toda | Controla | Detalhe + documento | Todas, decide | Tudo, exceto Configurações |
-| Financeiro | Departamento Financeiro | Só o setor | **Não vê** | **Não vê** | Só do setor, sem atestado/correção de ponto | Departamento, Equipe do setor, Solicitações, Relatórios, Suporte TI, Pedro, Thalita |
+| Financeiro | Departamento Financeiro | Só o setor | **Não vê** | **Não vê** | Só do setor, sem atestado/correção de ponto | Departamento, Equipe do setor, Solicitações, Relatórios, Suporte TI, Orion, Lyra |
 | Contabilidade | Departamento Contabilidade | Só o setor | **Não vê** | **Não vê** documento médico | Só do setor, sem atestado/correção de ponto | Igual ao Financeiro |
-| Supervisor operacional | Departamento operacional | Só o setor | Situação da equipe, sem horários | Situação/período, sem documento | Só do setor, sem decidir | Departamento, LIVE, Equipe, Escalas, Solicitações, Relatórios, Suporte TI, Pedro, Thalita |
+| Supervisor operacional | Departamento operacional | Só o setor | Situação da equipe, sem horários | Situação/período, sem documento | Só do setor, sem decidir | Departamento, LIVE, Equipe, Escalas, Solicitações, Relatórios, Suporte TI, Orion, Lyra |
 | Gerente/Coordenador | Seu departamento | Só o setor | Situação da equipe, sem horários | Situação/período, sem documento | Só do setor, sem decidir | Igual ao supervisor |
-| Colaborador | Meu Ponto (Camilly) / sua área | Só ele mesmo | Só o próprio, no Meu Ponto | Só os próprios | Só as próprias | Departamento (área pessoal), Solicitações, Suporte TI, Pedro, Thalita |
+| Colaborador | Meu Ponto (Maya) / sua área | Só ele mesmo | Só o próprio, no Meu Ponto | Só os próprios | Só as próprias | Departamento (área pessoal), Solicitações, Suporte TI, Orion, Lyra |
 
 ## Regras aplicadas no painel
 
 - Menu filtrado por cargo; página fora do cargo não abre (volta para a área
-  do perfil), inclusive por link direto `#pagina` ou pedindo ao Pedro/Thalita.
+  do perfil), inclusive por link direto `#pagina` ou pedindo ao Orion/Lyra.
 - Consultas já nascem no escopo: colaboradores, departamentos, atribuições
-  de escala, solicitações, avisos do Pedro/Thalita, KFYRA LIVE e chamados de
+  de escala, solicitações, avisos do Orion/Lyra, KFYRA LIVE e chamados de
   suporte (empresa toda só para admin/RH; demais veem os próprios chamados).
 - Página do setor mostra colaboradores do setor, solicitações pendentes e —
   para quem pode — faltas/ausências em análise, atestados aguardando o RH e
   situação de hoje. "Sem entrada" é alerta, nunca falta confirmada.
-- Pedro e Thalita respondem no mesmo escopo de quem logou: financeiro não
+- Orion e Lyra respondem no mesmo escopo de quem logou: financeiro não
   recebe ponto nem atestado pelo chat; supervisor recebe situação sem
-  horários; RH/admin consultam detalhe. Camilly, no Meu Ponto, só consulta
+  horários; RH/admin consultam detalhe. Maya, no Meu Ponto, só consulta
   os dados do próprio colaborador.
 - E-mail de colaborador só aparece para admin/RH na lista da equipe.
 - Comprovante/documento de solicitação só abre para admin/RH ou o próprio

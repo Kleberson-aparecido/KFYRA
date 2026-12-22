@@ -38,9 +38,9 @@ preflight → backup → ambiente de teste → A×B/perfis → produção → co
   apenas no servidor, `verify_jwt` ligado; no front, habilitar com
   `localStorage.setItem('kfyra-assistant-server','1')` e conferir o
   fallback local desligando a função. Matriz obrigatória de assistentes:
-  Camilly somente o próprio colaborador no Meu Ponto (escopo self forçado) (financeiro, salário e dados
+  Maya somente o próprio colaborador no Meu Ponto (escopo self forçado) (financeiro, salário e dados
   bancários negados no servidor, antes de histórico/provedor);
-  Pedro/Thalita somente perfis do painel da empresa; conselheira somente
+  Orion/Lyra somente perfis do painel da empresa; conselheira somente
   administrador. Contagens de solicitações/chamados no escopo do login.
 - Financeiro: criar/baixar/exportar lançamento no servidor; rascunho local
   antigo só migra com confirmação do usuário.

@@ -100,10 +100,10 @@ Deno.serve(async (req) => {
 
   const derivedProfile = profileFrom(membership.role, jobTitle, departmentName);
   // Público de cada assistente é regra do servidor, não só da tela.
-  // Camilly atende somente o próprio colaborador no Meu Ponto: exige vínculo
+  // Maya atende somente o próprio colaborador no Meu Ponto: exige vínculo
   // de colaborador e força escopo "self" mesmo para quem trabalha no
   // financeiro/RH/gestão — ela nunca vira assistente financeira nem vê
-  // terceiros. Conselheira somente administrador; Pedro/Thalita somente
+  // terceiros. Conselheira somente administrador; Orion/Lyra somente
   // perfis do painel da empresa.
   const profile = input.assistant === "camilly" ? "colaborador" : derivedProfile;
   const scope = scopeForProfile(profile);
@@ -118,7 +118,7 @@ Deno.serve(async (req) => {
     return json({
       error: "topic_not_allowed",
       message: input.assistant === "camilly"
-        ? "A Camilly atende somente o Meu Ponto do colaborador. Para salário ou financeiro, procure RH/financeiro pelos canais oficiais, sem enviar dados sensíveis no chat."
+        ? "A Maya atende somente o Meu Ponto do colaborador. Para salário ou financeiro, procure RH/financeiro pelos canais oficiais, sem enviar dados sensíveis no chat."
         : "Não trate senha, CPF, salário ou dados bancários neste chat.",
       profile,
     }, 422);

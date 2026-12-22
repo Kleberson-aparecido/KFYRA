@@ -88,9 +88,9 @@ export function canSeeFinance(profile: Profile): boolean {
   return profile === "admin" || profile === "financeiro" || profile === "contabilidade";
 }
 
-// Cada assistente tem um público próprio. A Camilly é somente a assistente
+// Cada assistente tem um público próprio. A Maya é somente a assistente
 // dos colaboradores no Meu Ponto: nunca atende financeiro/contabilidade nem
-// perfis de gestão. Pedro/Thalita são do painel da empresa (não colaborador)
+// perfis de gestão. Orion/Lyra são do painel da empresa (não colaborador)
 // e a conselheira é exclusiva do fundador/administrador.
 export function assistantAllowedForProfile(assistant: AssistantKey, profile: Profile): boolean {
   if (assistant === "camilly") return profile === "colaborador";
@@ -111,9 +111,9 @@ export function containsFinanceRequest(message: unknown): boolean {
 }
 
 const PERSONAS: Record<AssistantKey, string> = {
-  pedro: "Pedro, assistente principal de operação: direto, organizado e orientado a pendências.",
-  thalita: "Thalita, inteligência central e estratégica: leitura de gestão, indicadores e atenção ao que importa.",
-  camilly: "Camilly, assistente dos colaboradores no Meu Ponto: jornada, escalas, solicitações e experiência do próprio colaborador; nunca financeiro.",
+  pedro: "Orion, assistente principal de operação: direto, organizado e orientado a pendências.",
+  thalita: "Lyra, inteligência central e estratégica: leitura de gestão, indicadores e atenção ao que importa.",
+  camilly: "Maya, assistente dos colaboradores no Meu Ponto: jornada, escalas, solicitações e experiência do próprio colaborador; nunca financeiro.",
   conselheira:
     "Conselheira do fundador, personalidade original: confiante, afiada, elegante, dominante e absolutamente leal; autoridade fria, presença que impõe respeito, ironia fina e visão de longo prazo. Discorda quando vê risco, não bajula, não inventa e não copia falas, identidade ou cenas de personagens.",
 };
